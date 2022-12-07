@@ -10,7 +10,7 @@ First and foremost, any file that is modified for language features that is not 
 
 First and foremost, the compiler needs the following changes to recognize the new Java version and to be able to produce .class files for the new version.
 
-### 1. ClassFileConstants.java
+### 1. [ClassFileConstants.java](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core.compiler.batch/src/org/eclipse/jdt/internal/compiler/classfmt/ClassFileConstants.java)
 Add the new major Java version
 
      +	int MAJOR_VERSION_19 = 63;
@@ -25,7 +25,7 @@ Add a new JDK level, which is the combination of the major version and minor ver
 
     +	long JDK19 = ((long)ClassFileConstants.MAJOR_VERSION_19 << 16) + ClassFileConstants.MINOR_VERSION_0;
 
-### 2. CompilerOptions.java
+### 2. [CompilerOptions.java](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core.compiler.batch/src/org/eclipse/jdt/internal/compiler/impl/CompilerOptions.java)
 
 Add the string constant for the new version.
     +	public static final String VERSION_19 = "19"; //$NON-NLS-1$
@@ -36,7 +36,7 @@ And update the getLatestVersion() to point to the newly added version.
     +		return VERSION_19;
 
 
-### 3. Main.java
+### 3. [Main.java](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core.compiler.batch/src/org/eclipse/jdt/internal/compiler/batch/Main.java)
 
 Update the optionStringToVersion() to provide the mapping between the command line version (of the format 19/19.0) and the internal version string from `CompilerOptions.java`
 
@@ -45,7 +45,7 @@ Update the optionStringToVersion() to provide the mapping between the command li
     +			return CompilerOptions.VERSION_19;
 
 
-### 4. /org.eclipse.jdt.core/batch/org/eclipse/jdt/internal/compiler/batch/messages.properties
+### 4. [messages.properties](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core.compiler.batch/src/org/eclipse/jdt/internal/compiler/batch/messages.properties)
 
 Changes to the command line program warrants the documentation to be updated as below.
 
@@ -63,7 +63,7 @@ Changes to the command line program warrants the documentation to be updated as 
     +\    -target <version>  set classfile target: 1.3 to 1.9, 10 to 19
 
 ## API Changes
-### 1. JavaCore.java
+### 1. [JavaCore.java](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core/model/org/eclipse/jdt/core/JavaCore.java)
 
 The new Java version constant as a string need to be added with an appropriate @since tag:
 
@@ -78,7 +78,7 @@ Please note the BETA_JAVAxx as part of the @since version. This will be removed 
 
 ## Test related changes
 
-### 1. AbstractCompilerTest.java
+### 1. [AbstractCompilerTest.java](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core.tests.compiler/src/org/eclipse/jdt/core/tests/util/AbstractCompilerTest.java)
 
 The test framework uses a constant bit to tag tests with one or more versions (levels). The new version needs to be added as below:
     +	public static final int F_19  = 0x10000;
@@ -95,14 +95,14 @@ For example, tests that pertain to a preview feature will need to be updated to 
 
 ## Going Forward
 
-### JavaFeature.java
+### [JavaFeature.java](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core.compiler.batch/src/org/eclipse/jdt/internal/compiler/impl/JavaFeature.java)
 As and when we start developing new Language features, there are certain things to be kept in mind or taken care of. Firstly, the Java Language feature(s) that undergo state change, for e.g., newly added preview feature or preview feature being promoted to standard feature etc. need to be marked as such in `JavaFeature.java`:
 
     -	PATTERN_MATCHING_IN_SWITCH(ClassFileConstants.JDK18,
     +	PATTERN_MATCHING_IN_SWITCH(ClassFileConstants.JDK19,
  
 
-### java.g
+### [java.g](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core.compiler.batch/grammar/java.g)
 Any new grammar rules being introduced for new language features in java.g, should be tagged with `/:$compliance 19:/`
 
 ### 3. DOM Changes
