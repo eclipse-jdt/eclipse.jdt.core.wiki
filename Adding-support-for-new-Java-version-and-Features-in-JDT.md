@@ -30,7 +30,7 @@ Add a new JDK level, which is the combination of the major version and minor ver
 Add the string constant for the new version.
     +	public static final String VERSION_19 = "19"; //$NON-NLS-1$
 
-And update the getLatestVersion() to point to the newly added version.
+**Important:** And update the `getLatestVersion()` to point to the newly added version.
 
     -		return VERSION_18;
     +		return VERSION_19;
