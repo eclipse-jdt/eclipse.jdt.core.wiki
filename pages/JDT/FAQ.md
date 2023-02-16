@@ -9,22 +9,14 @@ You may find your answer in one the following FAQ collection
   - [The Official Eclipse
     FAQs](https://wiki.eclipse.org/The_Official_Eclipse_FAQs#Java_Development_in_Eclipse "wikilink")
 
-<!-- end list -->
-
   - [IRC FAQ](https://wiki.eclipse.org/IRC_FAQ#Java_Development_Tools_.28JDT.29 "wikilink")
-
-<!-- end list -->
 
   - [Java Development User
     Guide](http://help.eclipse.org/topic/org.eclipse.jdt.doc.user/reference/ref-jdt-faq.htm)
 
-<!-- end list -->
-
   - [JDT Debug FAQ](https://wiki.eclipse.org/Debug/FAQ "wikilink")
 
-<!-- end list -->
-
-  - [JDT APT FAQ](http://www.eclipse.org/jdt/apt/faq.html)
+  - [JDT APT FAQ](https://www.eclipse.org/jdt/apt/faq.php)
 
 ### How to disable the navigation bar or the mini package explorer located above the Java editor?
 
@@ -42,20 +34,13 @@ exist:
 
   - Invocation from a plain **command line**. More details can be found
     in the [Java development user
-    guide](http://help.eclipse.org/topic/org.eclipse.jdt.doc.user/tasks/task-using_batch_compiler.htm).
-
-<!-- end list -->
-
-  -
+    guide](http://help.eclipse.org/topic/org.eclipse.jdt.doc.user/tasks/task-using_batch_compiler.htm).\
     Options listed there may also be available via the other approaches.
-
-<!-- end list -->
 
   - In **Ant** builds using the `javac` compiler adapter, see [Using the
     ant javac
     adapter](http://help.eclipse.org/topic/org.eclipse.jdt.doc.user/tasks/task-ant_javac_adapter.htm)
-  - In **Maven** builds using `tycho-compiler-jdt`, see
-    [Tycho/FAQ\#Can_I_use_the_Tycho_compiler_support_in_non-OSGi_projects,_too?](Tycho/FAQ#Can_I_use_the_Tycho_compiler_support_in_non-OSGi_projects,_too? "wikilink")
+  - In **Maven** builds using `tycho-compiler-jdt`, see [Tycho/FAQ\#Can_I_use_the_Tycho_compiler_support_in_non-OSGi_projects,_too?](https://wiki.eclipse.org/Tycho/FAQ#Can_I_use_the_Tycho_compiler_support_in_non-OSGi_projects.2C_too.3F "wikilink")
 
 ### How can I disable auto-indentation in the Java editor?
 
@@ -73,7 +58,9 @@ after z) into the "Auto activation triggers for Java:" field.
 
 Check your default proposal generators by navigating to:
 
-`Window > Preferences > Java > Editor > Content Assist > Advanced`
+```
+Window > Preferences > Java > Editor > Content Assist > Advanced
+```
 
 Ensure the top-most table (defining the default content assist list) has
 your desired proposal generators. You'll likely want "Java Proposals"
@@ -88,13 +75,9 @@ problem you can
     (see also [IRC
     FAQ](https://wiki.eclipse.org/IRC_FAQ#The_javadoc_for_the_standard_Java_classes_does_not_show_up_as_context_help._What_is_the_problem.3F_Should_I_download_the_javadocs.3F "wikilink")).
 
-<!-- end list -->
-
   - Another solution is to have the Javadoc installed locally. Eclipse
     can also fetch it from the web but this can timeout for slow
     connections in which case you get arg0, arg1, etc.
-
-<!-- end list -->
 
   - You can also configure Eclipse to insert the best guessed names, see
     Windows \> Preferences \> Java \> Editor \> Content Assist, select
@@ -106,7 +89,9 @@ The Java builder compiles the Java files in the source folders and
 copies the rest of un-filtered resources to the output folder. You can
 modify the list of filtered resources at:
 
-` Window > Preferences > Java > Compiler > Building > Output folder`
+```
+ Window > Preferences > Java > Compiler > Building > Output folder
+```
 
 Note that these can also be configured per project.
 
@@ -138,8 +123,8 @@ section of The Official Eclipse FAQs.
 JDT Core has no dependency on UI side, however it requires a
 runtime-workbench. Hence you can use it in an Eclipse headless
 application or include all the dependent jar files in the class path of
-your application. (You will have to use ASTParser.setSource() and
-ASTParser.setEnvironment() to be able to parse non Eclipse Java
+your application. (You will have to use `ASTParser.setSource()` and
+`ASTParser.setEnvironment()` to be able to parse non Eclipse Java
 projects.)
 
 ### How to go from one of IBinding, IJavaElement, ASTNode to another?
