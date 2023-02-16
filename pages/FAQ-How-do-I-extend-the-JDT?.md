@@ -1,5 +1,3 @@
-''
-
 The first step is to read **Help \> Help Contents... \> JDT Plug-in
 Developer Guide**. This guide provides an excellent description of how
 the Java development tools maintain a model of a Java program and what
