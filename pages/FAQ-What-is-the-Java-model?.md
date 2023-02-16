@@ -1,9 +1,5 @@
 The Java model is a hierarchical representation of the Java projects in
-your workspace. Figure 20.1 is a sample Spider graph of the Java model,
-showing the `java.lang.VerifyError` class and its two constructors.
-
-    <img src="javamodel.png">     **Figure 20.1**   Spider
-diagram of the Java model
+your workspace.
 
 Using a utility method provided by `JavaCore`, a Java model is obtained
 for the workspace. Using the `IJavaModel`, the Java projects can be
