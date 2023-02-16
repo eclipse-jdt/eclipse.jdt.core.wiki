@@ -11,7 +11,7 @@ JDT/Core is the Java infrastructure of the Java IDE. It includes:
   - A Java Document Model providing API for manipulating a structured
     Java source document.
   - Code assist and code select support.
-  - An indexed based search infrastructure that is used for searching,
+  - An index based search infrastructure that is used for searching,
     code assist, type hierarchy computation, and refactoring. The Java
     search engine can accurately find precise matches either in sources
     or binaries.
@@ -33,5 +33,21 @@ also does not depend on any particular Java UI and can be run headless.
     github](https://github.com/eclipse-jdt/eclipse.jdt.core)
 
 ## Subpages
+
+[JDT Core/Null Analysis](Null-Analysis)\
+[JDT Core/Null Analysis/Null Contracts](Null-Contracts)\
+[JDT Core/Null Analysis/Options](Options)\
+[JDT Core/Null Analysis/Adopting Null Annotations](Adopting-Null-Annotations)\
+[JDT Core/Null Analysis/External Annotations](External-Annotations)\
+[JDT Core/Plan/4.8](4.8)\
+[JDT Core/Plan/4.8/JEP323](4.8/JEP323)\
+[JDT Core/Plan/4.8/JEP286](4.8/JEP286)\
+[JDT Core/Plan/4.8/JEP325](4.8/JEP325)\
+[JDT Core/Plan/4.9](4.9)\
+[JDT Core/Plan/4.10](4.10)\
+[JDT Core/Plan/Java](Java)\
+[JDT Core/Java7](Java7)\
+[JDT Core/Java8](Java8)\
+[JDT Core/Java9](Java9)
 
 [Category:Eclipse_Project](https://wiki.eclipse.org/Category:Eclipse_Project "wikilink")
