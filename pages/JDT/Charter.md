@@ -20,10 +20,10 @@ with the limited resources, the question of what to contribute has a
 major significance. We have categorized the work we do to make it easier
 to focus on what's important. New contributors will also do well if they
 adhere to picking up items from this list with appropriate expectations
-for review timelines. 
+for review timelines. 
 
 At the planning phase of each release (See [JDT
-Planning](https://wiki.eclipse.org/JDT/Charter#JDT_Planning.C2.A0)),
+Planning](#JDT-planning)),
 bugs are targeted to specific milestones of the release. We have
 prioritized the bugs based on the following guideline. There are a set
 of routine tasks that takes a significant bandwidth and time;
@@ -31,20 +31,20 @@ nevertheless, they are a must-do with high priority.
 
 ### JDT priorities
 
-#### Blocker Issues 
+#### Blocker Issues 
 
-Blocker bugs would be high on the priority. 
+Blocker bugs would be high on the priority. 
 
 #### Java Language Enhancements associated with new Java Releases
 
 New Java Language features released twice a year, brings along a host of
-new features. 
+new features. 
 
 #### Supporting new JUnit releases
 
 Some JUnit releases will have new features to implement.
 
-#### Routine Tasks 
+#### Routine Tasks 
 
 1.  Daily
     1.  Inbox triaging for the new bugs
@@ -82,37 +82,37 @@ Some JUnit releases will have new features to implement.
 4.  Releng Activities
       - Verify ecj and javac comparison results weekly
 
-#### Technical Debt 
+#### Technical Debt 
 
 Technical debts from the recent releases would come in the next priority
-category. 
+category. 
 
-#### Bugs 
+#### Bugs 
 
-1.  General bugs would come next. 
+1.  General bugs would come next. 
 2.  We may put explicit 'helpwanted' tags may be put on certain bugs to
     serve two purposes - a) to fix the issue and b) to help aspiring
     committers (contributors) to start and contribute something that
     fits in the overall plan.
 3.  Contributors interested in improving JDT are encouraged to pick up
-    these bugs for a particular release with priority.  Add a comment to
-    the bug with a time-line if you want it to be assigned to you. 
+    these bugs for a particular release with priority.  Add a comment to
+    the bug with a time-line if you want it to be assigned to you. 
 
 #### Voted Features
 
 1.  If a feature is requested by multiple people using the "vote"
-    feature, this can be included in the plan. 
+    feature, this can be included in the plan. 
 2.  General expectation is that, as a contributor, if you require help /
-    guidance, that needs to be planned during the planning phase.  Hence
+    guidance, that needs to be planned during the planning phase.  Hence
     it is important to let others know before the planning phase, if you
-    need help / guidance. 
+    need help / guidance. 
 
-#### General Programming Improvement (GPI) bugs 
+#### General Programming Improvement (GPI) bugs 
 
 1.  We will term a bug as a GPI bug if it's primary objective is to
-    rewrite existing code with later library constructs, or improving 
+    rewrite existing code with later library constructs, or improving 
     readability or anything to do with general program improvement
-    without fixing a bug or adding a new feature. 
+    without fixing a bug or adding a new feature. 
 2.  Each release will have a root GPI bug with the details listing
     allowed number of GPI bugs, milestones, explicit guidelines,
     exceptions etc. which will be the parent for all GPI bugs.
@@ -129,10 +129,10 @@ category. 
         considered as mass GPIs. If not explicitly mentioned, we suggest
         it to default to 1000 lines or 50 files.
     2.  All the mass changes should be targeted only for M1 milestone or
-        a milestone designated by Project lead. 
+        a milestone designated by Project lead. 
     3.  Needless to mention explicitly, whoever contributing the changes
         are responsible for the follow up fixes or regressions.
-        Otherwise, the initial changes will be reverted. 
+        Otherwise, the initial changes will be reverted. 
     4.  All mass changes need to be reviewed carefully before releasing
         to ensure that they do not cause any unwanted modification (e.g.
         semantic change, addition of new warning, etc.).
@@ -144,8 +144,8 @@ category. 
         alter the maximum allowed number of mass changes.
 7.  Performance GPIs
     1.  Any bug that claims to improve the performance should have data
-        to prove that such a change will bring performance improvement. 
-    2.  Additionally,  a performance improvement should also give data
+        to prove that such a change will bring performance improvement. 
+    2.  Additionally,  a performance improvement should also give data
         that the place of optimization is indeed a bottle-neck affecting
         existing code.
     3.  Post the gerrit patch, performance data before and after the
@@ -162,7 +162,7 @@ some tasks falling under routine category, everything else is tracked by
 a bug. It is important to set the Bugzilla fields like Assignee, Target
 Milestone, Status, etc. correctly for better querying and monitoring.
 This section details the workflow of a JDT bug. As a bug moves through
-various stages,  the tasks and information required are listed below:
+various stages,  the tasks and information required are listed below:
 
 1.  New
     1.  A newly reported bug is in this state.
@@ -179,7 +179,7 @@ various stages,  the tasks and information required are listed below:
         is acknowledged as a bug but assignee is default unless someone
         takes up the work
     8.  Separate bugs to be created in JDT Core, UI, and Debug for
-        releasing any changes in the respective components. 
+        releasing any changes in the respective components. 
 2.  Assigned
     1.  A committer who is assigned the task or a project lead moves the
         bug into Assigned state.
@@ -257,9 +257,9 @@ responsibilities of a contributor or committer from the JDT perspective?
         the discretion of the project lead and may vary with components
         and the state of code at that point in time.
 2.  Responsibilities
-    1.  We as new contributors are expected to contact the committers or
+    1.  We as new contributors are expected to contact the committers or
         the leads and choose appropriate bugs.
-    2.  We as contributors are expected to do the routine tasks as well
+    2.  We as contributors are expected to do the routine tasks as well
         probably as a secondary owner as decreed by lead.
     3.  Initially, the contributor is expected to focus on one
         particular area and build expertise in that domain/component.
@@ -277,13 +277,13 @@ responsibilities of a contributor or committer from the JDT perspective?
         contributions.
     2.  Only when the project lead gives the go-ahead for the new
         committer to continue without the review, the committer can
-        fully get the review waived. 
+        fully get the review waived. 
     3.  Follow up bugs from a committer's/contributor's previously
-        released patches should take higher priority over new features. 
+        released patches should take higher priority over new features. 
     4.  Committers should adhere to the JDT charter and help new
         contributors to do the same.
 
-## JDT Planning 
+## JDT Planning 
 
 JDT leads will plan activities for every release based on the items and
 guidelines from the previous sections. Everything will be via root bug
@@ -297,7 +297,7 @@ for the next release.
     on the root bug during the planning phase. JDT contributors can
     discuss and evaluate the proposals based on the above guidelines and
     the leads can include them in the release plan based on the outcomes
-    of these discussions. 
+    of these discussions. 
 2.  Each component can choose to have individual bugs, if they choose
     to, then the approved planned item bugs should be the children of
     the JDT root bug for easy tracking.
