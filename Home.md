@@ -6,11 +6,11 @@
 [JDT Core](JDT-Core)\
 [JDT Core Programmer Guide](JDT-Core-Programmer-Guide)\
 [JDT Core Committer FAQ](JDT-Core-Committer-FAQ)\
-[FAQ How do I extend the JDT?](FAQ-How-do-I-extend-the-JDT?)\
-[FAQ How do I manipulate Java code?](FAQ-How-do-I-manipulate-Java-code?)\
-[FAQ How do I create and examine an AST?](FAQ-How-do-I-create-and-examine-an-AST?)\
-[FAQ What is an AST?](FAQ-What-is-an-AST?)\
-[FAQ What is the Java model](FAQ-What-is-the-Java-model?)\
+[FAQ How do I extend the JDT?](FAQ-How-do-I-extend-the-JDT%3F)\
+[FAQ How do I manipulate Java code?](FAQ-How-do-I-manipulate-Java-code%3F)\
+[FAQ How do I create and examine an AST?](FAQ-How-do-I-create-and-examine-an-AST%3F)\
+[FAQ What is an AST?](FAQ-What-is-an-AST%3F)\
+[FAQ What is the Java model](FAQ-What-is-the-Java-model%3F)\
 [JDT/FAQ](FAQ)\
 [JDT/Charter](Charter)\
 [JDT Core/Null Analysis](Null-Analysis)\
