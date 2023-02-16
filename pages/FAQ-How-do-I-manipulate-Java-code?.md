@@ -2,7 +2,7 @@ JDT offers a number of mechanisms for manipulating Java programs. It can
 be a daunting task to figure out which of these options best suits your
 needs. Each mechanism has different capabilities and trade-offs,
 depending on exactly what you want to do. Here is a quick rundown of
-whats available.
+what is available.
 
 The first option is to use the <i>Java model</i> API. This API is
 intended primarily for browsing and manipulating Java projects on a
