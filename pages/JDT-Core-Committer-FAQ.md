@@ -14,19 +14,18 @@ developing the JDT/Core component.
 
 ### How do I contribute to this FAQ?
 
-Simply edit this page. You will need to [log
-in](http://bugs.eclipse.org/bugs/index.cgi?GoAheadAndLogIn=1) using your
-bugzilla username and password to gain access. If you don't have a
-Bugzilla account, you can [create a new
-one](http://bugs.eclipse.org/bugs/createaccount.cgi).
+If you are a JDT committer, edit this page after cloning [the wiki repository](https://github.com/eclipse-jdt/eclipse.jdt.core/wiki). If you are not a JDT committer, open an issue at the [JDT core project](https://github.com/eclipse-jdt/eclipse.jdt.core/issues) and explain the desired wiki changes.
 
 ### What should I do after contributing to this FAQ?
 
-You should send a message to jdt-dev@eclipse.org with the diff url (e.g.
-<http://wiki.eclipse.org/index.php?title=JDT_Core_Committer_FAQ&diff=50788&oldid=50780>)
+You should send a message to `jdt-dev@eclipse.org` with the diff url (the commit link)
 so that every JDT/Core committer is aware of the change.
 
 ## Setup IDE and workspace
+
+> **_NOTE:_** Note: For occasional contributors the easiest way to get started is: [JDT Code Setup Using Oomph](https://wiki.eclipse.org/JDT_Code_Setup_Using_Oomph)\
+> Still for regular contributors / committers the below description is preferrable as it allows you to always use the latest I-Build, which seems not to work using the Oomph approach, which starts with a released Eclipse *package*.
+
 
 Use either the **"Eclipse IDE for Eclipse Committers"** or **"Eclipse
 IDE for RCP and RAP Developers"**. It can be downloaded from:
@@ -35,26 +34,26 @@ IDE for RCP and RAP Developers"**. It can be downloaded from:
 ### Cloning the JDT/Core sourcecode
 
 All the JDT/Core code is in the Eclipse GIT repository. You need to
-clone <git://git.eclipse.org/r/jdt/eclipse.jdt.core.git> and import the
+clone <https://github.com/eclipse-jdt/eclipse.jdt.core.git> and import the
 following projects from that repository:
 
-  - eclipse.jdt.core\\org.eclipse.jdt.annotation
-  - eclipse.jdt.core\\org.eclipse.jdt.annotation_v1
-  - eclipse.jdt.core\\org.eclipse.jdt.apt.core
-  - eclipse.jdt.core\\org.eclipse.jdt.apt.pluggable.core
-  - eclipse.jdt.core\\org.eclipse.jdt.apt.pluggable.tests
-  - eclipse.jdt.core\\org.eclipse.jdt.apt.tests
-  - eclipse.jdt.core\\org.eclipse.jdt.apt.ui
-  - eclipse.jdt.core\\org.eclipse.jdt.compiler.apt
-  - eclipse.jdt.core\\org.eclipse.jdt.compiler.apt.tests
-  - eclipse.jdt.core\\org.eclipse.jdt.compiler.tool
-  - eclipse.jdt.core\\org.eclipse.jdt.compiler.tool.tests
-  - eclipse.jdt.core\\org.eclipse.jdt.core
-  - eclipse.jdt.core\\org.eclipse.jdt.core.tests.builder
-  - eclipse.jdt.core\\org.eclipse.jdt.core.tests.compiler
-  - eclipse.jdt.core\\org.eclipse.jdt.core.tests.model
-  - eclipse.jdt.core\\org.eclipse.jdt.core.tests.performance
-  - eclipse.jdt.core\\org.eclipse.jdt.core.ecj.validation (Optional)
+  - `eclipse.jdt.core/org.eclipse.jdt.annotation`
+  - `eclipse.jdt.core/org.eclipse.jdt.annotation_v1`
+  - `eclipse.jdt.core/org.eclipse.jdt.apt.core`
+  - `eclipse.jdt.core/org.eclipse.jdt.apt.pluggable.core`
+  - `eclipse.jdt.core/org.eclipse.jdt.apt.pluggable.tests`
+  - `eclipse.jdt.core/org.eclipse.jdt.apt.tests`
+  - `eclipse.jdt.core/org.eclipse.jdt.apt.ui`
+  - `eclipse.jdt.core/org.eclipse.jdt.compiler.apt`
+  - `eclipse.jdt.core/org.eclipse.jdt.compiler.apt.tests`
+  - `eclipse.jdt.core/org.eclipse.jdt.compiler.tool`
+  - `eclipse.jdt.core/org.eclipse.jdt.compiler.tool.tests`
+  - `eclipse.jdt.core/org.eclipse.jdt.core`
+  - `eclipse.jdt.core/org.eclipse.jdt.core.tests.builder`
+  - `eclipse.jdt.core/org.eclipse.jdt.core.tests.compiler`
+  - `eclipse.jdt.core/org.eclipse.jdt.core.tests.model`
+  - `eclipse.jdt.core/org.eclipse.jdt.core.tests.performance`
+  - `eclipse.jdt.core/org.eclipse.jdt.core.ecj.validation` (Optional)
 
 The project `org.eclipse.jdt.core.ecj.validation` only checks that the
 classes in source folders `org.eclipse.jdt.core\compiler` and
@@ -65,46 +64,42 @@ source folders and will signal errors, if any class outside this scope
 is used. The project itself is not intended for editing.
 
 You also need to clone
-<git://git.eclipse.org/gitroot/jdt/eclipse.jdt.core.binaries.git> and
+<https://github.com/eclipse-jdt/eclipse.jdt.core.binaries.git> and
 import the following project from that repository:
 
-  - eclipse.jdt.core.binaries.git\\org.eclipse.jdt.core.tests.binaries
+  - `eclipse.jdt.core.binaries.git/org.eclipse.jdt.core.tests.binaries`
 
 You also need to clone
-<git://git.eclipse.org/gitroot/platform/eclipse.platform.releng.git> and
+<https://github.com/eclipse-platform/eclipse.platform.releng.git> and
 import the following projects from that repository:
 
-  - eclipse.platform.releng\\org.eclipse.test.performance
-  - eclipse.platform.releng\\org.eclipse.test.performance.win32 (only If
-    you're using windows)
+  - `eclipse.platform.releng/org.eclipse.test.performance`
+  - `eclipse.platform.releng/org.eclipse.test.performance.win32` (only If
+    you're on Windows)
 
 Please install and enable the POM Version Tool in all your workspaces:
 
-  - [Pom Version
-    Tool](https://wiki.eclipse.org/index.php/Version_Numbering#pom.xml_Versions)
+  - [Pom Version Tool](https://wiki.eclipse.org/index.php/Version_Numbering#pom.xml_Versions)
 
-### How do I create a Git repository connection?
+### Eclipse platform contribution guide
 
-Go through <http://wiki.eclipse.org/Platform-releng/Git_Workflows> to
-see how to set up Egit and create repository connections. If you're not
-a committer you should use http instead of ssh, with user id as
-'anonymous' and password left blank.
+For the basics of how contribute to any Eclipse part, check the [Eclipse platform contribution guide](https://github.com/eclipse-platform/.github/blob/main/CONTRIBUTING.md).
 
 ### Which branch should I use?
 
-Bugfixes and new features should be committed to **refs/for/master**
-using gerrit. The following branches are used:
+Bugfixes and new features should be propagated to **master**
+using a [PR](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests). The following branches are used:
 
-  - [master](http://git.eclipse.org/c/jdt/eclipse.jdt.core.git/?h=master):
+  - [master](https://github.com/eclipse-jdt/eclipse.jdt.core/tree/master):
     used for the development of the upcoming release.
   - R4_x_maintenance: used for the maintenance of a release. For
     example,
-    [R4_20_maintenance](http://git.eclipse.org/c/jdt/eclipse.jdt.core.git/?h=R4_20_maintenance)
+    [R4_20_maintenance](https://github.com/eclipse-jdt/eclipse.jdt.core/tree/R4_20_maintenance)
     is used for the maintenance of 4.20.
 
 ### Configuring the workspace
 
-Getting the sourcecode is the first and the biggest step, but there are
+Getting the source code is the first and the biggest step, but there are
 a few more steps
 
   - JDT/Core uses project-specific settings for compiler
@@ -112,33 +107,26 @@ a few more steps
     get when you clone the Git repository. So you do not have to worry
     about configuring these.
 
-<!-- end list -->
-
-  - Get a 1.8 JDK and set it up in the "Installed JREs" section in the
+  - Get a 17 JDK and set it up in the "Installed JREs" section in the
     Eclipse preferences under "Java". You will need this for JDT/Core
     and tests. You cannot use language features or APIs of Java versions
-    greater than 1.8 while writing your code.
-
-<!-- end list -->
+    greater than 11 while writing your code.
 
   - Install [execution environment
     descriptions](https://wiki.eclipse.org/Execution_Environments#Installing_Execution_Environment_Descriptions).
 
-<!-- end list -->
-
-  - For development in the master branch, the **target platform** should
-    be the latest 4.6 I-build. By default, the Eclipse SDK will use the
+  - For development in the `master` branch, the **target platform** should
+    be the latest 4.27 I-build. By default, the Eclipse SDK will use the
     Running Platform as the target platform. However you may want to use
     a different Eclipse version for development, e.g. an older stable
     version of Eclipse. In such a case you should still download the
-    latest 4.6 I-build and use that as the target platform.
+    latest 4.27 I-build and use that as the target platform.
 
 <!-- end list -->
 
   - Enable **API tooling**, and specify an [appropriate API
     baseline](https://wiki.eclipse.org/Version_Numbering#API_Baseline_in_API_Tools "wikilink").
-    For example, for 4.5 development the baseline should be 4.4.2 or
-    4.4.1 or 4.4 in that order depending on availability of the release.
+    For example, for 4.28 development the baseline should be 4.27.
     Read [Ayushman's
     blogpost](http://eclipseandjazz.blogspot.in/2011/10/of-invalid-references-to-system.html)
     here for more on this.
@@ -149,8 +137,8 @@ We currently don't have a formatter profile available. But the rule is
 that you should try to format your code as the surrounding code. If you
 are not sure, use the Eclipse \[built-in\] formatter profile which is
 very close to the JDT/Core team's formatting style. Always follow
-the [Eclipse Platform's Standards, Conventions and
-Guidelines](http://dev.eclipse.org/conventions.html),
+the [Eclipse Platform's Standards, Conventions and
+Guidelines](https://wiki.eclipse.org/Development_Conventions_and_Guidelines),
 
 ### Comments in code
 
@@ -159,7 +147,7 @@ Guidelines](http://dev.eclipse.org/conventions.html),
   - Only add comments that explain non-obvious algorithms or data
     structures. Only add a reference to a bug if it contains a lot of
     discussions that lead to the current solution, or if the code is a
-    workaround for an open bug. Show Annotations (git blame) is usually
+    workaround for an open bug. Show Annotations (`git blame`) is usually
     good enough to reveal the history.
   - References to **JLS** sections are actually very useful when trying
     to understand the relation of our implementation to the
@@ -178,17 +166,17 @@ There are a few things that you should know about our testing process:
 
   - Most tests are included in **org.eclipse.jdt.core.tests.\***
     projects.
-  - If you create a new TestCase make sure to add it to the correct test
+  - If you create a new `TestCase` make sure to add it to the correct test
     suite.
   - To launch an existing test, open it in the editor, click on "Run
     Configurations..." in the coolbar, and create a new "JUnit Plug-in
     Test". Go to the "Main" tab and choose "Run an application" and
     select "\[No Application - Headless Mode\]". Also select the runtime
     JRE as the latest and greatest version of java that JDT supports.
-    Currently, it is the JavaSE 12. Make sure you have a 12 JDK with
+    Currently, it is the JavaSE 20. Make sure you have a 20 JDK with
     you.
   - To launch all the JDT/Core tests at once,
-    [org.eclipse.jdt.core.tests.RunJDTCoreTests](http://git.eclipse.org/c/jdt/eclipse.jdt.core.git/tree/org.eclipse.jdt.core.tests.model/src/org/eclipse/jdt/core/tests/RunJDTCoreTests.java)
+    [org.eclipse.jdt.core.tests.RunJDTCoreTests](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core.tests.model/src/org/eclipse/jdt/core/tests/RunJDTCoreTests.java)
     should be run.
   - If you want to make a good impression, write tests. This goes for
     any project, of course.
@@ -197,7 +185,7 @@ There are a few things that you should know about our testing process:
 
 Running tests from the IDE is certainly the easiest approach during
 development. If you still need to run tests from the command line, you
-might actually let jenkins do it, by submitting your change to gerrit.
+might actually let jenkins do it, by submitting your change in a PR.
 If you still want to run tests locally from the command line, here's
 how:
 
@@ -219,16 +207,18 @@ environment descriptions mentioned elsewhere.
 ~~**Caveat**: inside the toolchain file, it says you're specifying a
 path to a JDK, which appears to be imprecise: you need to point to a
 JRE, so if you have a JDK installed in `/your/path/jdk1.8` the toolchain
-must point to `/your/path/jdk1.8/jre`\!~~ *According to  this should no
+must point to `/your/path/jdk1.8/jre`\!~~ *According to  [https://bugs.eclipse.org/bugs/show_bug.cgi?id=514471#c57](https://bugs.eclipse.org/bugs/show_bug.cgi?id=514471#c57) should no
 longer be an issue in tycho 1.1.0 and newer.*
 
 Also note, that apparently you need to define `JAVA_HOME` to point to
-your JDK 1.8 install.
+your JDK 17 install.
 
 At this point you can run the full build and test of JDT/Core saying
 
-`mvn clean verify -V -B -Dmaven.test.skip=false  -Dmaven.repo.local=/path/to/local/maven/repo \`
-` -f pom.xml -P build-individual-bundles -P bree-libs`
+```
+mvn clean verify -V -B -Dmaven.test.skip=false  -Dmaven.repo.local=/path/to/local/maven/repo \
+ -f pom.xml -P build-individual-bundles -P bree-libs
+```
 
 In this command line only the two profiles `build-individual-bundles`
 and `bree-libs` are Eclipse specific, the rest is standard Maven.
@@ -245,7 +235,9 @@ previous module builds (using `install`).
 Since running all tests takes a long time, you may want to reduce this
 to an individual test class. You can do this by saying s.t. like this:
 
-` mvn verify ... -Dtest=org.eclipse.jdt.core.tests.compiler.regression.NullAnnotationTest`
+```
+ mvn verify ... -Dtest=org.eclipse.jdt.core.tests.compiler.regression.NullAnnotationTest
+```
 
 ## What should I do before committing a fix?
 
@@ -260,8 +252,8 @@ to an individual test class. You can do this by saying s.t. like this:
     can continue reading these steps , otherwise jump to [\#Releasing to
     gerrit code review](#Releasing-to-gerrit-code-review "wikilink").
   - Choose **Team \> Commit**... in EGit to open the Commit dialog. In
-    the commit comments, mention the complete bug summary, starting with
-    the bug number. E.g.: "Fixed bug 12345: Eclipse compiler bug".
+    the commit comments, mention the complete bug summary, ending with
+    the issue number. E.g.: "Fixed #12345".
       - Alternatively, a commit can be incrementally crafted using the
         **Git Staging** view.
   - Make sure the author and committer fields contain correct
@@ -272,7 +264,7 @@ to an individual test class. You can do this by saying s.t. like this:
   - Right-click on the jdt.core repo in the "Git Repositories" view and
     click "Push...". Click next after ensuring that the destination git
     repo is the correct one
-    (ssh://userid@git.eclipse.org:29418/jdt/eclipse.jdt.core.git). In
+    (<https://github.com/eclipse-jdt/eclipse.jdt.core.git>). In
     the ref spec setting, choose the current branch you're working on as
     "source" and in the "destination", type refs/heads/master (or
     refs/heads/R4_x_maintenance or refs/for/userid/topicBranch
@@ -282,40 +274,44 @@ to an individual test class. You can do this by saying s.t. like this:
   - Add a comment in the Bugzilla bug that includes a link to the commit
     (<http://git.eclipse.org/c/jdt/eclipse.jdt.core.git/commit/?id=><commitId>).
 
-### Releasing to gerrit code review
+### How to contribute to github projects
 
-1\. Choose **Team \> Commit**... in Egit to open the Commit dialog. In
-the commit comments, mention the complete bug summary. Eg: "Fixed bug
-12345: Eclipse compiler bug". Also select the "Compute change-id for
-gerrit code review" button on the top right corner of the dialog as
-shown below. The change-id will be 00... here but as soon as you press
-the commit button, egit will populate this with a valid change-id. (The
-change-id makes sure that the patch goes in as a fresh patch set to the
-existing gerrit review request. For each subsequent patch, you should
-use the same change-id.)
+See the [guide for contributing to github projects](https://docs.github.com/en/get-started/quickstart/contributing-to-projects). Mostly the same process applies for contributing to JDT Core, as its repository is hosted on `github`.
 
-![Image:Gerrit-add-change-id.png](images/Gerrit-add-change-id.png
-"Image:Gerrit-add-change-id.png")
+### Committing and creating a PR for review
+
+1\. Choose **Team \> Commit**... in EGit to open the Commit dialog. In
+the commit comments, mention the complete bug summary. E.g.:
+
+```
+Title, summarize the change
+
+... explain the bug ...
+
+... explain the change ...
+
+Fixed: #12345
+```
 
 2\. If you're not a committer, select the 'Add Signed-off-by' button to
 add a 'Signed-off-by: Your Name \<email@example.com\>' line after the
 change-id.
+
 3\. Make sure the author and committer fields contain correct
 credentials. If you're releasing a patch for another person, please add
 their name and email in the "author" field. Click 'Commit'.
+
 4\. Do a 'pull' on the jdt.core git repo so that you have the latest
 version of the code.
+
 5\. Right-click on the jdt.core repo in the "Git repositories"
-perspective and click "Push to Gerrit...". Ensure that the destination
+perspective and click "Push Branch 'branch_name'...". Ensure that the destination
 git repo is the correct one
-(ssh://userid@git.eclipse.org:29418/jdt/eclipse.jdt.core.git). Set the
-Gerrit branch to refs/for/master (or refs/for/R3_x_maintenance or
-refs/for/userid/topicBranch according to where you want to push). Now
-click 'Finish'. The result will show a new branch getting created, but
-in fact the actual result is the patch is pushed to Gerrit\!
-6\. Go to the URL <https://git.eclipse.org/r/#/>. Here you will see the
-new changes you just pushed. Click on them and mark someone for
-review.
+(<https://github.com/your_fork/eclipse.jdt.core>). Set the branch to `refs/for/master` (or `refs/for/R4_x_maintenance` according to where you want to push). Now
+click 'Finish'.
+
+6\. Create a `github` PR. See the [guide for creating a PR](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request).
+
 *Things to note:*
 
   - If you're not a committer, you should ask for your patch to be
@@ -332,52 +328,24 @@ review.
 ### Additional steps to take if you're a committer releasing a contributor's patch
 
 If you're a committer reviewing a contributor's patch in gerrit and want
-to +2 the review, hold on and read the steps below
+to merge the PR, hold on and read the steps below:
 
 1.  The contributed patch will have both author and committer fields set
     to the credentials of the contributor. You need to change the
     'committer' field to reflect your credentials.
-2.  To do so, please fetch the patch into Eclipse from gerrit (see the
-    section "Fetching a patch from gerrit").
+2.  To do so, please fetch the patch from the contributors fork (e.g. by adding an extra remote to their fork).
 3.  Without changing anything, choose "Team\>Commit.." and then click
     the "Amend commit" button on top right corner of the commit dialog.
     Now change the 'committer' field to fill in your name and email id
     "registered with Gerrit" (imp. otherwise push will fail).
-4.  Now make sure the change-id is part of the commit message and click
-    commit.
+4.  Now click commit.
 5.  (Optional, but recommended to keep the repo history clean) Rebase on
-    top of origin/master if the change in targetted for master. In case
+    top of origin/master if the change in targeted for master. In case
     the rebase fails, ask the contributor to do it, no need to waste
     your time solving conflicts.
-6.  Push to refs/for/<destination branch> as instructed in step 4 of
-    "Releasing to gerrit code review" above.
-7.  Go to the gerrit link, and mark the patch as +2 for review, and +1
-    each for verified and ip clean.
-8.  Gerrit auto-releases the patch to git. Close the bugzilla bug.
-
-### Fetching a patch from gerrit
-
-1\. To fetch a patch from gerrit into Eclipse, go to the Gerrit URL
-where the review is requested. Click the patch set you want to fetch.
-Copy the ref as shown below. This will be the source branch to fetch
-from Gerrit.
-
-![Image:Gerrit-patch-branch.png](images/Gerrit-patch-branch.png
-"Image:Gerrit-patch-branch.png")
-
-2.Now go to "Git Repositories" perspective in Eclipse and right-click on
-jdt.core repo and choose "Fetch from Gerrit...". 3.Paste the path copied
-in step 1 above in the "Change" as shown below.
-
-![Image:Fetch-from-gerrit.png](images/Fetch-from-gerrit.png
-"Image:Fetch-from-gerrit.png")
-
-4\. Click Finish and you will have a new branch created with the
-changes.
-
-See
-[EGit/User_Guide\#Fetching_a_change_from_a_Gerrit_Code_Review_Server](https://wiki.eclipse.org/EGit/User_Guide#Fetching_a_change_from_a_Gerrit_Code_Review_Server "wikilink")
-for more info.
+6.  Push to refs/for/<destination branch> as instructed in step 4 of [Releasing to github code review](#Committing-and-creating-a-PR-for-review) above.
+7.  Push the target branch to your remote for <https://github.com/eclipse-jdt/eclipse.jdt.core.git>.
+8.  Close the `github` issue.
 
 ### What if another committer makes changes in my code?
 
@@ -394,30 +362,7 @@ first to be modified in order to be applied on top of the maintenance
 branch's code. It may be easy or tricky depending on how the patch's
 code area has been touched in the branch.
 
-The bug is either in RESOLVED/FIXED or VERIFIED/FIXED state, which means
-respectively either in **State 2** or in **State 2.1** according to the
-[JDT/Core bug life
-cycle](#What-is-the-JDT.2FCore-bugs-life-cycle.3F "wikilink").
-
-So depending of that state, when the fix is ready, you have to:
-
-1.  Set the target of the bug and all its duplicates to the
-    corresponding maintenance target (e.g. 3.4.2)
-2.  Release the fix in the maintenance branch (e.g. R3_4_maintenance
-    branch)
-3.  Add the corresponding comment (e.g. *Released for 3.4.2*)
-4.  Set the Status Whiteboard to:
-    1.  if the bug is in **State 2.1**: "To be verified for
-        <maintenance target>" (e.g. *To be verified for 3.4.2*)
-        *Note that in this case, the bug might need to be reopened if
-        the maintenance stream was frozen owing to a service release end
-        of cycle (see [JDT/Core bug life cycle (State
-        2.2)](#What-is-the-JDT.2FCore-bugs-life-cycle.3F "wikilink").*
-    2.  if the bug is in **State 2**: "To be verified for
-        <next milestone>" (e.g. *To be verified for 3.5M3*).
-        *Note that in this case, the bug might not be reopened
-        (typically if the fix is the same than in master branch or
-        released at the same time...)*
+Create a new issue for the backport and follow the contribution procedure with the target maintenance branch.
 
 ## Releasing to Git
 
@@ -434,11 +379,17 @@ file is either removed or updated for the subsequent build(s).
 
 ### What comment should I associate with a commit?
 
-The comment of a commit should be of the form: fixed bug
-<bug number with summary>, e.g.
+The comment of a commit should be of the form:
 
-  - fixed bug 12345: Eclipse compiler bug
-  - fixed doc for bug 12345
+```
+Title, summarize the change
+
+... explain the bug ...
+
+... explain the change ...
+
+Fixed: #12345
+```
 
 ### Can I release code during the milestone week?
 
@@ -476,7 +427,7 @@ It is generally advisable to not release anything on the build input day
 till the build completes.However, if you have an important fix to
 release and you're not 100% sure that it will be done before the build
 input starts , then just ask to delay it until you're ready by sending
- a note to jdt-core-dev. As the process can be shorten a little bit, it
+ a note to jdt-core-dev. As the process can be shorten a little bit, it
 is possible to accept **<u>safe</u>** contribution until one hour before
 the build input starts... But of course you should not abuse this
 flexibility.
@@ -495,21 +446,18 @@ this change.
 
   - If the build state version is changed, you can add the following
     entry:
-
-<!-- end list -->
-
-    <li>Fix for <a href="http://bugs.eclipse.org/bugs/show_bug.cgi?id=?????">bug ?????</a> required the build state format to change.
+```
+    <li>Fix for <a href="http://bugs.eclipse.org/bugs/show_bug.cgi?id=?????">bug ?????</a> required the build state format to change.
         As a consequence, a full rebuild is expected when reusing existing workspaces.
     </li>
-
+```
   - If the index version is changed, you can add the following entry:
-
-<!-- end list -->
-
-    <li>Fix for <a href="http://bugs.eclipse.org/bugs/show_bug.cgi?id=?????">bug ?????</a> required the index version to be incremented.
+```
+    <li>Fix for <a href="http://bugs.eclipse.org/bugs/show_bug.cgi?id=?????">bug ?????</a> required the index version to be incremented.
         Indexes will be automatically regenerated upon subsequent search queries (accounting for indexing notification in search progress
         dialogs).
     </li>
+```
 
 ### What are the rules to release code in the maintenance branch?
 
@@ -526,7 +474,7 @@ Time to time, people may want to release mass cleanup changes. It is
 agreed upon that the mass changes are welcome in JDT Core at M1
 milestones. A bug should be created first explaining the mass changes
 and if there is a go ahead, the patch should be put to gerrit for the M1
-time frame. IT should be noted that the BETA branch of Java support will
+time frame. It should be noted that the BETA branch of Java support will
 be merged to master every six months during the M1 time frame, and the
 owner of the cleanup bug should resolve any conflicts after the BETA
 branch is merged, and all the tests should pass. If there are many mass
@@ -552,44 +500,40 @@ case to case basis.
     necessarily be assigned to a committer straightaway. If the bug is
     valid and we feel that we currently do not have enough resources to
     spend time on that bug, the following is done:
-
-<!-- end list -->
-
-1.  The bug is assigned to the jdt-core-triaged@eclipse.org inbox
-2.  The QA contact is set to the committer responsible for fixing bugs
-    in the particular area.
-
-<!-- end list -->
+    1.  The bug is assigned to the jdt-core-triaged@eclipse.org inbox
+    2.  The QA contact is set to the committer responsible for fixing bugs in the particular area.
 
   - componentArea tags you can use are roughly given below:
 
-`     Prefix                                               Bug related to`
-` ----------------------               ----------------------------------------------------------------------------`
-` [1.5]                                  JDK 1.5 dvpt`
-` [1.6]                                  JDK 1.6 dvpt`
-` [1.7]                                  JDK 1.7 dvpt`
-` [1.8]                                  JDK 1.8 dvpt`
-` [9]                                    JDK 9 dvpt`
-` [classpath]                            Classpaths`
-` [compiler]                             Compiler (syntax, code gen, etc...)`
-` [inference]                            Type Inference in Java 8+`
-` [options]                              Compiler options`
-` [prefs]                                JavaCore preferences`
-` [javadoc]                              Javadoc comments`
-` [search]                               Search (engine, participant, etc...)`
-` [vm]                                   VM bug occurring in JDT/Core (no action)`
-` [index]                                Indexing + search in indexes`
-` [newindex]                             New Indexing as of `<https://bugs.eclipse.org/481796>
-` [builder]                              Java Builder`
-` [select]                               Code select`
-` [assist][content assist]               Code assist`
-` [format][formatter]                    Code formatter`
-` [dom]                                  DOM/AST nodes`
-` [model]                                Java model`
-` [type hierarchy]                       Type Hierarchy`
-` [null]                                 Flow analysis for null pointer problems`
-` [external]                             External Null Annotations`
-` [resource]                             Flow analysis regarding resource leaks`
+```
+     Prefix                                               Bug related to
+ ----------------------               ----------------------------------------------------------------------------
+ [1.5]                                  JDK 1.5 dvpt
+ [1.6]                                  JDK 1.6 dvpt
+ [1.7]                                  JDK 1.7 dvpt
+ [1.8]                                  JDK 1.8 dvpt
+ [9]                                    JDK 9 dvpt
+ [classpath]                            Classpaths
+ [compiler]                             Compiler (syntax, code gen, etc...)
+ [inference]                            Type Inference in Java 8+
+ [options]                              Compiler options
+ [prefs]                                JavaCore preferences
+ [javadoc]                              Javadoc comments
+ [search]                               Search (engine, participant, etc...)
+ [vm]                                   VM bug occurring in JDT/Core (no action)
+ [index]                                Indexing + search in indexes
+ [newindex]                             New Indexing as of `<https://bugs.eclipse.org/481796>
+ [builder]                              Java Builder
+ [select]                               Code select
+ [assist][content assist]               Code assist
+ [format][formatter]                    Code formatter
+ [dom]                                  DOM/AST nodes
+ [model]                                Java model
+ [type hierarchy]                       Type Hierarchy
+ [null]                                 Flow analysis for null pointer problems
+ [external]                             External Null Annotations
+ [resource]                             Flow analysis regarding resource leaks
+```
 
   - Additional classification can be handled via the "Tags" field.
     Tokens currently in use include:
@@ -650,8 +594,7 @@ picture shown above:
 
 ### What bugs are currently opened against JDT/Core?
 
-[Bugs opened and not resolved
-yet.](https://bugs.eclipse.org/bugs/buglist.cgi?query_format=advanced&short_desc_type=allwordssubstr&short_desc=&classification=Eclipse&product=JDT&component=Core&long_desc_type=allwordssubstr&long_desc=&bug_file_loc_type=allwordssubstr&bug_file_loc=&status_whiteboard_type=allwordssubstr&status_whiteboard=&keywords_type=allwords&keywords=&bug_status=NEW&bug_status=ASSIGNED&bug_status=REOPENED&bug_status=RESOLVED&resolution=LATER&resolution=REMIND&resolution=---&emailtype1=substring&email1=&emailtype2=substring&email2=&bugidtype=include&bug_id=&votes=&chfieldfrom=&chfieldto=Now&chfieldvalue=&cmdtype=doit&order=Reuse+same+sort+as+last+time&field0-0-0=noop&type0-0-0=noop&value0-0-0=)
+[Bugs opened and not resolved yet.](https://github.com/eclipse-jdt/eclipse.jdt.core/issues)
 
 ### What target milestone should be used?
 
@@ -806,7 +749,7 @@ verification progress for milestone 3.4 M2:
 
   -
     <u>all bugs to verify</u>: [all bugs
-    request](https://bugs.eclipse.org/bugs/buglist.cgi?query_format=advanced&classification=Eclipse&product=JDT&component=Core&target_milestone=3.3.1&target_milestone=3.4+M2&order=map_assigned_to.login_name%2Cbugs.bug_id&field0-0-0=bug_status&type0-0-0=notequals&value0-0-0=VERIFIED)
+    request](https://bugs.eclipse.org/bugs/buglist.cgi?query_format=advanced&classification=Eclipse&product=JDT&component=Core&target_milestone=3.3.1&target_milestone=3.4+M2&order=map_assigned_to.login_name%2Cbugs.bug_id&field0-0-0=bug_status&type0-0-0=notequals&value0-0-0=VERIFIED)\
     <u>bugs that Frederic must verify</u>: [verifier's bugs
     request](https://bugs.eclipse.org/bugs/buglist.cgi?query_format=advanced&classification=Eclipse&product=JDT&component=Core&target_milestone=3.3.1&target_milestone=3.4+M2&order=map_assigned_to.login_name%2Cbugs.bug_id&field0-0-0=bug_status&type0-0-0=notequals&value0-0-0=VERIFIED&field0-1-0=assigned_to&type0-1-0=regexp&value0-1-0=frederic)
 
