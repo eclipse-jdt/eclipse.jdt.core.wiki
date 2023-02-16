@@ -14,10 +14,6 @@ Many issues of **working with JDT/Core source code** are covered in the
 [JDT Core Committer FAQ](JDT-Core-Committer-FAQ "wikilink"),
 specifically:
 
-  - The [Coding](https://wiki.eclipse.org/JDT_Core_Committer_FAQ#Coding "wikilink") section
-    covers getting the code from git and getting it to compile in your
-    workspace
-
 If the answer to your question is neither there nor here, [ask the
 question](FAQ#if-your-question-is-not-answered-above).
 
@@ -33,22 +29,18 @@ Indexes of declarations, references and type hierarchy relationships.
 
 ### Searching steps
 
-1.  [\#Indexing](#Indexing "wikilink") phase
+1.  [Indexing](#Indexing "wikilink") phase
 2.  Get the file names from indexes
 3.  Validate the scope
 4.  Parse the file and find out matching nodes
 5.  Resolve types (see
-    [CompilationUnitDeclaration\#resolve()](http://git.eclipse.org/c/jdt/eclipse.jdt.core.git/tree/org.eclipse.jdt.core/compiler/org/eclipse/jdt/internal/compiler/ast/CompilationUnitDeclaration.java#n528))
+    [CompilationUnitDeclaration\#resolve()](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core.compiler.batch/src/org/eclipse/jdt/internal/compiler/ast/CompilationUnitDeclaration.java#L622))
     and narrow down matches reported from index
 6.  Create the appropriate model element and call the requestor
 
 ### Indexing
 
-~~For information about the new index, see [this
-page](https://wiki.eclipse.org/JDT_Core_Index_Programmer_Guide)~~ As of
-the "new index" has been removed.
-
-Information about the ~~legacy~~ actual index:
+Information about the index:
 
   - Stored in files in workspace/.metadata/org.eclipse.jdt.core
   - Separate index file for each class path entry (shared across
@@ -70,46 +62,54 @@ Guide/MetaIndex](MetaIndex "wikilink")
 If there is a search result for the given pattern, but a problem (e.g.
 errors in code, incomplete class path) occurred, the match is considered
 as
-[inaccurate](http://git.eclipse.org/c/jdt/eclipse.jdt.core.git/tree/org.eclipse.jdt.core/search/org/eclipse/jdt/core/search/SearchMatch.java#n47).
+[inaccurate](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core/search/org/eclipse/jdt/core/search/SearchMatch.java#L50).
 
 Inaccurate matches used to be called
-[potential](http://git.eclipse.org/c/jdt/eclipse.jdt.core.git/tree/org.eclipse.jdt.core/search/org/eclipse/jdt/core/search/IJavaSearchResultCollector.java#n60)
+[potential](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core/search/org/eclipse/jdt/core/search/IJavaSearchResultCollector.java#L63)
 matches and as such can still be seen in the
-[tests](http://git.eclipse.org/c/jdt/eclipse.jdt.core.git/tree/org.eclipse.jdt.core.tests.model/src/org/eclipse/jdt/core/tests/model/JavaSearchBugsTests2.java)
+[tests](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core.tests.model/src/org/eclipse/jdt/core/tests/model/JavaSearchBugsTests2.java)
 and tracing messages.
 
 ### Using the APIs, an example
 
 Create a search pattern:
 
-`SearchPattern pattern = SearchPattern.createPattern(`
-` "foo(*) int", `
-` IJavaSearchConstants.METHOD, `
-` IJavaSearchConstants.DECLARATIONS, `
-` SearchPattern.R_PATTERN_MATCH`
-`);`
+```
+SearchPattern pattern = SearchPattern.createPattern(
+ "foo(*) int", 
+ IJavaSearchConstants.METHOD, 
+ IJavaSearchConstants.DECLARATIONS, 
+ SearchPattern.R_PATTERN_MATCH
+);
+```
 
 Create a search scope:
 
-`IJavaSearchScope scope = SearchEngine.createWorkspaceScope();`
+```
+IJavaSearchScope scope = SearchEngine.createWorkspaceScope();
+```
 
 Collect results using SearchRequestor subclass:
 
-`SearchRequestor requestor = new SearchRequestor() {`
-` public void acceptSearchMatch(SearchMatch match) {`
-`   System.out.println(match.getElement());`
-` }`
-`};`
+```
+SearchRequestor requestor = new SearchRequestor() {
+ public void acceptSearchMatch(SearchMatch match) {
+   System.out.println(match.getElement());
+ }
+};
+```
 
 Start search:
 
-`new SearchEngine().search(`
-` pattern, `
-` new SearchParticipant[] { SearchEngine.getDefaultSearchParticipant()}, `
-` scope, `
-` requestor, `
-` null /*progress monitor*/`
-`);`
+```
+new SearchEngine().search(
+ pattern, 
+ new SearchParticipant[] { SearchEngine.getDefaultSearchParticipant() }, 
+ scope, 
+ requestor, 
+ null /*progress monitor*/
+);
+```
 
 ## AST
 
@@ -128,26 +128,35 @@ To run unit tests follow the instructions under
 [JDT Core Committer FAQ\#Unit Testing](JDT-Core-Committer-FAQ#unit-testing "wikilink").
 
 New Java Search tests should be added to
-[JavaSearchBugsTests2](http://git.eclipse.org/c/jdt/eclipse.jdt.core.git/tree/org.eclipse.jdt.core.tests.model/src/org/eclipse/jdt/core/tests/model/JavaSearchBugsTests2.java).
+[JavaSearchBugsTests2](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core.tests.model/src/org/eclipse/jdt/core/tests/model/JavaSearchBugsTests2.java).
 
 ## Performance tests
 
 To run performance tests you need to have the following projects in your
 workspace:
 
-  - org.eclipse.jdt.core.tests.performance
-  - org.eclipse.jdt.core.tests.binaries
-  - org.eclipse.test.performance
-  - org.eclipse.test.performance.win32 (if you're on Windows)
-
-More info about obtaining the JDT/Core source code can be found here:
-[JDT Core Committer FAQ\#Where is the JDT Core code?](https://wiki.eclipse.org/JDT_Core_Committer_FAQ#Where_is_the_JDT.2FCore_code.3F "wikilink").
+  - `org.eclipse.jdt.core.tests.performance`
+  - `org.eclipse.jdt.core.tests.binaries`
+  - `org.eclipse.test.performance`
+  - `org.eclipse.test.performance.win32` (if you're on Windows)
 
 Useful VM arguments:
 
-  - \-Dmeasures=1 to reduce number of measurements to 1, default is 10
-  - \-Dprint=true to print more test details on the console
-  - \-Ddebug=true to print debug info on the console
+  - `-Dmeasures=1` to reduce number of measurements to 1, default is 10
+  - `-Dprint=true` to print more test details on the console
+  - `-Ddebug=true` to print debug info on the console
 
 # Subpages
 
+[MetaIndex](MetaIndex)\
+[Completion](Completion)\
+[ECJ](ECJ)\
+[ECJ/Investigating](Investigating)\
+[ECJ/Parse](Parse)\
+[ECJ/Testing](Testing)\
+[ECJ/Bindings](Bindings)\
+[ECJ/Generate](Generate)\
+[ECJ/AST](AST)\
+[ECJ/Analyse](Analyse)\
+[ECJ/Lookups](Lookups)\
+[ECJ/Lambda](Lambda)
