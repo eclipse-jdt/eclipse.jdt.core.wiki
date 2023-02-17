@@ -113,15 +113,12 @@ and greater):
 
   - **Java development user guide**
       - **Reference \> Preferences \> Java \> Compiler \>
-        Errors/Warnings**
-          -
+        Errors/Warnings**\
             scroll down to **Null analysis** -- [read
             online](http://help.eclipse.org/topic/org.eclipse.jdt.doc.user/reference/preferences/java/compiler/ref-preferences-errors-warnings.htm)
-      - **Tasks \> Improving Java code quality**
-    <!-- end list -->
-      -
+      - **Tasks \> Improving Java code quality**\
         **\> Using null annotations** [read
-        online](http://help.eclipse.org/topic/org.eclipse.jdt.doc.user/tasks/task-using_null_annotations.htm?cp=1_3_9_0)
+        online](http://help.eclipse.org/topic/org.eclipse.jdt.doc.user/tasks/task-using_null_annotations.htm?cp=1_3_9_0)\
         **\> Using null type annotations** [read
         online](http://help.eclipse.org/topic/org.eclipse.jdt.doc.user/tasks/task-using_null_type_annotations.htm&cp=1_3_9_1)
         (*since Luna*)
@@ -180,37 +177,36 @@ following steps should help:
 
   - Open the compiler preferences for your project:
 
-:\* Ensure compliance is 1.5 or higher
+    - Ensure compliance is 1.5 or higher
 
-:\* Find the section **Null analysis** and select **Enable
-annotation-based null analysis**
-
-::![Image:annotation-based-null-analysis.png](images/annotation-based-null-analysis.png
+    - Find the section **Null analysis** and select **Enable
+annotation-based null analysis**\
+    ![Image:annotation-based-null-analysis.png](images/annotation-based-null-analysis.png
 "Image:annotation-based-null-analysis.png")
 
-:\* You will be prompted to update the severity of some null-related
+    - You will be prompted to update the severity of some null-related
 problems, this is recommended.
 
   - Apply any of the annotations `@NonNull`, `@Nullable` or
     `@NonNullByDefault` in your code.
       - The annotation will be unresolvable at first, but a quick fix is
-        offered to update the project setup:
-    <!-- end list -->
-      -
+        offered to update the project setup:\
         (see also: [Help: Setup of the build
         path](http://help.eclipse.org/topic/org.eclipse.jdt.doc.user/tasks/task-using_null_annotations.htm&cp=1_3_9_0_2&anchor=buildpath_setup))
           - **Copy library with default annotations to build path**
             (plain Java projects)
-        For Plug-in projects it is recommended to add an optional,
+       - For Plug-in projects it is recommended to add an optional,
         versioned dependency to the bundle `org.eclipse.jdt.annotation`
   - Define `@NonNull` as the default at the granularity of your choice
     (package/type):
-      - **package**: add a file `package-info.java` with contents like
-        this:
-          -
-            `@NonNullByDefault package org.my.pack.age;`
-      - **type**: add `@NonNullByDefault` to the type declaration.
+    - package: add a file `package-info.java` with contents like this:\
+    `@NonNullByDefault package org.my.pack.age;`
+    - **type**: add `@NonNullByDefault` to the type declaration.
   - At this point you should see plenty of new errors and warnings
+
+> **Hints:**\
+Setting the default to `@NonNull` is the recommended option for new projects, but for existing projects this could require a major clean-up in terms of inserting explicit `@Nullable` annotations in many locations. Experience shows, that this is a non-trivial task since in existing code the original intention, which parameter/return value should be allowed to be null, is usually blurred. Here starting with no default but adding individual annotations where the intention is clear will cause less disruption. This incremental approach should be seen as a long-term yet low effort task, not only for getting rid of NPEs but also for sorting the responsibilities in the code, which may have eroded over time.
+For more hints on adpoting these annotations see [Adoption Null Annotations](Adopting-Null-Annotations).
 
 #### Cleaning up
 
@@ -225,7 +221,7 @@ quickfix:
 - ![Image:Quickfix_error_obj.gif](images/Quickfix_error_obj.gif
     "Image:Quickfix_error_obj.gif") Null type mismatch:
     required '@NonNull Foo' but the provided value is specified as
-    @Nullable
+    @Nullable\
     not in JDT 3.8.0 - see https://bugs.eclipse.org/bugs/show_bug.cgi?id=337977#c19
 - ![Image:Quickfix_error_obj.gif](images/Quickfix_error_obj.gif
     "Image:Quickfix_error_obj.gif") Null type mismatch:
@@ -234,13 +230,13 @@ quickfix:
 - ![Image:Quickfix_warning_obj.gif](images/Quickfix_warning_obj.gif
     "Image:Quickfix_warning_obj.gif") Null type safety: The
     expression of type Foo needs unchecked conversion to conform to
-    '@NonNull Foo'
-** Fixable for these locations: return statements**:
+    '@NonNull Foo'\
+    **Fixable for these locations: return statements**:\
         Note that the mentioned @NonNull declaration may be implicit via
         an applicable default
         In cases 3) and 4) use only with care: the compiler has no clear
-        indication if @Nullable was actually intended or not
-        The fix is:
+        indication if @Nullable was actually intended or not\
+        The fix is:\
         ![Image:Correction_change.gif](images/Correction_change.gif
         "Image:Correction_change.gif") Declare method return
         as @Nullable
@@ -249,10 +245,10 @@ quickfix:
     yields false: The variable x is specified as @NonNull
 - ![Image:Quickfix_error_obj.gif](images/Quickfix_error_obj.gif
     "Image:Quickfix_error_obj.gif") Redundant null check: The
-    variable x is specified as @NonNull
+    variable x is specified as @NonNull\
 **Fixable for these locations: null check for a method
-        parameter**
-        The fix is:
+        parameter**\
+        The fix is:\
         ![Image:Correction_change.gif](images/Correction_change.gif
         "Image:Correction_change.gif") Declare method
         parameter as @Nullable
@@ -260,14 +256,14 @@ quickfix:
         deleted.
 - ![Image:Quickfix_error_obj.gif](images/Quickfix_error_obj.gif
     "Image:Quickfix_error_obj.gif") The return type is
-    incompatible with the @NonNull return from SuperFoo.foo()
-**Location: declaration of an overriding method**
+    incompatible with the @NonNull return from SuperFoo.foo()\
+**Location: declaration of an overriding method**\
         Note again that the mentioned @NonNull declaration may be due to
-        a default.
-        Possible fixes are:
+        a default.\
+        Possible fixes are:\
         ![Image:Correction_change.gif](images/Correction_change.gif
         "Image:Correction_change.gif") Change return type of
-        foo(..) to '@NonNull'
+        foo(..) to '@NonNull'\
         ![Image:Correction_change.gif](images/Correction_change.gif
         "Image:Correction_change.gif") Change return type of
         overridden foo(..) to '@Nullable'
@@ -296,13 +292,13 @@ quickfix:
 - ![Image:Quickfix_error_obj.gif](images/Quickfix_error_obj.gif
     "Image:Quickfix_error_obj.gif") Missing nullable
     annotation: inherited method from SuperClass declares this parameter
-    as @Nullable
-**Location: Parameter declaration of an overriding method**
-        Quick fix is either of:
+    as @Nullable\
+**Location: Parameter declaration of an overriding method**\
+        Quick fix is either of:\
         ![Image:Correction_change.gif](images/Correction_change.gif
         "Image:Correction_change.gif") Change parameter type
         to @NonNull
-        ![Image:Correction_change.gif](images/Correction_change.gif
+        ![Image:Correction_change.gif](images/Correction_change.gif\
         "Image:Correction_change.gif") Change parameter type
         to @Nullable
 
@@ -348,11 +344,13 @@ is `org.eclipse.jdt.annotation.NonNullByDefault`.
 This annotation can be applied to any package, Java type or method, and
 has the following effect:
 
-  - Java ≤ 1.7: The annotation affects all method returns and parameters
+  - **Java ≤ 1.7:**\
+    The annotation affects all method returns and parameters
     with undefined null status within their scope.
     Starting with Eclipse Kepler, also fields are affected (see ).
 
-  - Java ≥ 1.8: Many more
+  - **Java ≥ 1.8:**\
+    Many more
     [locations](http://help.eclipse.org/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/annotation/DefaultLocation.html)
     are affected, but local variables are intentionally unaffected by
     any default.
@@ -372,64 +370,64 @@ At the current point the following bugs are resolved:
 
 **Since 3.8 (Juno):**
 
-  - .- ![Image:Ok_green.gif](images/Ok_green.gif
+  - [bug 186342](https://bugs.eclipse.org/bugs/show_bug.cgi?id=186342) \- ![Image:Ok_green.gif](images/Ok_green.gif
     "Image:Ok_green.gif") \[compiler\]\[null\] Using
     annotations for null checking
 
-  - \- ![Image:Ok_green.gif](images/Ok_green.gif
+  - [bug 334455](https://bugs.eclipse.org/bugs/show_bug.cgi?id=334455) \- ![Image:Ok_green.gif](images/Ok_green.gif
     "Image:Ok_green.gif") UI for new preferences regarding
     null annotations (plus a dup: ).
 
-  - \- ![Image:Ok_green.gif](images/Ok_green.gif
+  - [bug 334457](https://bugs.eclipse.org/bugs/show_bug.cgi?id=334457) \- ![Image:Ok_green.gif](images/Ok_green.gif
     "Image:Ok_green.gif") \[compiler\]\[null\] check
     compatibility of inherited null contracts
 
-  - \- ![Image:Ok_green.gif](images/Ok_green.gif
+  - [bug 331647](https://bugs.eclipse.org/bugs/show_bug.cgi?id=331647) \- ![Image:Ok_green.gif](images/Ok_green.gif
     "Image:Ok_green.gif") \[compiler\]\[null\] support
     flexible default mechanism for null-annotations
 
-  - \- ![Image:Ok_green.gif](images/Ok_green.gif
+  - [bug 365208](https://bugs.eclipse.org/bugs/show_bug.cgi?id=365208) \- ![Image:Ok_green.gif](images/Ok_green.gif
     "Image:Ok_green.gif") \[compiler\]\[batch\] command line
     options for annotation based null analysis
 
 **Since 4.3 (Kepler):**
 
-  - \- ![Image:Ok_green.gif](images/Ok_green.gif
+  - [bug 331649](https://bugs.eclipse.org/bugs/show_bug.cgi?id=331649) \- ![Image:Ok_green.gif](images/Ok_green.gif
     "Image:Ok_green.gif") \[compiler\]\[null\] consider null
     annotations for fields
 
-  - \- ![Image:Ok_green.gif](images/Ok_green.gif
+  - [bug 363368](https://bugs.eclipse.org/bugs/show_bug.cgi?id=383368) \- ![Image:Ok_green.gif](images/Ok_green.gif
     "Image:Ok_green.gif") \[compiler\]\[null\] syntactic null
     analysis for field references
 
-  - \- ![Image:Ok_green.gif](images/Ok_green.gif
+  - [bug 337977](https://bugs.eclipse.org/bugs/show_bug.cgi?id=337977) \- ![Image:Ok_green.gif](images/Ok_green.gif
     "Image:Ok_green.gif") \[quick fix\] Add quickfixes for
     null annotations
 
-  - \- ![Image:Ok_green.gif](images/Ok_green.gif
+  - [bug 388281](https://bugs.eclipse.org/bugs/show_bug.cgi?id=388281) \- ![Image:Ok_green.gif](images/Ok_green.gif
     "Image:Ok_green.gif") \[compiler\]\[null\] inheritance of
     null annotations as an option
 
 **Since 4.4 (Luna):**
 
-  - \- ![Image:Ok_green.gif](images/Ok_green.gif
+  - [bug 392099](https://bugs.eclipse.org/bugs/show_bug.cgi?id=392099) \- ![Image:Ok_green.gif](images/Ok_green.gif
     "Image:Ok_green.gif") \[1.8\]\[compiler\]\[null\] Apply
     null annotation on types for null analysis - *requires Java 8*
 
 **Since 4.5 (Mars):**
 
-  - \- ![Image:Ok_green.gif](images/Ok_green.gif
+  - [bug 331651](https://bugs.eclipse.org/bugs/show_bug.cgi?id=331651) \- ![Image:Ok_green.gif](images/Ok_green.gif
     "Image:Ok_green.gif") \[compiler\]\[null\] Support
     external null annotations for libraries - see
     [JDT Core/Null Analysis//External Annotations](Null-Analysis#external-annotations "wikilink")
 
 **Since 4.8 (Photon):**
 
-  - \- ![Image:Ok_green.gif](images/Ok_green.gif
+  - [bug 507109](https://bugs.eclipse.org/bugs/show_bug.cgi?id=507109) \- ![Image:Ok_green.gif](images/Ok_green.gif
     "Image:Ok_green.gif") \[9\] Consider @NonNullByDefault in
     module-info
 
-  - \- ![Image:Ok_green.gif](images/Ok_green.gif
+  - [bug 518839](https://bugs.eclipse.org/bugs/show_bug.cgi?id=518839) \- ![Image:Ok_green.gif](images/Ok_green.gif
     "Image:Ok_green.gif") \[null\] Null-checks should honor
     @TypeQualifierDefault to reduce the scope of what's checked
 
@@ -438,7 +436,7 @@ At the current point the following bugs are resolved:
 The following bugzillas address future improvements of the above
 strategy:
 
-  - \- ![Image:Glass.gif](images/Glass.gif
+  - [bug 414237](https://bugs.eclipse.org/bugs/show_bug.cgi?id=414237) \- ![Image:Glass.gif](images/Glass.gif
     "Image:Glass.gif") \[compiler\]\[null\] Support a
     @LazyNonNull annotation for fields
 
