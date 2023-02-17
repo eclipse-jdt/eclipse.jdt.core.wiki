@@ -2,6 +2,10 @@ This page is a simple starting point for where to begin when wanting to
 contribute to the JDT project using Oomph. The goal of this wiki page is
 to help users to set up coding workspace for JDT components using Oomph.
 
+> **Note**\
+There is also a more comprehensive page [Eclipse_Platform_SDK_Provisioning](https://wiki.eclipse.org/Eclipse_Platform_SDK_Provisioning), which explains how to pull in even more Eclipse projects and also explains working with Oomph in more detail.
+
+
 ## Setting up Oomph
 
 Oomph can be extracted to a local folder after downloading it from
@@ -15,8 +19,8 @@ FAQ is available at [Eclipse_Oomph_FAQ](https://wiki.eclipse.org/Eclipse_Oomph_F
 ### Selecting Advanced Mode
 
 Code setup using Oomph Installer for Eclipse is available in Advanced
-mode.
-![<File:OomphAdvancedMode.PNG>](OomphAdvancedMode.PNG
+mode.\
+![Image:OomphAdvancedMode.PNG](images/OomphAdvancedMode.PNG
 "File:OomphAdvancedMode.PNG")
 
 ### Commonly used Preferences
@@ -26,28 +30,30 @@ preferences across all workspaces.
 Oomph can manage following preferences and by enabling the last
 preference (Enable Oomph Preference Recorder), any preference set later
 can be managed by Oomph:
-\* Refresh Resources Automatically?
-\* Show Line Numbers in Editors?
-\* Check Spelling in Text Editors?
-\* Execute Jobs in Background?
-\* Encode Text Files with UTF-8?
-\* Enable Oomph Preference Recorder?
+* Refresh Resources Automatically?
+* Show Line Numbers in Editors?
+* Check Spelling in Text Editors?
+* Execute Jobs in Background?
+* Encode Text Files with UTF-8?
+* Enable Oomph Preference Recorder?
 
 ### Eclipse Product and Version selection
 
 Select Eclipse Product as <B>"Eclipse IDE for Java Developers"</B>
 Product version can be selected as required.
 
-![<File:ProductSelection.PNG>](ProductSelection.PNG
+![Image:ProductSelection.PNG](images/ProductSelection.PNG
 "File:ProductSelection.PNG")
 
 ### Project Selection
 
 Projects to be selected for components JDT Core, JDT UI and JDT debug:
 
-![<File:CoreProject.PNG>](CoreProject.PNG
-"File:CoreProject.PNG")![<File:UIProject.PNG>](UIProject.PNG
-"File:UIProject.PNG")![<File:DebugProject.PNG>](DebugProject.PNG
+![Image:CoreProject.PNG](images/CoreProject.PNG
+"File:CoreProject.PNG")
+![Image:UIProject.PNG](images/UIProject.PNG
+"File:UIProject.PNG")
+![Image:DebugProject.PNG](images/DebugProject.PNG
 "File:DebugProject.PNG")
 
 ### Variable Selection
@@ -75,7 +81,7 @@ for details.
 Choose the "Product Version" you want. Take care of the java version.
 For 2020-06 we need java 8.
 
-![<File:ScreenshotOOMP1.png>](ScreenshotOOMP1.png
+![Image:ScreenshotOOMP1.png](images/ScreenshotOOMP1.png
 "File:ScreenshotOOMP1.png")
 
 ### Projects
@@ -83,7 +89,7 @@ For 2020-06 we need java 8.
 Choose the projects - all JDT projects and platform news for the "News &
 Noteworthy" pages could be useful.
 
-![<File:ScreenshotOOMP2_checkprojects.png>](ScreenshotOOMP2_checkprojects.png
+![Image:ScreenshotOOMP2_checkprojects.png](images/ScreenshotOOMP2_checkprojects.png
 "File:ScreenshotOOMP2_checkprojects.png")
 
 ### Variables
@@ -91,31 +97,31 @@ Noteworthy" pages could be useful.
 It automatically increases a postfix number in case you have already a
 oomph based project with the same name.
 
-![<File:ScreenshotOOMP3_entervalues.png>](ScreenshotOOMP3_entervalues.png
+![Image:ScreenshotOOMP3_entervalues.png](images/ScreenshotOOMP3_entervalues.png
 "File:ScreenshotOOMP3_entervalues.png")
 
 ### Review
 
 Review tasks
 
-![<File:ScreenshotOOMP4_reviewtasks.png>](ScreenshotOOMP4_reviewtasks.png
+![Image:ScreenshotOOMP4_reviewtasks.png](images/ScreenshotOOMP4_reviewtasks.png
 "File:ScreenshotOOMP4_reviewtasks.png")
 
 ### Task execution
 
 Now you have to wait for the git fetch operation.
 
-![<File:ScreenshotOOMP5_waitforsetup.png>](ScreenshotOOMP5_waitforsetup.png
+![Image:ScreenshotOOMP5_waitforsetup.png](images/ScreenshotOOMP5_waitforsetup.png
 "File:ScreenshotOOMP5_waitforsetup.png")
 
-![<File:ScreenshotOOMP6_finish.png>](ScreenshotOOMP6_finish.png
+![Image:ScreenshotOOMP6_finish.png](images/ScreenshotOOMP6_finish.png
 "File:ScreenshotOOMP6_finish.png")
 
 ### First build
 
 After everything is there it builds all projects.
 
-![<File:ScreenshotOOMP7_build.png>](ScreenshotOOMP7_build.png
+![Image:ScreenshotOOMP7_build.png](images/ScreenshotOOMP7_build.png
 "File:ScreenshotOOMP7_build.png")
 
 ### Switch git branch
@@ -123,26 +129,26 @@ After everything is there it builds all projects.
 To switch to the 4.16 (2020-06) branch you have to open the view for the
 git repositories.
 
-![<File:ScreenshotOOMP8_opengit.png>](ScreenshotOOMP8_opengit.png
+![Image:ScreenshotOOMP8_opengit.png](images/ScreenshotOOMP8_opengit.png
 "File:ScreenshotOOMP8_opengit.png")
 
 Double click on the "Remote Tracking" branch for
 "origin/R4_16_maintenance".
 
-![<File:ScreenshotOOMP9_remoteTracking.png>](ScreenshotOOMP9_remoteTracking.png
+![Image:ScreenshotOOMP9_remoteTracking.png](images/ScreenshotOOMP9_remoteTracking.png
 "File:ScreenshotOOMP9_remoteTracking.png")
 
 Confirm the dialog to checkout. Repeat that for all git repositories you
 have.
 
-![<File:ScreenshotOOMP10_createBranch.png>](ScreenshotOOMP10_createBranch.png
+![Image:ScreenshotOOMP10_createBranch.png](images/ScreenshotOOMP10_createBranch.png
 "File:ScreenshotOOMP10_createBranch.png")
 
 ### Switch baseline
 
 Now go to Navigate-\>Open Setup-\>Workspace.
 
-![<File:ScreenshotOOMP11_navigatesetupworkspace.png>](ScreenshotOOMP11_navigatesetupworkspace.png
+![Image:ScreenshotOOMP11_navigatesetupworkspace.png](images/ScreenshotOOMP11_navigatesetupworkspace.png
 "File:ScreenshotOOMP11_navigatesetupworkspace.png")
 
 Copy and Paste the following snippet to the "workspace" node.
@@ -163,19 +169,19 @@ Copy and Paste the following snippet to the "workspace" node.
 </xmi:XMI>
 ```
 
-![<File:ScreenshotOOMP12_pasteonworkspace.png>](ScreenshotOOMP12_pasteonworkspace.png
+![Image:ScreenshotOOMP12_pasteonworkspace.png](images/ScreenshotOOMP12_pasteonworkspace.png
 "File:ScreenshotOOMP12_pasteonworkspace.png")
 
 ### Task execution to fix baseline
 
 Save. Then Help-\>Perform Setup Tasks
 
-![<File:ScreenshotOOMP13_runsetuptasks.png>](ScreenshotOOMP13_runsetuptasks.png
+![Image:ScreenshotOOMP13_runsetuptasks.png](images/ScreenshotOOMP13_runsetuptasks.png
 "File:ScreenshotOOMP13_runsetuptasks.png")
 
 Hit "Finish" button.
 
-![<File:ScreenshotOOMP14_finish.png>](ScreenshotOOMP14_finish.png
+![Image:ScreenshotOOMP14_finish.png](images/ScreenshotOOMP14_finish.png
 "File:ScreenshotOOMP14_finish.png")
 
 Now you have a checkout of 4.16 (2020-06) where you can work on.
