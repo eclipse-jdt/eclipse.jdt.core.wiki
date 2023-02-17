@@ -5,6 +5,11 @@ signatures can be explained as contracts between the method
 implementation and its clients. Each part of a null contract implies an
 obligation for one side and a guarantee for the other side.
 
+
+> **More general use of null annotations**\
+Note, that eventually null annotations shall be applicable more generally than just to method signatures, but still the concept of contracts might help some people to better understand how to use null annotations.
+
+
 #### Method Parameters
 
 When a method parameter is specified as **nullable** this defines the
@@ -89,7 +94,7 @@ method must repeat the inherited signature including any null
 annotations.
 
   -
-    *This behavior has been made configurable through  -
+    *This behavior has been made configurable through [bug 388281](https://bugs.eclipse.org/bugs/show_bug.cgi?id=388281) -
     \[compiler\]\[null\] inheritance of null annotations as an option*
 
 However, the rules for safe polymorphic calls still allow the following
