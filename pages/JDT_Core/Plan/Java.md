@@ -53,8 +53,10 @@ Planning data to be filled if needed - else track via bugs
 |UI                        |0d|0d|
 |Debug                     |0d|0d|
 
+<br>
+
 | <span style="color:lightgreen">■</span> | Probable Feature   |
-|                                         | ------------------ |
+|-----------------------------------------|--------------------|
 | <span style="color:green">■</span>      | Highly Probable    |
 | <span style="color:#C8A2C8">■</span>    | Unlikely candidate |
 | <span style="color:#FFCCCB">■</span>    | Complex/High Risk  |
