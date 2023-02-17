@@ -148,15 +148,15 @@ Useful VM arguments:
 
 # Subpages
 
-[MetaIndex](MetaIndex)\
-[Completion](Completion)\
+[MetaIndex](ECJ-MetaIndex)\
+[Completion](ECJ-Completion)\
 [ECJ](ECJ)\
-[ECJ/Investigating](Investigating)\
-[ECJ/Parse](Parse)\
-[ECJ/Testing](Testing)\
-[ECJ/Bindings](Bindings)\
-[ECJ/Generate](Generate)\
-[ECJ/AST](AST)\
-[ECJ/Analyse](Analyse)\
-[ECJ/Lookups](Lookups)\
-[ECJ/Lambda](Lambda)
+[ECJ/Investigating](ECJ-Investigating)\
+[ECJ/Parse](ECJ-Parse)\
+[ECJ/Testing](ECJ-Testing)\
+[ECJ/Bindings](ECJ-Bindings)\
+[ECJ/Generate](ECJ-Generate)\
+[ECJ/AST](ECJ-AST)\
+[ECJ/Analyse](ECJ-Analyse)\
+[ECJ/Lookups](ECJ-Lookups)\
+[ECJ/Lambda](ECJ-Lambda)

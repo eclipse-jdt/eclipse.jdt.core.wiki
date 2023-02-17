@@ -259,15 +259,15 @@ Existing tricks to fine-tune order of processing steps:
 
 # Subpages
 
-[JDT Core Programmer Guide/ECJ/AST](AST)\
-[JDT Core Programmer Guide/ECJ/Analyse](Analyse)\
-[JDT Core Programmer Guide/ECJ/Bindings](Bindings)\
-[JDT Core Programmer Guide/ECJ/Generate](Generate)\
-[JDT Core Programmer Guide/ECJ/Investigating](Investigating)\
-[JDT Core Programmer Guide/ECJ/Lambda](Lambda)\
-[JDT Core Programmer Guide/ECJ/Lookups](Lookups)\
-[JDT Core Programmer Guide/ECJ/Parse](Parse)\
-[JDT Core Programmer Guide/ECJ/Testing](Testing)
+[JDT Core Programmer Guide/ECJ/AST](ECJ-AST)\
+[JDT Core Programmer Guide/ECJ/Analyse](ECJ-Analyse)\
+[JDT Core Programmer Guide/ECJ/Bindings](ECJ-Bindings)\
+[JDT Core Programmer Guide/ECJ/Generate](ECJ-Generate)\
+[JDT Core Programmer Guide/ECJ/Investigating](ECJ-Investigating)\
+[JDT Core Programmer Guide/ECJ/Lambda](ECJ-Lambda)\
+[JDT Core Programmer Guide/ECJ/Lookups](ECJ-Lookups)\
+[JDT Core Programmer Guide/ECJ/Parse](ECJ-Parse)\
+[JDT Core Programmer Guide/ECJ/Testing](ECJ-Testing)
 
 ## Compilation phases
 

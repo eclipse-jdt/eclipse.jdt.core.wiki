@@ -25,4 +25,4 @@ periodic patch builds of Beta quality will be delivered as P-builds.
 Bugs](https://bit.ly/2PPu9Bg)
 
 For a Java releases driven planning please refer to [Java Releases
-Support Page](Java)
+Support Page](Planning-Java-Releases)

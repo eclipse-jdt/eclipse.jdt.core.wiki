@@ -16,8 +16,8 @@ delivered as P-builds (link updated in marketplace)
 Bugs](https://bit.ly/2rZ0kDS)
 
 For a Java releases driven planning please refer to [Java Releases
-Support Page](Java)
+Support Page](Planning-Java-Releases)
 
 ### Immediate Future
 
-[4.10 Planning Page](4.10)
+[4.10 Planning Page](Planning-4.10)
