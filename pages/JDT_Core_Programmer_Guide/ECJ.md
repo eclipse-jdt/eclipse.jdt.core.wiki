@@ -6,6 +6,9 @@ Strange enough this question does not have a single true answer.
 
 ### Project organization before 4.27
 
+> **Project refactoring**\
+As of https://github.com/eclipse-jdt/eclipse.jdt.core/issues/181 the project structure has been refactored. This section describes the state before this refactoring.
+
 The following locations contribute to the compiler:
 
   - org.eclipse.jdt.core/compiler
@@ -38,6 +41,13 @@ the following measures are relevant:
     wizard.
 
 ### Project organization since 4.27 M1
+
+> **Removed projects:**\
+With the ecj project refactoring the following projects have been removed:
+>
+>  - org.eclipse.jdt.compiler.tool - fragment merged into org.eclipse.jdt.core.compiler.batch
+>  - org.eclipse.jdt.compiler.apt - fragment merged into org.eclipse.jdt.core.compiler.batch
+>  - org.eclipse.jdt.core.ecj.validation - no longer relevant
 
 The compiler resides in plug-in `org.eclipse.jdt.core.compiler.batch`.
 This plug-in has no dependencies at runtime and a (hidden) **optional**
@@ -196,13 +206,19 @@ Looking at class `Compiler` the phases are written slightly differently:
 In addition to the sequential process outlined by the phases above, some
 computations will be triggered on demand.
 
+> **Caveat**\
+JDT had several bugs that were caused by demand-driven computations happening at an unexpected times. The question, which computation can safely be invoked at which point during compilation, doesn't have a simple answer. Some assumptions have never been made explicit.
+>
+> As an example, invoking `ReferenceBinding.getAnnotationTagBits()` can cause subtle errors when the receiver is a `SourceTypeBinding`. Then a typical effect is re-entrance of a compilation step that is not prepared for re-entrance.
+>
+> Other candidates that have caused misunderstandings in the past are methods `unResolvedMethods` and `unResolvedFields` (declared in `ReferenceBinding`), which may be doing more than what their names suggest.
+
+> **Hint**\
+Throughout the compiler implementation, many **fields** are **public** and are directly accessed all over the place. Obviously, direct field access has no effect on compilation order, hence in terms of processing order, this is OK. If, however, a field only has an **accessor method**, or if the field has documentation saying it *should* not be accessed directly, this is a start of a hint that more stuff may be happening than just reading a field, which is the first step towards influencing the order of compilation steps.
+
 Existing tricks to fine-tune order of processing steps:
 
-  - `ClassScope.deferredBoundChecks`:
-
-<!-- end list -->
-
-  -
+  - `ClassScope.deferredBoundChecks`:\
     Inside `ParameterizedQualifiedTypeReference.internalResolveLeafType`
     we normally perform a `boundCheck()`. However, in some situations,
     notably during `Scope.connectTypeVariables()` we may not be ready
@@ -215,13 +231,7 @@ Existing tricks to fine-tune order of processing steps:
     the fact that resolving annotations may happen at particularly
     unexpected points in time.
 
-<!-- end list -->
-
-  - `LookupEnvironment.deferredEnumMethods`:
-
-<!-- end list -->
-
-  -
+  - `LookupEnvironment.deferredEnumMethods`:\
     During `scanMethodForNullAnnotation()` we want to mark the generated
     enum methods "valueOf" and "values" as returning a nonnull type. To
     do so we want to add the configured nonnull annotation, but null
@@ -232,28 +242,32 @@ Existing tricks to fine-tune order of processing steps:
     if not we add the enum method to `deferredEnumMethods` for
     processing from `usesNullTypeAnnotations()`.
 
-<!-- end list -->
-
-  - `LocalDeclaration.duplicateCheckObligation`:
-
-<!-- end list -->
-
-  -
-    *This paragraph is outdated\!*
+  - `LocalDeclaration.duplicateCheckObligation`:\
+    *This paragraph is outdated\!*\
     To handle a specific scoping issue of instanceof pattern variables,
     the current implementation admits possibly-duplicate variables
     during `LocalDeclaration.resolve()`, because at that point we don't
     yet have the necessary flow information. Only later during
-    `analyseCode` we process that deferred `duplicateCheckObligation`.
+    `analyseCode` we process that deferred `duplicateCheckObligation`.\
     ![Image:Warning.gif](images/Warning.gif
     "Image:Warning.gif") <font color="red">Note, that to be
     true to the spec, more situations need flow information right during
     resolving, so the entire design of separating phases resolve and
-    analyseCode is at stake, see  </font>
+    analyseCode is at stake, see [bug 562824](https://bugs.eclipse.org/bugs/show_bug.cgi?id=562824) </font>
     ![Image:Warning.gif](images/Warning.gif
     "Image:Warning.gif").
 
 # Subpages
+
+[JDT Core Programmer Guide/ECJ/AST](AST)\
+[JDT Core Programmer Guide/ECJ/Analyse](Analyse)\
+[JDT Core Programmer Guide/ECJ/Bindings](Bindings)\
+[JDT Core Programmer Guide/ECJ/Generate](Generate)\
+[JDT Core Programmer Guide/ECJ/Investigating](Investigating)\
+[JDT Core Programmer Guide/ECJ/Lambda](Lambda)\
+[JDT Core Programmer Guide/ECJ/Lookups](Lookups)\
+[JDT Core Programmer Guide/ECJ/Parse](Parse)\
+[JDT Core Programmer Guide/ECJ/Testing](Testing)
 
 ## Compilation phases
 
