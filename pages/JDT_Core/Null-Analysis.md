@@ -206,7 +206,6 @@ problems, this is recommended.
 
 > **Hints:**\
 Setting the default to `@NonNull` is the recommended option for new projects, but for existing projects this could require a major clean-up in terms of inserting explicit `@Nullable` annotations in many locations. Experience shows, that this is a non-trivial task since in existing code the original intention, which parameter/return value should be allowed to be null, is usually blurred. Here starting with no default but adding individual annotations where the intention is clear will cause less disruption. This incremental approach should be seen as a long-term yet low effort task, not only for getting rid of NPEs but also for sorting the responsibilities in the code, which may have eroded over time.
-For more hints on adpoting these annotations see [Adoption Null Annotations](Adopting-Null-Annotations).
 
 #### Cleaning up
 

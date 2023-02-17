@@ -16,7 +16,6 @@
 [JDT Core/Null Analysis](Null-Analysis)\
 [JDT Core/Null Analysis/Null Contracts](Null-Contracts)\
 [JDT Core/Null Analysis/Options](Options)\
-[JDT Core/Null Analysis/Adopting Null Annotations](Adopting-Null-Annotations)\
 [JDT Core/Null Analysis/External Annotations](External-Annotations)\
 [JDT Core/Plan/4.8](4.8)\
 [JDT Core/Plan/4.8/JEP323](4.8/JEP323)\
