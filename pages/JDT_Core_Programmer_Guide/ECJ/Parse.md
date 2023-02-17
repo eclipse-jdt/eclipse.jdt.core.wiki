@@ -43,6 +43,16 @@ To support the above, the scanner allows limited look ahead and the
 option to "unget" an erroneously consumed token (in order to allow
 re-classification).
 
+
+> **Caveat**\
+>The above implies a few restrictions on the use of a scanner:
+>
+>  - many locations in JDT request partial scanning starting from a given context. If the input could possibly be a modular compilation unit, then the scanner needs to actually "parse" starting from the beginning of the text, in order to determine the ScanContext at the requested offset. This is done using **ScanContextDetector** which is a special VanguardParser.
+>  - ...
+>
+>Matters are further complicated in variant **CompletionScanner** as used for code completion.
+
+
 Scanner itself is 100% handcoded, but **ScannerHelper** contains several
 tables for unicode handling. Olivier Thomann is the expert for unicode
 handling.
@@ -67,10 +77,10 @@ maps those to stable constants in **ITerminalSymbols**.
         by the parser automaton).
   - Most of the main Parser class, however, is hand-written.
 
-### Generating the parser (see also ):
+### Generating the parser (see also [bug 562044](https://bugs.eclipse.org/bugs/show_bug.cgi?id=562044):
 
   - install jikespg on your local machine
-      - cf
+      - cf [bug 562044#c17](https://bugs.eclipse.org/bugs/show_bug.cgi?id=562044#c17)
       - cf [github
         branch](https://github.com/jikespg/jikespg/tree/fixes-combined)
   - define a per-workspace **String Substitution** "JIKESPG" pointing to
@@ -117,9 +127,7 @@ suffice for editing java.g:
     options, defines (macros), terminal definitions, aliases.
       - Lines starting with `Goal ::=` are parser rules with the special
         intention to setup the parser for selectively parsing a subset
-        of the grammar.
-    <!-- end list -->
-      -
+        of the grammar.\
         E.g., the rule `Goal ::= '&&' FieldDeclaration` defines that
         assigning `TokenNameAND_AND` to `Parser.firstToken` will allow
         to parse an individual field declaration (see also
@@ -129,9 +137,7 @@ suffice for editing java.g:
   - The actual parser rules are written in a **BNF** dialect, below the
     directive `$Rules`
       - Two different symbols are used to map a non-terminal to a
-        grammar expression: `::=` and `->`.
-    <!-- end list -->
-      -
+        grammar expression: `::=` and `->`.\
         Only rules using the former symbol carry actions to be performed
         by the parser (*it is not clear if this is enforced or by
         convention only*)
@@ -182,6 +188,15 @@ LALR(1), which gave rise to many tweaks and kludges like forced
 lookahead (`VanguardParser` and `Scanner.lookBack`) unusual
 Parser-Scanner communication etc. For ultimate confusion see
 [JDT Core Programmer Guide/ECJ/Completion\#Lambda Specifics](Completion#Lambda-Specifics "wikilink")
+
+> **Peculiar parser rules**\
+> Grammar java.g contains a few unexpected rules:
+>
+>  - Rules starting with `Invalid` or invoking a method `consumeInvalid...` explicitly expect some common error situations, in order to provide specific error messages.
+>  - Rules starting with `Recovery` are only invoked during syntax recovery, i.e., those may expect a valid `Parser.currentElement` (see below).
+>  - Rules of the shape `ForceNoDiet ::= $empty` are markers in the grammar, which do not correspond to any input text. Whenever the parser reaches such an empty non-terminal, a side effect is performed in the parser.
+>     -  E.g.: `EnumConstant ::= EnumConstantHeader ForceNoDiet ClassBody RestoreDiet` ensures that the body of an enum constant is always parsed in non-diet mode.
+>     -  Don't confuse such marker non-terminals with those rules terminating a recursion, like `Argumentsopt ::= $empty`
 
 ### Parser Variants:
 
@@ -349,7 +364,7 @@ Assuming that it is, then you need to just run
 org.eclipse.jdt.core/scripts/build-parser.launch. In order to provide
 the path to jikespg you need to define a per-workspace String
 Substitution "JIKESPG", see also the usage notes inside
-[build-parser.xml](https://git.eclipse.org/c/jdt/eclipse.jdt.core.git/tree/org.eclipse.jdt.core/scripts/build-parser.xml).
+[build-parser.xml](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core.compiler.batch/scripts/build-parser.xml).
 
 This would generate the files as described in \[3\], but what would
 interest you most would the Parser.java - here you will see your
@@ -394,7 +409,9 @@ Build with Parameters -\> here give the Egit refs (GERRIT_REFSPEC) -
 Goto to the patch and use copy option and click the Egit ref - something
 similar to refs/changes/31/189931/1
 
-`- Once the job completes, you'll see the output under build artifacts of the job run.`
+```
+- Once the job completes, you'll see the output under build artifacts of the job run.
+```
 
 \- Clicking in build artifacts will give you an option to download all
 files as zip or individual files.-
