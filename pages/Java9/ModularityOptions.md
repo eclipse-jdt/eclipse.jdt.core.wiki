@@ -11,11 +11,14 @@ When discussing integration in the Java Build Path configuration, will
 this be picked up by launch configurations automatically, or is more
 needed also in JDT/Debug?
 
+> \[SH\]: I have created a first [UI proposal](https://wiki.eclipse.org/Java9/ModularityOptions/UIProposal_SH) for discussion
+
+
 ## \--add-reads
 
 ### What's missing?
 
-  -
+  - [bug 526831](https://bugs.eclipse.org/bugs/show_bug.cgi?id=526831)
   - `--add-reads my.mod=XXX`
 
       - special case `--add-reads my.mod=ALL_UNNAMED`
@@ -31,7 +34,7 @@ option?
   - Does it make a difference whether reading named or unnamed modules?
       - Yes, module-info cannot say "reads ALL_UNNAMED".
   - Do we still need to support named modules?
-      - Yes, for test code. See .
+      - Yes, for test code. See [bug 526963](https://bugs.eclipse.org/bugs/show_bug.cgi?id=526963).
           - \[SH\]: Let me check if I can construct a user story for
             this (correct me if I'm wrong):
               - A project defines a module M1
@@ -110,12 +113,10 @@ option?
       - Test code is not part of the project's module, it has all the
         privileges of an unnamed module.
       - Test code is part of the project's module, but two different
-        views of that module exist: *main* and *main-and-test*
-    <!-- end list -->
-      -
+        views of that module exist: *main* and *main-and-test*\
         (*I believe this is the appropriate description for our current
         implementation*).
-    <!-- end list -->
+
       - \[TB\] Currently, test code reads the unnamed module (as maven
         does). For the use case where test code should read additional
         named modules, maven-compiler-plugin 3.8.0 now seems to support
@@ -124,7 +125,7 @@ option?
         <https://issues.apache.org/jira/browse/MCOMPILER-341>). Maybe we
         should try to support that, too?
   - Where in the UI should this option be represented?
-      - \[TB\] In that context: should we have a "test-only" flag for
+      - \[TB\] In that context: should we have a "test-only" flag for
         add-reads configurations or in general extra
         test-module-options?
       - Is it a property of a source folder?
@@ -138,7 +139,7 @@ option?
 
 ### What's missing?
 
-  - , see also
+  - [bug 529923](https://bugs.eclipse.org/bugs/show_bug.cgi?id=529923), see also [bug 525716](https://bugs.eclipse.org/bugs/show_bug.cgi?id=525716)
 
   - `--patch-module other.mod=third.location`
 
@@ -158,7 +159,7 @@ option?
       - JEP 261 speaks of a "filesystem path name of a module
         definition", but then if a module-info is found there, a warning
         is raised and the file ignored.
-      - \[TB\] This is the way to run with a test-specific
+      - \[TB\] This is the way to run with a test-specific
         module-info.java (actually main code needs to be configured to
         patch the test code). I think Remi Forax's pro build tool
         <https://github.com/forax/pro> does that.
@@ -180,7 +181,7 @@ adopting, it might help but I feel it is good to have but not a blocker.
 
 ## \--upgrade-module-path
 
-  - mentioned in
+  - mentioned in [bug 532283#c4](https://bugs.eclipse.org/bugs/show_bug.cgi?id=532283#c4)
 
 ### Use case
 
@@ -188,11 +189,7 @@ Replace a module with a custom variant of the same name, where the
 original module could either be
 
   - a system module, or
-  - an application module on the module path
-
-<!-- end list -->
-
-  -
+  - an application module on the module path\
     (\[SH\]: *why would one put a module on the module path, if later
     you want to replace that module with another one??*).
 
@@ -217,7 +214,7 @@ option could be synthesized behind the scenes (for launching).
 
 ## \--add-opens
 
-  - not a build time concept but  argues that the Java Build Path
+  - not a build time concept but [bug 531127](https://bugs.eclipse.org/bugs/show_bug.cgi?id=531127) argues that the Java Build Path
     *might* still be an intuitive location
 
 ### Solution discussion
@@ -227,7 +224,7 @@ option could be synthesized behind the scenes (for launching).
 
 ## Defining the main class
 
-  -
+  - [bug 528955](https://bugs.eclipse.org/bugs/show_bug.cgi?id=528955)
 ### Solution discussion
 
   - Build Path \> Source
