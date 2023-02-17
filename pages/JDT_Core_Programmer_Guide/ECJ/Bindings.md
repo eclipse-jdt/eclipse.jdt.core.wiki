@@ -1,3 +1,5 @@
+> **Bindings implement what some text books call "Symbols": unique values used for linking name references to their target.**
+
 ## Main Kinds of Bindings
 
 See the type hierarchy of
@@ -58,7 +60,7 @@ source entity can be represented by several distinct bindings:
   - When the same **package** exists in several modules, we create one
     `PlainPackageBinding` per module, plus a `SplitPackageBinding` to
     combine the slices into one. The current strategy concerning
-    SplitPackageBinding was developed via  and friends, which has a lot
+    SplitPackageBinding was developed via [bug 547181](https://bugs.eclipse.org/bugs/show_bug.cgi?id=547181) and friends, which has a lot
     of explanations.
   - From a **generic type** (`SourceTypeBinding` or `BinaryTypeBinding`)
     a number of parameterizations can be created using
@@ -115,7 +117,7 @@ generic outer type?
     represented by a ParameterizedTypeBinding even if the nested type
     itself declares no type parameters, because here the nested type can
     refer to type variables of the enclosing type & instance (this was
-    wrong prior to ).
+    wrong prior to [bug 460491](https://bugs.eclipse.org/bugs/show_bug.cgi?id=460491)).
 
 ## Flag vectors
 
@@ -182,7 +184,7 @@ scenarios):
 | EnumValues            | values                              | generated method `values()`                                                                                                                      |
 | EnumValueOf           | values                              | generated method `valueOf()`                                                                                                                     |
 | SwitchTable           | $SWITCH_TABLE$*enumName*           | generated lookup function for `switch` statements                                                                                                |
-| TooManyEnumsConstants | " enum constant initialization$*n*" | generated method for enum initialization if byte code cannot fit into <clinit> method, see .                                                     |
+| TooManyEnumsConstants | " enum constant initialization$*n*" | generated method for enum initialization if byte code cannot fit into <clinit> method, see .                                                     |
 | LambdaMethod          | lambda$*n*                          | Implementation of a lambda expression                                                                                                            |
 | ArrayConstructor      | lambda$*n*                          | Lambda implementation of a method reference for array allocation                                                                                 |
 | ArrayClone            | lambda$*n*                          | Lambda implementation of a method reference for array cloning                                                                                    |
