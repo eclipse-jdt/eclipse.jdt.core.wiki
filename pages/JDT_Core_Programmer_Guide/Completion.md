@@ -1,3 +1,5 @@
+> In this page we collect our understanding of how code completion is implemented, in particular the beast that is CompletionParser
+
 ## General approach
 
 While completion is a monster full of special case heuristics, let's
@@ -28,14 +30,13 @@ start by explaining the general idea:
         to support display, filtering, and applying each proposal in a
         semantically useful way.
 
+> **Principles vs heuristics**\
+Large parts of the completion machinery could be classified as "opportunistic", i.e,. a number of heuristics are applied to coerce the source code into a likely and useful AST structure, from where the completion engine can make educated guesses about useful proposals. This is essentially different from normal compiler work, e.g., which has no room for heuristics, because there's only correct (vis-a-vis JLS) or incorrect. While part of the completion implementation is actually driven by individual use cases, it is still important to identify some core principles and responsibilities. Any change that resembles an existing precedent will be much easier to understand and maintain than "inventions" in unexpected locations. The below text is a first attempt at identifying some of these principle concepts.
+
 Going deeper the big monster can be sub-divided into to sub-monsters
 
   - `CompletionParser` (together with `CompletionScanner`) ''(6 KLOC + 1
-    KLOC):
-
-<!-- end list -->
-
-  -
+    KLOC):\
     This component is responsible for trying to make sense of the
     current source code at and around the cursor location in a *purely
     syntactical* sense. Here one of the main challenges is to work
@@ -43,13 +44,7 @@ Going deeper the big monster can be sub-divided into to sub-monsters
     input due to syntax errors -- we are by definition in the middle of
     editing, so syntax errors are the norm.
 
-<!-- end list -->
-
-  - `CompletionEngine` *(\>13 KLOC in one file)*.
-
-<!-- end list -->
-
-  -
+  - `CompletionEngine` *(\>13 KLOC in one file)*.\
     This guy is responsible for all semantic aspects, like figuring out
     all types involved, finding available members, and performing
     special matching strategies like camel case, subword etc. While we
@@ -134,14 +129,14 @@ nodes:
         `attachOrphanCompletionNode()` to wrap up some parts that
         haven't yet made it into the main `astStack`.
   - With the introduction of **lambdas** this was no longer sufficient
-    and so  implemented an option to extend the source when we discover
+    and so [bug 423987](https://bugs.eclipse.org/bugs/show_bug.cgi?id=423987) implemented an option to extend the source when we discover
     we need more.
       - Later this proved problematic because at the time the source
         range was extended, the observed EOF had already muddled with
         some internal state / stacks.
-  - In  first experiments to avoid setting EOF to cursorLocation caused
+  - In [bug 473654](https://bugs.eclipse.org/bugs/show_bug.cgi?id=473654) first experiments to avoid setting EOF to cursorLocation caused
     regressions, so at that time the experiment was abandoned.
-  - Since  the strategy has been reversed indeed: we always start with a
+  - Since [bug 539685](https://bugs.eclipse.org/bugs/show_bug.cgi?id=539685) the strategy has been reversed indeed: we always start with a
     range corresponding to the **entire method body**.
       - The new method `CompletionParser.fetchNextToken()` will only
         ever answer EOF at or after `cursorLocation` when it's "safe" to
@@ -259,7 +254,7 @@ This strategy consists of two parts:
 
 ## Lambda Specifics
 
-Completion involving lambdas has essentially been implemented via  and .
+Completion involving lambdas has essentially been implemented via [bug 422468](https://bugs.eclipse.org/bugs/show_bug.cgi?id=422468) and [bug 423987](https://bugs.eclipse.org/bugs/show_bug.cgi?id=423987).
 
 ### fallBackToSpringForward()
 
@@ -267,7 +262,7 @@ This method will essentially try two strategies:
 
 1.  Can we close a pending lambda, either by the next real token, or by
     one of a fixed set of `RECOVERY_TOKENS`?
-      - Since  "real next token" should only be relevant outside of
+      - Since [bug 539685](https://bugs.eclipse.org/bugs/show_bug.cgi?id=539685) "real next token" should only be relevant outside of
         methods (field / field initializer).
 2.  If not, can we just jump to the next 'thing'?
 
@@ -275,7 +270,7 @@ For strategy (1) we first check if the `eofPosition` needs to be pushed
 past the cursor location, allowing to scan at least up-to the end of the
 current method body.
 
-For strategy (2) we keep a stack (since ) of snapshots, represented by
+For strategy (2) we keep a stack (since [bug 535743](https://bugs.eclipse.org/bugs/show_bug.cgi?id=535743)) of snapshots, represented by
 instances of CompletionParser, which mainly hold copies of the various
 stacks, plus various assist-specific fields.
 
@@ -303,7 +298,7 @@ statement that one will be replaced.
 
 ### actFromTokenOrSynthetic()
 
-Via  another strategy for closing a pending lambda has been added:
+Via [bug 473654](https://bugs.eclipse.org/bugs/show_bug.cgi?id=473654) another strategy for closing a pending lambda has been added:
 
 Method `actFromTokenOrSynthetic()` may synthesize an arbitrary sequence
 of `RECOVERY_TOKENS` as long as they can be accepted by the parser. Here
