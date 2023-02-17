@@ -7,27 +7,25 @@ clear yet.
 # Current Status at the first glance
 
 
-
-| Switch on Strings  |           Binary Literals            | Underscores in Literals |     Multi-catch     | More Precise Rethrow  |
-| :----------------: | :----------------------------------: | :---------------------: | :-----------------: | :-------------------: |
-| Try-with-Resources | Simplified Varargs Method Invocation |         Diamond         | Polymorphic Methods |      Unicode 6.0      |
-|  Update Indexing   |        Update Code Formatter         |     Update DOM/AST      |    Update Search    | Update Error Recovery |
-
 **Java 7 features**
 
+| <span style="color:#90EE90">Switch on Strings</span>  |           <span style="color:#90EE90">Binary Literals</span>            | <span style="color:#90EE90">Underscores in Literals</span> |     <span style="color:#90EE90">Multi-catch</span>    | <span style="color:#90EE90">More Precise Rethrow</span>  |
+| :----------------: | :----------------------------------: | :---------------------: | :-----------------: | :-------------------: |
+| <span style="color:#90EE90">Try-with-Resources</span> | <span style="color:#90EE90">Simplified Varargs Method Invocation</span> |         <span style="color:#90EE90">Diamond</span>         | <span style="color:#90EE90">Polymorphic Methods</span> |      <span style="color:#90EE90">Unicode 6.0</span>      |
+|  <span style="color:#90EE90">Update Indexing</span>   |        <span style="color:#90EE90">Update Code Formatter</span>         |     <span style="color:#90EE90">Update DOM/AST</span>      |    <span style="color:#90EE90">Update Search</span>    | <span style="color:#C8A2C8">Update Error Recovery</span> |
 
+<br>
 
 <table>
 <thead>
 <tr class="header">
-<th><p>  </p></th>
+<th><span style="color:#90EE90">■</span></th>
 <th><p>Completely implemented</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
-<td><p><br />
-</p></td>
+<tr>
+<td><span style="color:#C8A2C8">■</span></td>
 <td><p>Can be improved</p></td>
 </tr>
 </tbody>
@@ -53,7 +51,7 @@ clear yet.
     to support the new Try-with-Resources statement.
   - Two new constants have been added for the DOM nodes. There are the
     constants for the node type:
-       org.eclipse.jdt.core.dom.ASTNode\#UNION_TYPE
+       org.eclipse.jdt.core.dom.ASTNode\#UNION_TYPE
   - Experimental handling of
     java.dyn.MethodHandle.invokeExact(..)/invoke(..) (invokeGeneric(..)
     is now deprecated)
@@ -100,7 +98,7 @@ using the tags \[1.7\]\[compiler\]. Thank you.
 # What to do to set up the IDE
 
 Download
-[Eclipse 3.7SR2](http://www.eclipse.org/downloads/packages/eclipse-classic-372/indigosr2) for
+[Eclipse 3.7SR2](http://www.eclipse.org/downloads/packages/eclipse-classic-372/indigosr2) for
 out of the box support. Or, follow the steps below to get the JDT source
 code in an earlier build and launch a runtime workbench which will
 contain Java 7 features.
