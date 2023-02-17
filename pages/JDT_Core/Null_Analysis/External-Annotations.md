@@ -1,9 +1,7 @@
-<css> span.status {
+> **Note**\
+This page describes work in progress. Initial functionality has been released for 4.5 M6 via [bug 331651](https://bugs.eclipse.org/bugs/show_bug.cgi?id=331651) and family.\
+Released functionality is documented in: [the Eclipse help](http://help.eclipse.org/topic/org.eclipse.jdt.doc.user/tasks/task-using_external_null_annotations.htm)
 
-`   color: green;`
-`   text-decoration: underline;`
-
-} </css>
 
 ## Attaching External Annotations to libraries
 
@@ -31,31 +29,35 @@ of these four <span id="shapes">shapes</span>:
     interpreted relative to the workspace, it is interpreted as an
     absolute path in the local file system.
 
-<span class="status">Status:</span> all four shapes are support
+<span style="color:#90EE90"><u>Status:</u></span> all four shapes are support
 ![Image:Ok_green.gif](images/Ok_green.gif
 "Image:Ok_green.gif")
 
 Several <span id="packaging">**packagings**</span> of such a collection
 of external annotations have been considered:
 
-  - directory tree: this packaging is similar to how Java sources are
+  - **directory tree**\
+    this packaging is similar to how Java sources are
     stored in a directory tree, where each directory represents a
     package and each contained file represents one primary type (class,
-    interface, enum)
-    <span class="status">Status:</span> implemented
+    interface, enum)\
+    <span style="color:#90EE90"><u>Status:</u></span> implemented
     ![Image:Ok_green.gif](images/Ok_green.gif
     "Image:Ok_green.gif")
-  - zip:this packaging simply stores a directory tree in one compressed
+  - **zip**\
+    this packaging simply stores a directory tree in one compressed
     archive file, inside of which the same structure as above is
-    preserved
-    <span class="status">Status:</span> implemented
+    preserved\
+    <span style="color:#90EE90"><u>Status:</u></span> implemented
     ![Image:Ok_green.gif](images/Ok_green.gif
     "Image:Ok_green.gif")
-  - big <file:if> annotations are sparse, instead of many tiny files it
+  - **big file**\
+    if annotations are sparse, instead of many tiny files it
     might be convenient to combine annotations for many types into one
-    file. This could be one file per library or one file per package
-    <span class="status">Status:</span> *not implemented*
-  - combined:this packaging is a combination of "zip" and "directory
+    file. This could be one file per library or one file per package\
+    <span style="color:#90EE90"><u>Status:</u></span> *not implemented*
+  - **combined**\
+    this packaging is a combination of "zip" and "directory
     tree". It is proposed in order to consume existing distributions of
     external annotations in zip format, while still being able to
     incrementally add more annotations as required by the consuming
@@ -65,30 +67,30 @@ of external annotations have been considered:
     particular type would be extracted from the zip archive and stored
     as an editable file in the corresponding directory tree. Changes are
     then made to this file, which will override the content of the zip
-    archive.
-    <span class="status">Status:</span> *not implemented*
+    archive.\
+    <span style="color:#90EE90"><u>Status:</u></span> *not implemented*
 
 Individual annotation files use the **file extension** ".eea" for
 "Eclipse External Annotations". In zipped format either of ".zip" or
 ".jar" is accepted.
 
-<span class="status">Details are tracked in these bugs</span>
+<span style="color:#90EE90"><u>Details are tracked in these bugs</u></span>
 
   - JDT/Core
 
-    ![Image:Ok_green.gif](images/Ok_green.gif
+    [bug 440477](https://bugs.eclipse.org/bugs/show_bug.cgi?id=440477) ![Image:Ok_green.gif](images/Ok_green.gif
     "Image:Ok_green.gif") \[null\] Infrastructure for feeding
     external annotations into compilation
 
   - JDT/UI
 
-    ![Image:Ok_green.gif](images/Ok_green.gif
+    [bug 440815](https://bugs.eclipse.org/bugs/show_bug.cgi?id=440815) ![Image:Ok_green.gif](images/Ok_green.gif
     "Image:Ok_green.gif") External annotations need UI to be
     attached to library jars on the classpath
 
   - JDT/Debug
 
-    ![Image:Ok_green.gif](images/Ok_green.gif
+    [bug 459831](https://bugs.eclipse.org/bugs/show_bug.cgi?id=459831) ![Image:Ok_green.gif](images/Ok_green.gif
     "Image:Ok_green.gif") \[launching\] Support attaching
     external annotations to a JRE container
 
@@ -107,16 +109,18 @@ gradle. For this reason the batch compiler must be configured in
 situations where no Eclipse project is available as the context for
 compilation.
 
-  - dedicated path:Using the command line option "-annotationpath
+  - **dedicated path**\
+    Using the command line option "-annotationpath
     *location*" the batch compiler can be configured to read external
     annotations from one or more specified locations. While this allows
     to work with several annotation packages, no connection exists
     between a library and its specific annotation package (see the
-    packagings discussed above)
-    <span class="status">Status:</span> implemented
+    packagings discussed above)\
+    <span style="color:#90EE90"><u>Status:</u></span> implemented
     ![Image:Ok_green.gif](Ok_green.gif
     "Image:Ok_green.gif")
-  - from classpath:Alternatively, the batch compiler can be configured
+  - **from classpath**\
+    Alternatively, the batch compiler can be configured
     to scan the classpath used for compilation in order to search
     external annotations for any type it is reading from a library. This
     option is less efficient than other approaches, but it provides the
@@ -124,16 +128,16 @@ compilation.
     concepts of dependency management - external annotation packages can
     be just additional artifacts to put on the classpath for
     compilation. This option is enabled by specifying "-annotationpath
-    CLASSPATH"
-    <span class="status">Status:</span> implemented
+    CLASSPATH"\
+    <span style="color:#90EE90"><u>Status:</u></span> implemented
     ![Image:Ok_green.gif](images/Ok_green.gif
     "Image:Ok_green.gif")
 
-<span class="status">Details are tracked in this bug:</span>
+<span style="color:#90EE90"><u>Details are tracked in this bug:</u></span>
 
   - JDT/Core
 
-    ![Image:Ok_green.gif](images/Ok_green.gif
+    [bug 440687](https://bugs.eclipse.org/bugs/show_bug.cgi?id=440687) ![Image:Ok_green.gif](images/Ok_green.gif
     "Image:Ok_green.gif") \[compiler\]\[batch\]\[null\]
     improve command line option for external annotations
 
@@ -171,43 +175,45 @@ either of **empty**, **typeHeader**, **superType**, **memberName**,
 
 <u>Explanation of elements:</u>
 
-  - typeHeader: starts with the keyword **class** (subsuming also
+  - **typeHeader**\
+    starts with the keyword **class** (subsuming also
     interfaces and enums) followed by the qualified name of the type. If
     the next line is a signature, it is interpreted as the type
     parameters of the type.
-    superType: starts with the keyword **super** followed by the
+  - **superType**\
+    starts with the keyword **super** followed by the
     qualified name of a super type (superclass or superInterface).
     Signature on the next line will describe the type arguments of the
     super type.
-    memberName: the simple name of a field or method
-    originalSignature: directly follows a typeHeader, superType or
+  - **memberName**\
+    the simple name of a field or method
+  - **originalSignature**\
+    directly follows a typeHeader, superType or
     memberName; starts with a single blank followed by the original
     signature of the preceding element using the encoding discussed
     below
-    annotatedSignature: optionally follows the originally signature, and
+  - **annotatedSignature**\
+    optionally follows the originally signature, and
     shares the same format, except that this will contain the actual
     information about annotations
 
 <u>Overall grammar:</u>
 
-  - *annotationFile:*
-    ''typeHeader \[ originalTypeParameters \[ annotatedTypeParameters \]
-    \] {empty}
-      -
-        *{ superType \[ originalTypeArguments \[ annotatedTypeArguments
-        \] \] {empty} }*
-        *{ member }*
-  - *originalTypeParamters:*
-    *originalSignature*
-  - *annotatedTypeParameters:*
-    *annotatedSignature*
-  - *originalTypeArguments:*
-    *originalSignature*
-  - *annotatedTypeArguments:*
-    *annotatedSignature*
-  - *member:*
-    *memberName \[ originalSignature \[ annotatedSignature \] \]
-    {empty}*
+- ***annotationFile:***\
+    *typeHeader \[ originalTypeParameters \[annotatedTypeParameters \] \] {empty}*\
+    &emsp;&emsp; *{ superType \[ originalTypeArguments \[ annotatedTypeArguments \] \] {empty} }*\
+    &emsp;&emsp;*{ member }*
+- ***originalTypeParamters:***\
+  *originalSignature*
+- ***annotatedTypeParameters:***\
+  *annotatedSignature*
+- ***originalTypeArguments:***\
+  *originalSignature*
+- ***annotatedTypeArguments:***\
+  *annotatedSignature*
+- **member:**\
+  *memberName \[ originalSignature \[ annotatedSignature \] \]
+{empty}*
 
 To provide for maximum stability, members of a type should be
 **alphabetically sorted**.
@@ -220,7 +226,7 @@ interpreted by the compiler. To allow for such future extensions, each
 line may already contain arbitrary trailing content separated from what
 has been specified above by any amount of white space (blanks and tabs).
 
-<span class="status">Status:</span> implemented
+<span style="color:#90EE90"><u>Status:</u></span> implemented
 ![Image:Ok_green.gif](images/Ok_green.gif
 "Image:Ok_green.gif")
 
@@ -232,20 +238,20 @@ This format is used unaltered for "original signatures", and for
 "annotated signatures" the following changes are applied to the grammar
 from JVMS (additions in bold face):
 
-  - *ClassTypeSignature:*
+  - ***ClassTypeSignature:***\
     L ***\[Annot\]** \[PackageSpecifier\] SimpleClassTypeSignature
     {ClassTypeSignatureSuffix}* ;
-  - *TypeVariableSignature:*
+  - ***TypeVariableSignature:***\
     T ***\[Annot\]** Identifier* ;
-  - *ArrayTypeSignature:*
+  - ***ArrayTypeSignature:***\
     \[ ***\[Annot\]** JavaTypeSignature*
-  - *TypeArgument:*
-    *\[WildcardIndicator **\[Annot\]** \] ReferenceTypeSignature*
+  - ***TypeArgument:***\
+    *\[WildcardIndicator **\[Annot\]** \] ReferenceTypeSignature*\
     *\* **\[Annot\]***
-  - *TypeParameter:*
+  - ***TypeParameter:***\
     ***\[Annot\]** Identifier ClassBound {InterfaceBound}*
-  - *Annot:*
-    **0**
+  - ***Annot:***\
+    **0**\
     **1**
 
 This basically means, that after any of the tokens {L, T, \[, +, -, \*}
@@ -262,14 +268,12 @@ translated to "\[1\[0L1java/lang/String;". *Curiously, the class file
 signature better represents the order of annotations from outer to
 inner.*
 
-<span class="status">Status:</span> implemented
+<span style="color:#90EE90"><u>Status:</u></span> implemented
 ![Image:Ok_green.gif](Ok_green.gif
 "Image:Ok_green.gif"), *except: files are not yet validated
 against the specified format nor against the host library*.
 
-  -
-
-    \[null\] textual encoding of external null annotations
+  - [bug 440474](https://bugs.eclipse.org/bugs/show_bug.cgi?id=440474) \[null\] textual encoding of external null annotations
 
 In the future, **alternative formats** may be supported by import /
 export functionality.
@@ -293,11 +297,13 @@ and TYPE_USE at 1.8+.
 Declaring that "V Map.get(Object key)" may return null (independent of
 constraints on V) would be written like this:
 
-`class java/util/Map`
-` `<KV>
-`get`
-` (Ljava/lang/Object;)TV;`
-` (Ljava/lang/Object;)T0V;`
+```
+class java/util/Map
+ <KV>
+get
+ (Ljava/lang/Object;)TV;
+ (Ljava/lang/Object;)T0V;
+```
 
 ## Support for working with external annotations
 
@@ -323,16 +329,13 @@ This command allows users to precisely point to any type in a signature,
 including type parameters etc. This way not only declaration annotations
 but also type annotations can be attached to library methods.
 
-<span class="status">Status:</span> implemented
+<span style="color:#90EE90"><u>Status:</u></span> implemented
 ![Image:Ok_green.gif](Ok_green.gif
 "Image:Ok_green.gif")
 
-  -
-
-    \[null\] "Annotate" proposals for adding external null annotations
-    to library classes
-
-    based on new UI mechanics from
+  - [bug 458200](https://bugs.eclipse.org/bugs/show_bug.cgi?id=458200) \[null\] "Annotate" proposals for adding external null annotations
+    to library classes \
+    based on new UI mechanics from [bug 458201](https://bugs.eclipse.org/bugs/show_bug.cgi?id=458201)
 
 <b>See also:</b>
 ![Image:new-small.gif](new-small.gif
@@ -350,30 +353,31 @@ interesting, but here a more compact representation would be needed,
 perhaps using decorations like <font color="red">?</font> and
 <font color="green">\!</font>.
 
-<span class="status">Status:</span> implemented
+<span style="color:#90EE90"><u>Status:</u></span> implemented
 ![Image:Ok_green.gif](Ok_green.gif
 "Image:Ok_green.gif")
 
-  -
-
-    \[1.8\] Render TYPE_USE annotations in Javadoc hover/view
+  - [bug 403917](https://bugs.eclipse.org/bugs/show_bug.cgi?id=403917) \[1.8\] Render TYPE_USE annotations in Javadoc hover/view
 
 ### Additional operations
 
 The following operations can be contributed by a separate plug-in:
 
-  - **Creating an annotation template file from any class file.** The
+  - **Creating an annotation template file from any class file.**\
+    The
     template would contain only original signatures, users could then
     copy any signature to create an annotated signature, i.e., manually
     creating external annotations would consist of:
       - create a template for the type
       - copy the signature of a member
       - insert 0's and 1's representing annotations
-  - **Import/export from/to other formats.** Given that existing tools
+  - **Import/export from/to other formats.**\
+    Given that existing tools
     already define formats for external annotations, a new import wizard
     could support to import and convert a file from such format into the
     Eclipse format. Correspondingly for export.
-  - **Inferring null annotations**. Tools exist that analyse the class
+  - **Inferring null annotations**.\
+    Tools exist that analyse the class
     or source files of a library, and infer null annotations. A UI
     operation should support invoking such a tool and converting the
     output into the Eclipse format.
@@ -387,20 +391,20 @@ All this should be possible based just on the following API:
   - Definition of the file format
   - Specification of the extra classpath attribute
 
-<span class="status">See also these bugs:</span>
+<span style="color:#90EE90"><u>See also these bugs:</u></span>
 
-  - JDT/Core:
+  - **JDT/Core:**
 
-    \[null\] allow more fine grained mapping from class path containers
+    [bug 459753](https://bugs.eclipse.org/bugs/show_bug.cgi?id=459753) \[null\] allow more fine grained mapping from class path containers
     to annotation paths
 
-      - PDE:
+      - **PDE:**
 
-        \[patch\] Prepare for external null annotations
+        [bug 459822](https://bugs.eclipse.org/bugs/show_bug.cgi?id=459822) \[patch\] Prepare for external null annotations
 
-      - M2E:
+      - **M2E:**
 
-        Prepare for external null annotations
+        [bug 459837](https://bugs.eclipse.org/bugs/show_bug.cgi?id=459837) Prepare for external null annotations
 
 ## Collecting annotations
 
@@ -441,13 +445,8 @@ Interesting events to observe for this purpose include:
     an IResourceChangeListener. Based on the definition of the file
     format, such a listener can recognize relevant changes and further
     process / upload as desired.
-  - adding an external annotation to a particular signature.
-
-<!-- end list -->
-
-  -
-
-    has been filed to investigate, what should be provided by JDT to
+  - adding an external annotation to a particular signature.\
+    [bug 457792](https://bugs.eclipse.org/bugs/show_bug.cgi?id=457792) has been filed to investigate, what should be provided by JDT to
     allow other plugins to receive the relevant events / information.
 
 From this it appears, that by resolving the mentioned  the design should
@@ -463,13 +462,11 @@ attachment.
 
 No additional API in JDT seems to be necessary for this purpose.
 
-<span class="status">Details are discussed in these bugs:</span>
+<span style="color:#90EE90"><u>Details are discussed in these bugs:</u></span>
 
-  -
+  - [bug 449653](https://bugs.eclipse.org/bugs/show_bug.cgi?id=449653) Repository for external null annotations
 
-    Repository for external null annotations
-
-    \[null\] extension point to enable crowd-sourcing of external
+  - [bug 457792](https://bugs.eclipse.org/bugs/show_bug.cgi?id=457792) \[null\] extension point to enable crowd-sourcing of external
     annotations
 
       -
@@ -485,18 +482,15 @@ libraries as well as the core JDK, and welcomes contributions.
 
 ## References
 
-  - Formats:
-
-:\*[Annotation File
-Format](http://types.cs.washington.edu/annotation-file-utilities/annotation-file-format.html),
+  - **Formats:**
+    - [Annotation File Format](http://types.cs.washington.edu/annotation-file-utilities/annotation-file-format.html),
 extension .jaif, by the group of Michael Ernst.
-
-:\*IntelliJ have their own XML format for external annotations, *but I
+    - IntelliJ have their own XML format for external annotations, *but I
 couldn't find a specification of that format, anybody?*
 
-  - Tools:
+  - **Tools:**\
     [Nit: Nullability Inference Tool](http://nit.gforge.inria.fr/)
-    [JastAddJ
-    NonNullInference](https://bitbucket.org/jastadd/jastaddj-nonnullinference)
+    [JastAddJ\
+    NonNullInference](https://bitbucket.org/jastadd/jastaddj-nonnullinference)\
     [KAnnotator](https://github.com/jetbrains/kannotator)
 
