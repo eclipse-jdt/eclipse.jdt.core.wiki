@@ -68,11 +68,12 @@ Open work items can be perused
   - The following lines must be added in all headers of modified files
     for Java™ 8 implementation:<code>
 
-` * This is an implementation of an early-draft specification developed under the Java`
-` * Community Process (JCP) and is made available for testing and evaluation purposes`
-` * only. The code is not compatible with any specification of the JCP.`
-` *`
-</code>
+```
+ * This is an implementation of an early-draft specification developed under the Java
+ * Community Process (JCP) and is made available for testing and evaluation purposes
+ * only. The code is not compatible with any specification of the JCP.
+ *
+```
 
   - Use the following @since tag on all newly added members: "3.9
     BETA_JAVA8"
