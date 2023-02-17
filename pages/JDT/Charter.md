@@ -1,3 +1,6 @@
+> :warning:<span style="color:red"> ***THIS TOPIC CONTAINS PARTIALLY OUTDATED INFORMATION***</span> :warning:\
+> Information on release and bug life-cycle is outdated!</span>
+
 # The JDT Charter
 
 ## Introduction
