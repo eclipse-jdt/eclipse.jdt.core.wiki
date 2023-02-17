@@ -18,9 +18,9 @@
 [JDT Core/Null Analysis/Options](Options)\
 [JDT Core/Null Analysis/External Annotations](External-Annotations)\
 [JDT Core/Plan/4.8](4.8)\
-[JDT Core/Plan/4.8/JEP323](4.8/JEP323)\
-[JDT Core/Plan/4.8/JEP286](4.8/JEP286)\
-[JDT Core/Plan/4.8/JEP325](4.8/JEP325)\
+[JDT Core/Plan/4.8/JEP323](JEP323)\
+[JDT Core/Plan/4.8/JEP286](JEP286)\
+[JDT Core/Plan/4.8/JEP325](JEP325)\
 [JDT Core/Plan/4.9](4.9)\
 [JDT Core/Plan/4.10](4.10)\
 [JDT Core/Plan/Java](Java)\
