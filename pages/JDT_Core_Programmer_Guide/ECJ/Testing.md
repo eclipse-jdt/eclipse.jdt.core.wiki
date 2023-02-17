@@ -51,9 +51,9 @@ compliance levels:
 These jobs are triggered once per week (on weekends).
 
 Each of these jobs demonstrates a number of differences (as failures) as
-summarized most recently in .
+summarized most recently in [bug 404648#c121](https://bugs.eclipse.org/bugs/show_bug.cgi?id=404648#c121).
 
-The general umbrella bug for differences between ecj and javac is .
+The general umbrella bug for differences between ecj and javac is [bug 564617](https://bugs.eclipse.org/bugs/show_bug.cgi?id=564617).
 
 Known differences are documented using constants of type
 \<code.org.eclipse.jdt.core.tests.compiler.regression.AbstractRegressionTest.JavacTestOptions.Excuse</code>
