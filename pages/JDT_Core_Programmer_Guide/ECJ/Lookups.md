@@ -1,3 +1,5 @@
+> **During name resolving, several structures are used to identify the binding referenced by a given name.**
+
 ## Global Conventions
 
 Throughout the following lookup structures a convention exists that
@@ -59,7 +61,7 @@ The root lookup environment also links a few unique instances:
 
 Since Java 9 also module bindings act as lookups.
 
-The current design has been developed in :
+The current design has been developed in [bug 547181](https://bugs.eclipse.org/bugs/show_bug.cgi?id=547181):
 
 ### Declared Packages
 
@@ -73,14 +75,11 @@ module. It does not take into account possible name clashes with
 packages declared in another module (`SplitPackageBinding`, see below).
 
   -
-    **NB:** ''Much of the complexity of package lookup is necessary to
-    *admit* and *distinguish* same-named packages in different modules.
-    Interestingly, the JVM will not be able to handle such programs
-    unless a custom `Layer` implementation is provided.''
+    **NB:** *Much of the complexity of package lookup is necessary to* admit *and* distinguish *same-named packages in different modules. Interestingly, the JVM will not be able to handle such programs unless a custom* `Layer` *implementation is provided.*
 
 During compilation, the map `declaredPackages` is *eagerly* filled with
 all packages mentioned in **exports** and **opens** directives. This is
-done as to avoid re-entrant package lookup as we observed before  due to
+done as to avoid re-entrant package lookup as we observed before [bug 547181](https://bugs.eclipse.org/bugs/show_bug.cgi?id=547181) due to
 crazy traversal of the module graph etc. For automatic modules, which
 have no such declarations, the structure is filled using a lazy,
 one-time scan using `IModuleAwareNameEnvironment.listPackages()`.
