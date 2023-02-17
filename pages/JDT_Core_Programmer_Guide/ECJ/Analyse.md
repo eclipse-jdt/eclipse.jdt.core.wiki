@@ -1,3 +1,6 @@
+> **Flow analysis is dedicated to analysing for each location in a method body, which variable is potentially / definitely assigned or unassigned, null or nonnull.**\
+> Note that **no interprocedural analysis** is performed, as this is not feasible performancewise. For the case of null analysis, this is the main reason for using null annotations.
+
 ## Data structures for flow analysis
 
 ### FlowInfo
@@ -27,9 +30,6 @@ for locals.
     variable is indeed assigned).
   - if both above bits are 0 then the given variable is definitely
     unassigned.
-
-<!-- end list -->
-
   - nullBit1, ... nullBit4: for each variable, a bit slice through these
     four fields gives a four-bit value encoding the "null status". See
     comment in UnconditionalFlowInfo for the interpretation of the 15
@@ -54,10 +54,10 @@ values is a complex bit operation. For normal compiler maintenance these
 operations can safely be regarded as black box. Details follow below.
 
   - iNBit, iNNBit: additional bits added at a later point to improve
-    analysis of loops (see , and these
+    analysis of loops (see [bug 453483](https://bugs.eclipse.org/bugs/show_bug.cgi?id=453483), and these
     [N\&N](https://www.eclipse.org/eclipse/news/4.5/jdt.php#loop-flows).
-    The (tricky) implementation idea is described in , with a slightly
-    higher level explanation in .
+    The (tricky) implementation idea is described in [bug 453483#c8](https://bugs.eclipse.org/bugs/show_bug.cgi?id=453483#c8), with a slightly
+    higher level explanation in [bug 453483#c9](https://bugs.eclipse.org/bugs/show_bug.cgi?id=453483#c9).
 
 ![Image:Bug.png](images/Bug.png 
 "Image:Bug.png")
