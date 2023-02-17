@@ -84,7 +84,7 @@ NullAnnotationMatching to communicate the exact result of the analysis.
 
 Class **UnlikelyArgumentCheck** provides static methods for advanced
 'type-checking' of arguments of well-known methods like `contains` and
-`remove` of interface `Collection`<T>, see  and [4.7M6
+`remove` of interface `Collection<T>`, see [bug 410218](https://bugs.eclipse.org/bugs/show_bug.cgi?id=410218) and [4.7M6
 N\&N](https://www.eclipse.org/eclipse/news/4.7/M6/#unlikely-argument-types).
 Both check methods return an instance of UnlikelyArgumentCheck to
 communicate the exact result of the analysis.
