@@ -1,6 +1,5 @@
-<css> .source-java { border:\#2F6FAB 1px dashed;
-background-color:\#F9F9F9; padding:4px; } .source-otj { border:\#2F6FAB
-1px dashed; background-color:\#F9F9F9; padding:4px; } </css>
+> **Note**\
+This page served as background material in the discussion how to design null annotations and their interpretation. One particular feature that resulted from this discussion is "[syntactic null analysis for fields](http://help.eclipse.org/topic/org.eclipse.jdt.doc.user/tasks/task-using_null_annotations.htm%23syntactic_analysis)", see also [bug 383368](https://bugs.eclipse.org/bugs/show_bug.cgi?id=383368). Also the quick fix for extracting a nullable field to a local variable before dereference was developed in this context. In addition, the concept of "@LazyNonNull" (called "EventuallyNonNull" in the discussion below) is still on the agenda, see [bug 414237](https://bugs.eclipse.org/bugs/show_bug.cgi?id=414237).
 
 The analysis of possible null pointer exceptions performed by the
 Eclipse Java Compiler is powerful, but the full power may result in a
@@ -55,7 +54,7 @@ problems reported by the compiler.
 #### Making nonnull the default
 
 Instead of going in tiny little steps you may want to do jumps of some
-size (cf. ):
+size (cf. [bug 331647](https://bugs.eclipse.org/bugs/show_bug.cgi?id=331647):
 
   - annotate a method as @NonNullByDefault to affect all its parameters
     and its return
@@ -66,7 +65,7 @@ size (cf. ):
   - define a global policy that all packages should be
     @NonNullByDefault
     *Unfortunately, a global default cannot directly be established but
-    only via the indirection of package level defaults (see  for
+    only via the indirection of package level defaults (see [bug 366063](https://bugs.eclipse.org/bugs/show_bug.cgi?id=366063) for
     background).*
 
 A particular problem arises when a type affected by @NonNullByDefault is
@@ -91,7 +90,7 @@ profiles, aka external annotations: separate files that capture the
 factual null contracts of all API methods and fields contained in a
 given library.
 
-Support for this feature is planned for version 3.9, see .
+Support for this feature is planned for version 3.9, see [bug 331651](https://bugs.eclipse.org/bugs/show_bug.cgi?id=331651).
 
 #### Avoiding the risk of incompleteness
 
@@ -109,7 +108,7 @@ Each of these steps brings a project closer to the safety guarantees of
 **TODO**: Issue a configurable warning when @NonNullByDefault({} /
 false) is used.
 
-**TODO**: Add a note to  for checking complete coverage of referenced
+**TODO**: Add a note to [bug 331651](https://bugs.eclipse.org/bugs/show_bug.cgi?id=331651) for checking complete coverage of referenced
 libraries by available nullity profiles.
 
 -----
@@ -128,6 +127,9 @@ one of the following is applied:
 These risks are typically considered outside the scope of linguistic
 means, developers know about these issues at a general level and don't
 expect a static analysis to consider these.
+
+> **New Projects**\
+Readers interested in using null annotations for new projects may safely stop reading here, because writing your code in a style that passes the strict null analysis is much cheaper than going through all the alternatives discussed below.
 
 ## Lenient analysis
 
