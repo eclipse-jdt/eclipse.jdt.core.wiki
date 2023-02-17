@@ -1,3 +1,5 @@
+> **The Code Generation phase is responsible for creating .class files in the format as defined in [JVMS](https://docs.oracle.com/javase/specs/jvms/se14/html/index.html) (see [the spec page](https://docs.oracle.com/javase/specs/index.html) for latest versions). Also some errors are detected and reported only in this phase**
+
 ## Participants
 
   - This phase is driven by `generatedCode()` methods in individual AST
@@ -40,7 +42,7 @@ to find out is thus trial and error :)
 ### Local variable optimization
 
 Restarting code generation for a given method may also happen for
-another reason as detailed in :
+another reason as detailed in [bug 328519](https://bugs.eclipse.org/bugs/show_bug.cgi?id=328519):
 
 **Local variables** are assigned to byte code positions during
 `BlockScope.computeLocalVariablePositions(..)`, where for the sake of
