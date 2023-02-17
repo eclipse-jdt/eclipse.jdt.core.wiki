@@ -1,6 +1,3 @@
-<css> /\* box for bash listings \*/ .source-bash { border:\#2F6FAB 1px
-dashed; background-color:\#F9F9F9; padding:4px; } </css>
-
 ## Strategies for investigating compiler bugs
 
 ### Comparing compiler versions
