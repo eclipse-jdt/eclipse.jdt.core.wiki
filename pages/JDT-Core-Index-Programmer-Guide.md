@@ -1,3 +1,6 @@
+> :warning:<span style="color:red"> ***THIS TOPIC CONTAINS OUTDATED INFORMATION***</span> :warning:\
+> The new index was first disabled with [bug 515496](https://bugs.eclipse.org/bugs/show_bug.cgi?id=515496) and then removed with [bug 572978](https://bugs.eclipse.org/bugs/show_bug.cgi?id=572978).
+
 JDT core contains two indices.
 
 The legacy index mainly contains mappings of symbol names onto jar
@@ -60,17 +63,19 @@ Let the indexer run.
 Eclipse will print out statistics about indexing time to the console
 that look like this:
 
-`   Indexing done at 2017-04-27 15:57:35.726`
-`     Located 187 indexables in 340ms`
-`     Tested 187 fingerprints in 4885ms, average time = 26.123ms`
-`     Indexed 205598 classes (from 187 files containing 1018.934MiB) in 101104ms, average time per class = 0.492ms`
-`     Chunks: total = 212942, in memory = 32768, dirty = 0, not in cache = 0`
-`     Cache misses = 348755 (0.041%)`
-`     Reads = 1362.324MiB, writes = 1399.242MiB`
-`     Read speed = 1322.645MiB/s`
-`     Write speed = 963.547MiB/s`
-`     Time spent performing flushes = 15251ms (14.321%)`
-`     Total indexing time = 106495ms`
+```
+   Indexing done at 2017-04-27 15:57:35.726
+     Located 187 indexables in 340ms
+     Tested 187 fingerprints in 4885ms, average time = 26.123ms
+     Indexed 205598 classes (from 187 files containing 1018.934MiB) in 101104ms, average time per class = 0.492ms
+     Chunks: total = 212942, in memory = 32768, dirty = 0, not in cache = 0
+     Cache misses = 348755 (0.041%)
+     Reads = 1362.324MiB, writes = 1399.242MiB
+     Read speed = 1322.645MiB/s
+     Write speed = 963.547MiB/s
+     Time spent performing flushes = 15251ms (14.321%)
+     Total indexing time = 106495ms
+```
 
 When benchmarking, it is best to intentionally fragment and re-index the
 workspace 2-3 times in a row, to get an idea of how the performance
@@ -95,67 +100,71 @@ database in a big circular buffer.
 Then reproduce your corruption. When the IndexException is finally
 thrown, it will have a traceback attached that looks like this:
 
-`   org.eclipse.jdt.internal.core.nd.db.IndexException: Null data block found in metablock`
-`   Related addresses:`
-`   backpointer number 4 [address 116281380, size 4]: `
-`       wrote [address 116281362, size 4070] at time 574379275`
-`           Writing field 0, a FieldString in struct NdConstantString`
-`       malloc'd [address 116281354, size 4094] at time 574379271`
-`           Writing field 0, a FieldString in struct NdConstantString`
-`       wrote [address 116281352, size 4080] at time 574379270`
-`           Writing field 0, a FieldString in struct NdConstantString`
-`       malloc'd [address 116281354, size 4094] at time 574194812`
-`           Writing field 3, a FieldManyToOne in struct NdVariable`
-`       wrote [address 116281352, size 4080] at time 574194811`
-`           Writing field 3, a FieldManyToOne in struct NdVariable`
-`       malloc'd [address 116281354, size 4094] at time 573874828`
-`           Writing field 0, a FieldManyToOne in struct NdMethodParameter`
-`       wrote [address 116281352, size 4080] at time 573874827`
-`           Writing field 0, a FieldManyToOne in struct NdMethodParameter`
-`       malloc'd [address 116281354, size 4094] at time 572846736`
-`           Writing field 0, a FieldManyToOne in struct NdMethodParameter`
-`       wrote [address 116281352, size 4080] at time 572846735`
-`           Writing field 0, a FieldManyToOne in struct NdMethodParameter`
-`       malloc'd [address 116281354, size 4094] at time 572264886`
-`           Writing field 1, a FieldManyToOne in struct NdComplexTypeSignature`
-`   `
-`   field 0, a FieldPointer in struct RawGrowableArray [address 5844788, size 4]: `
-`       wrote [address 5844788, size 4] at time 572264893`
-`           Writing field 0, a FieldPointer in struct RawGrowableArray`
-`           Writing field 1, a FieldManyToOne in struct NdComplexTypeSignature`
-`   `
-`   field 0, a FieldInt in struct GrowableBlockHeader [address 116281354, size 4]: `
-`       wrote [address 116281354, size 4] at time 574379274`
-`           Writing field 0, a FieldString in struct NdConstantString`
-`       malloc'd [address 116281354, size 4094] at time 574379271`
-`           Writing field 0, a FieldString in struct NdConstantString`
-`       wrote [address 116281352, size 4080] at time 574379270`
-`           Writing field 0, a FieldString in struct NdConstantString`
-`       wrote [address 116281354, size 4] at time 574362897`
-`           Writing field 0, a FieldInt in struct GrowableBlockHeader`
-`           Writing field 1, a FieldManyToOne in struct NdComplexTypeSignature`
-`       wrote [address 116281354, size 4] at time 574360856`
-`           Writing field 0, a FieldInt in struct GrowableBlockHeader`
-`           Writing field 1, a FieldManyToOne in struct NdComplexTypeSignature`
-`       wrote [address 116281354, size 4] at time 574353349`
-`           Writing field 0, a FieldInt in struct GrowableBlockHeader`
-`           Writing field 1, a FieldManyToOne in struct NdComplexTypeSignature`
-`       malloc'd [address 116281354, size 4094] at time 574194812`
-`           Writing field 3, a FieldManyToOne in struct NdVariable`
-`       malloc'd [address 116281354, size 4094] at time 573874828`
-`           Writing field 0, a FieldManyToOne in struct NdMethodParameter`
-`       malloc'd [address 116281354, size 4094] at time 572846736`
-`           Writing field 0, a FieldManyToOne in struct NdMethodParameter`
-`       malloc'd [address 116281354, size 4094] at time 572264886`
-`           Writing field 1, a FieldManyToOne in struct NdComplexTypeSignature`
+```
+   org.eclipse.jdt.internal.core.nd.db.IndexException: Null data block found in metablock
+   Related addresses:
+   backpointer number 4 [address 116281380, size 4]: 
+       wrote [address 116281362, size 4070] at time 574379275
+           Writing field 0, a FieldString in struct NdConstantString
+       malloc'd [address 116281354, size 4094] at time 574379271
+           Writing field 0, a FieldString in struct NdConstantString
+       wrote [address 116281352, size 4080] at time 574379270
+           Writing field 0, a FieldString in struct NdConstantString
+       malloc'd [address 116281354, size 4094] at time 574194812
+           Writing field 3, a FieldManyToOne in struct NdVariable
+       wrote [address 116281352, size 4080] at time 574194811
+           Writing field 3, a FieldManyToOne in struct NdVariable
+       malloc'd [address 116281354, size 4094] at time 573874828
+           Writing field 0, a FieldManyToOne in struct NdMethodParameter
+       wrote [address 116281352, size 4080] at time 573874827
+           Writing field 0, a FieldManyToOne in struct NdMethodParameter
+       malloc'd [address 116281354, size 4094] at time 572846736
+           Writing field 0, a FieldManyToOne in struct NdMethodParameter
+       wrote [address 116281352, size 4080] at time 572846735
+           Writing field 0, a FieldManyToOne in struct NdMethodParameter
+       malloc'd [address 116281354, size 4094] at time 572264886
+           Writing field 1, a FieldManyToOne in struct NdComplexTypeSignature
+   
+   field 0, a FieldPointer in struct RawGrowableArray [address 5844788, size 4]: 
+       wrote [address 5844788, size 4] at time 572264893
+           Writing field 0, a FieldPointer in struct RawGrowableArray
+           Writing field 1, a FieldManyToOne in struct NdComplexTypeSignature
+   
+   field 0, a FieldInt in struct GrowableBlockHeader [address 116281354, size 4]: 
+       wrote [address 116281354, size 4] at time 574379274
+           Writing field 0, a FieldString in struct NdConstantString
+       malloc'd [address 116281354, size 4094] at time 574379271
+           Writing field 0, a FieldString in struct NdConstantString
+       wrote [address 116281352, size 4080] at time 574379270
+           Writing field 0, a FieldString in struct NdConstantString
+       wrote [address 116281354, size 4] at time 574362897
+           Writing field 0, a FieldInt in struct GrowableBlockHeader
+           Writing field 1, a FieldManyToOne in struct NdComplexTypeSignature
+       wrote [address 116281354, size 4] at time 574360856
+           Writing field 0, a FieldInt in struct GrowableBlockHeader
+           Writing field 1, a FieldManyToOne in struct NdComplexTypeSignature
+       wrote [address 116281354, size 4] at time 574353349
+           Writing field 0, a FieldInt in struct GrowableBlockHeader
+           Writing field 1, a FieldManyToOne in struct NdComplexTypeSignature
+       malloc'd [address 116281354, size 4094] at time 574194812
+           Writing field 3, a FieldManyToOne in struct NdVariable
+       malloc'd [address 116281354, size 4094] at time 573874828
+           Writing field 0, a FieldManyToOne in struct NdMethodParameter
+       malloc'd [address 116281354, size 4094] at time 572846736
+           Writing field 0, a FieldManyToOne in struct NdMethodParameter
+       malloc'd [address 116281354, size 4094] at time 572264886
+           Writing field 1, a FieldManyToOne in struct NdComplexTypeSignature
+```
 
 This shows all the memory addresses involved in the corruption and the
 history of all write, malloc, and free calls that covered each address.
 The lines that look like this are a poor-man's stack trace that describe
 the point in the call where the particular write occurred:
 
-`       Writing field 0, a FieldInt in struct GrowableBlockHeader`
-`       Writing field 1, a FieldManyToOne in struct NdComplexTypeSignature`
+```
+       Writing field 0, a FieldInt in struct GrowableBlockHeader
+       Writing field 1, a FieldManyToOne in struct NdComplexTypeSignature
+```
 
 ## How do I detect corruption earlier?
 
@@ -184,25 +193,27 @@ indexer.
 This can be done by modifying the implementation of Indexer.rebuildIndex
 like this:
 
-`   public void rebuildIndex(IProgressMonitor monitor) throws CoreException {`
-`       final int iterations = 5;`
-`       SubMonitor loopMonitor = SubMonitor.convert(monitor, iterations);`
-`       for (int rebuildCounter = 0; rebuildCounter < iterations; rebuildCounter++) { `
-`           SubMonitor iterationMonitor = loopMonitor.split(1).setWorkRemaining(100);`
-`           JavaIndex index = JavaIndex.getIndex(this.nd);`
-`           this.nd.acquireWriteLock(iterationMonitor.split(1));`
-`           try {`
-`               List`<NdResourceFile>` files = index.getAllResourceFiles();`
-`               for (NdResourceFile next : files) {`
-`                   FileFingerprint modifiedFingerprint = new FileFingerprint(0xbaadd00d, 0xbabef00d, 0xabbabaad);`
-`                   next.setFingerprint(modifiedFingerprint);`
-`               }`
-`           } finally {`
-`               this.nd.releaseWriteLock();`
-`           }`
-`           rescan(iterationMonitor.split(98));`
-`       }`
-`   }`
+```
+   public void rebuildIndex(IProgressMonitor monitor) throws CoreException {
+       final int iterations = 5;
+       SubMonitor loopMonitor = SubMonitor.convert(monitor, iterations);
+       for (int rebuildCounter = 0; rebuildCounter < iterations; rebuildCounter++) { 
+           SubMonitor iterationMonitor = loopMonitor.split(1).setWorkRemaining(100);
+           JavaIndex index = JavaIndex.getIndex(this.nd);
+           this.nd.acquireWriteLock(iterationMonitor.split(1));
+           try {
+               List`<NdResourceFile>` files = index.getAllResourceFiles();
+               for (NdResourceFile next : files) {
+                   FileFingerprint modifiedFingerprint = new FileFingerprint(0xbaadd00d, 0xbabef00d, 0xabbabaad);
+                   next.setFingerprint(modifiedFingerprint);
+               }
+           } finally {
+               this.nd.releaseWriteLock();
+           }
+           rescan(iterationMonitor.split(98));
+       }
+   }
+```
 
 Then run the "rebuild java index" command in the UI. Doing so will
 rebuild the index 5 times in a row using the invalid fingerprint trick.
@@ -240,41 +251,43 @@ collected by rearranging the bins.
 
 Typical output looks like this:
 
-`   Allocated size: 793.441MiB`
-`   malloc'ed: 812.253MiB`
-`   free'd: 21.51MiB`
-`   wasted: 2.698MiB`
-`   Free blocks`
-`   NdType 563819 allocations, 291.566MiB`
-`   Short Strings 5824608 allocations, 271.815MiB`
-`   NdMethod 1646995 allocations, 75.274MiB`
-`   Growable Arrays 1511602 allocations, 55.234MiB`
-`   NdComplexTypeSignature 684498 allocations, 52.239MiB`
-`   NdTypeArgument 648059 allocations, 15.03MiB`
-`   NdTypeId 131926 allocations, 10.068MiB`
-`   NdConstantInt 137160 allocations, 4.19MiB`
-`   B-Trees 30196 allocations, 3.686MiB`
-`   NdTypeInterface 84485 allocations, 1.958MiB`
-`   NdResourceFile 787 allocations, 1.754MiB`
-`   NdConstantString 55505 allocations, 1.695MiB`
-`   NdMethodAnnotationData 52955 allocations, 1.635MiB`
-`   Linked Lists 58047 allocations, 1.55MiB`
-`   NdConstantLong 29612 allocations, 0.905MiB`
-`   NdBinding 24013 allocations, 0.872MiB`
-`   Long Strings 174 allocations, 0.48MiB`
-`   NdVariable 8520 allocations, 0.266MiB`
-`   NdConstantBoolean 4095 allocations, 0.125MiB`
-`   NdConstantClass 2382 allocations, 0.073MiB`
-`   NdConstantShort 2318 allocations, 0.071MiB`
-`   NdConstantByte 2105 allocations, 0.064MiB`
-`   NdConstantArray 1246 allocations, 0.048MiB`
-`   NdConstantEnum 1207 allocations, 0.046MiB`
-`   NdConstantAnnotation 964 allocations, 0.044MiB`
-`   NdConstantChar 1079 allocations, 0.033MiB`
-`   NdConstantDouble 483 allocations, 0.015MiB`
-`   NdConstantFloat 150 allocations, 0.005MiB`
-`   Miscellaneous 15 allocations, 248B`
-`   NdWorkspaceLocation 4 allocations, 64B`
+```
+   Allocated size: 793.441MiB
+   malloc'ed: 812.253MiB
+   free'd: 21.51MiB
+   wasted: 2.698MiB
+   Free blocks
+   NdType 563819 allocations, 291.566MiB
+   Short Strings 5824608 allocations, 271.815MiB
+   NdMethod 1646995 allocations, 75.274MiB
+   Growable Arrays 1511602 allocations, 55.234MiB
+   NdComplexTypeSignature 684498 allocations, 52.239MiB
+   NdTypeArgument 648059 allocations, 15.03MiB
+   NdTypeId 131926 allocations, 10.068MiB
+   NdConstantInt 137160 allocations, 4.19MiB
+   B-Trees 30196 allocations, 3.686MiB
+   NdTypeInterface 84485 allocations, 1.958MiB
+   NdResourceFile 787 allocations, 1.754MiB
+   NdConstantString 55505 allocations, 1.695MiB
+   NdMethodAnnotationData 52955 allocations, 1.635MiB
+   Linked Lists 58047 allocations, 1.55MiB
+   NdConstantLong 29612 allocations, 0.905MiB
+   NdBinding 24013 allocations, 0.872MiB
+   Long Strings 174 allocations, 0.48MiB
+   NdVariable 8520 allocations, 0.266MiB
+   NdConstantBoolean 4095 allocations, 0.125MiB
+   NdConstantClass 2382 allocations, 0.073MiB
+   NdConstantShort 2318 allocations, 0.071MiB
+   NdConstantByte 2105 allocations, 0.064MiB
+   NdConstantArray 1246 allocations, 0.048MiB
+   NdConstantEnum 1207 allocations, 0.046MiB
+   NdConstantAnnotation 964 allocations, 0.044MiB
+   NdConstantChar 1079 allocations, 0.033MiB
+   NdConstantDouble 483 allocations, 0.015MiB
+   NdConstantFloat 150 allocations, 0.005MiB
+   Miscellaneous 15 allocations, 248B
+   NdWorkspaceLocation 4 allocations, 64B
+```
 
 ## How do I debug race conditions?
 
@@ -306,9 +319,11 @@ org.eclipse.jdt.core/debug/index/scheduling=true
 The following tracing options produce useful high-level information
 about what the index is doing without too much spam:
 
-`   org.eclipse.jdt.core/debug/index/indexer=true`
-`   org.eclipse.jdt.core/debug/index/space=true`
-`   org.eclipse.jdt.core/debug/index/timing=true`
+```
+   org.eclipse.jdt.core/debug/index/indexer=true
+   org.eclipse.jdt.core/debug/index/space=true
+   org.eclipse.jdt.core/debug/index/timing=true
+```
 
 ## How do I debug deadlocks?
 
@@ -405,15 +420,17 @@ better results since the index is still functional during indexing. This
 will resolve a lot of UI freezes in JDT UI. However, in order for this
 to work, JDT UI will need to do something like this (pseudocode):
 
-`   void openSomeView() {`
-`       updateUINow();`
-`       jdtCore.addListenerToBeNotifiedWhenIndexerIsDone(() -> {updateUiNow();});`
-`   }`
-`   `
-`   void updateUINow() {`
-`       results = jdtCore.searchForStuffWithoutBlockingOnIndexer();`
-`       ui.showResults(results);`
-`   }`
+```
+   void openSomeView() {
+       updateUINow();
+       jdtCore.addListenerToBeNotifiedWhenIndexerIsDone(() -> {updateUiNow();});
+   }
+   
+   void updateUINow() {
+       results = jdtCore.searchForStuffWithoutBlockingOnIndexer();
+       ui.showResults(results);
+   }
+```
 
 When the UI first shows search results, they may be incomplete since the
 indexer may still be running. For this reason, JDT UI should be
