@@ -5,7 +5,7 @@ Lambda expressions are particularly challenging for compilation.
     jikespg
       - Complexity is highest when the CompletionParser has to handle
         code containing (incomplete?) lambdas, see
-        [JDT Core Programmer Guide/ECJ/Completion\#Lambda Specifics](Completion#Lambda-Specifics "wikilink")
+        [JDT Core Programmer Guide/ECJ/Completion\#Lambda Specifics](ECJ-Completion#Lambda-Specifics "wikilink")
   - **Resolving** a lambda expression is a major source for complexity
     in the **type inference** engine, see below.
 

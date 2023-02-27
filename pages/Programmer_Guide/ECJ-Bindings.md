@@ -151,7 +151,7 @@ generic outer type?
         use by ECJ's annotation based null analysis.
       - BitMap, BitCollection, BitList: mark types which have methods
         with well-known problems (see
-        [UnlikelyArgumentCheck](AST#algorithm-implementations "wikilink")).
+        [UnlikelyArgumentCheck](ECJ-AST#algorithm-implementations "wikilink")).
 
 ## Synthetic Bindings
 
@@ -287,7 +287,7 @@ first.
 ### Scopes
 
 see
-[JDT Core Programmer Guide/ECJ/Lookups\#Scopes](Lookups#scopes "wikilink")
+[JDT Core Programmer Guide/ECJ/Lookups\#Scopes](ECJ-Lookups#scopes "wikilink")
 
 ### Reading .class files
 

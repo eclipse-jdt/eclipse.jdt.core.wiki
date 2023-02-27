@@ -187,7 +187,7 @@ be a means to avoid conflicts, but the Java grammar is intrinsically not
 LALR(1), which gave rise to many tweaks and kludges like forced
 lookahead (`VanguardParser` and `Scanner.lookBack`) unusual
 Parser-Scanner communication etc. For ultimate confusion see
-[JDT Core Programmer Guide/ECJ/Completion\#Lambda Specifics](Completion#Lambda-Specifics "wikilink")
+[JDT Core Programmer Guide/ECJ/Completion\#Lambda Specifics](ECJ-Completion#Lambda-Specifics "wikilink")
 
 > **Peculiar parser rules**\
 > Grammar java.g contains a few unexpected rules:
@@ -212,7 +212,7 @@ Parser-Scanner communication etc. For ultimate confusion see
     SelectionParser: these parsers focus on a specific text location and
     implement incomplete parsing optimized for the task at hand.
       - See [JDT Core Programmer
-        Guide/Completion](Completion "wikilink")
+        Guide/Completion](ECJ-Completion "wikilink")
         for complications in and around the CompletionParser
   - **CodeSnippetParser**: parses incomplete code for the sake of
     **evaluation**

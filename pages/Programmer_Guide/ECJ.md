@@ -147,26 +147,26 @@ As is standard in compiler technology, ecj operates on Java files in
 several phases, which are roughly outlined as:
 
   - **[Scan and
-    parse](Parse "wikilink")**, i.e.,
+    parse](ECJ-Parse "wikilink")**, i.e.,
     transform a character stream first into a stream of tokens, then
     into the abstract syntax tree
-    ([AST](AST "wikilink"))
+    ([AST](ECJ-AST "wikilink"))
   - **Build and connect type bindings**, i.e., overlay the syntactic
-    tree structure ([AST](AST "wikilink"))
+    tree structure ([AST](ECJ-AST "wikilink"))
     with a semantic graph of
-    [bindings](Bindings "wikilink").
+    [bindings](ECJ-Bindings "wikilink").
   - **Verify methods**: analyse inheritance, overriding and overloading
     of methods
   - **Resolve**: interpret identifiers and link them to the
-    [bindings](Bindings "wikilink") which
+    [bindings](ECJ-Bindings "wikilink") which
     they represent using various
     [lookups](Lookups "wikilink").
-  - **[Analyse](Analyse "wikilink")**:
+  - **[Analyse](ECJ-Analyse "wikilink")**:
     perform flow analysis in order to detect errors like variables read
     before assigned, final variables re-assigned, and also analysis of
     (potential) null pointers and resource leaks. This phase may also
     detect a few more errors that need the AST to be fully resolved.
-  - **[Generate](Generate "wikilink")**:
+  - **[Generate](ECJ-Generate "wikilink")**:
     Allocate positions to variables (as used in load and store
     operations of the byte code), then generate the byte code, in the
     steps shown below. Note that still during code generation some
@@ -271,28 +271,28 @@ Existing tricks to fine-tune order of processing steps:
 
 ## Compilation phases
 
-  - [JDT Core Programmer Guide/ECJ/Parse](Parse "wikilink")
+  - [JDT Core Programmer Guide/ECJ/Parse](ECJ-Parse "wikilink")
   - Resolve: see
-    [JDT Core Programmer Guide/ECJ/Bindings](Bindings "wikilink")
+    [JDT Core Programmer Guide/ECJ/Bindings](ECJ-Bindings "wikilink")
     and
-    [JDT Core Programmer Guide/ECJ/Lookups](Lookups "wikilink")
-  - [JDT Core Programmer Guide/ECJ/Analyse](Analyse "wikilink")
-  - [JDT Core Programmer Guide/ECJ/Generate](Generate "wikilink")
+    [JDT Core Programmer Guide/ECJ/Lookups](ECJ-Lookups "wikilink")
+  - [JDT Core Programmer Guide/ECJ/Analyse](ECJ-Analyse "wikilink")
+  - [JDT Core Programmer Guide/ECJ/Generate](ECJ-Generate "wikilink")
 
 ## Data structures
 
-  - [JDT Core Programmer Guide/ECJ/AST](AST "wikilink")
-  - [JDT Core Programmer Guide/ECJ/Bindings](Bindings "wikilink")
-  - [JDT Core Programmer Guide/ECJ/Lookups](Lookups "wikilink")
+  - [JDT Core Programmer Guide/ECJ/AST](ECJ-AST "wikilink")
+  - [JDT Core Programmer Guide/ECJ/Bindings](ECJ-Bindings "wikilink")
+  - [JDT Core Programmer Guide/ECJ/Lookups](ECJ-Lookups "wikilink")
 
 ## Java concepts
 
 Some Java concepts pose specific challenges for the compiler
 
-  - [JDT Core Programmer Guide/ECJ/Lambda](Lookups/Lambda "wikilink")
+  - [JDT Core Programmer Guide/ECJ/Lambda](ECJ-Lambda "wikilink")
 
 ## Strategies for working on the compiler
 
-  - [JDT Core Programmer Guide/ECJ/Investigating](Investigating "wikilink")
-  - [JDT Core Programmer Guide/ECJ/Testing](Testing "wikilink")
+  - [JDT Core Programmer Guide/ECJ/Investigating](ECJ-Investigating "wikilink")
+  - [JDT Core Programmer Guide/ECJ/Testing](ECJ-Testing "wikilink")
 
