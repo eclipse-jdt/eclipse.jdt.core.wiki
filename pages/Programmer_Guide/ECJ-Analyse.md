@@ -1,4 +1,4 @@
-< [JDT Core Programmer Guide](../Programmer-Guide "wikilink") | [ECJ](../ECJ "up")
+< [JDT Core Programmer Guide](../Programmer-Guide "up") | [ECJ](../ECJ "up")
 
 > **Flow analysis is dedicated to analysing for each location in a method body, which variable is potentially / definitely assigned or unassigned, null or nonnull.**\
 > Note that **no interprocedural analysis** is performed, as this is not feasible performancewise. For the case of null analysis, this is the main reason for using null annotations.
