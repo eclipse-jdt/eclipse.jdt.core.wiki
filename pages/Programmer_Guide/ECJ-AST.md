@@ -1,6 +1,6 @@
-< [JDT Core Programmer Guide](JDT-Core-Programmer-Guide "up") | [ECJ](ECJ "up")
+< [JDT Core Programmer Guide](../Programmer-Guide "up") | [ECJ](../ECJ "up")
 
-AST and [bindings](Bindings "wikilink")
+AST and [bindings](../Bindings "wikilink")
 are the two main data structures of the compiler.
 
 AST nodes directly capture all semantically relevant aspects of the
@@ -52,7 +52,7 @@ and their terse documentation.
 
 Similar bitsets are `TypeBinding.tagBits` and
 `ReferenceBinding.typeBits`, see
-[Bindings](Bindings "wikilink").
+[Bindings](../Bindings "wikilink").
 
 ## Additional types in package ast
 
@@ -76,7 +76,7 @@ classification:
 The special node class `FakedTrackingVariable` does **not** correspond
 to any source element, but is used to map resource leak analysis to the
 existing infrastructure of null analysis. See
-[Analyse](Analyse "wikilink").
+[Analyse](../Analyse "wikilink").
 
 ### Algorithm implementations
 
