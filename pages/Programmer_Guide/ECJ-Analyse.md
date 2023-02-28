@@ -1,4 +1,4 @@
-< [JDT Core Programmer Guide](JDT-Core-Programmer-Guide "up") | [ECJ](ECJ "up")
+< [JDT Core Programmer Guide](../Programmer-Guide "up") | [ECJ](../ECJ "up")
 
 > **Flow analysis is dedicated to analysing for each location in a method body, which variable is potentially / definitely assigned or unassigned, null or nonnull.**\
 > Note that **no interprocedural analysis** is performed, as this is not feasible performancewise. For the case of null analysis, this is the main reason for using null annotations.
@@ -103,7 +103,7 @@ Answer: field `extra`, a dynamically growing array-of-array-of-long.
 
 Operations using this field `extra` are specifically **tested** using
 the flag
-[jdt.flow.test.extra](Testing#jdtflowtestextra "wikilink").
+[jdt.flow.test.extra](../ECJ-Testing#jdtflowtestextra "wikilink").
 
 ### FlowContext
 
