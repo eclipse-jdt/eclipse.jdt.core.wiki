@@ -1,4 +1,4 @@
-< [JDT Core Programmer Guide](../Programmer-Guide "up") | [ECJ](../ECJ "up")
+< [JDT Core Programmer Guide](Programmer-Guide "up") | [ECJ](../ECJ "up")
 
 AST and [bindings](../ECJ-Bindings "wikilink")
 are the two main data structures of the compiler.
