@@ -26,8 +26,8 @@ also does not depend on any particular Java UI and can be run headless.
 ## Important Links
 
   - [JDT Wiki Page](Home "wikilink")
-  - [JDT Core Committer FAQ](JDT-Core-Committer-FAQ "wikilink")
-  - [JDT Core Programmer Guide](JDT-Core-Programmer-Guide "wikilink")
+  - [JDT Core Committer FAQ](FAQ-JDT-Core-Committer "wikilink")
+  - [JDT Core Programmer Guide](Programmer-Guide "wikilink")
       - [A Hitchhiker's Guide to
         ECJ](ECJ "wikilink")
   - [JDT/FAQ](FAQ "wikilink")
@@ -39,12 +39,12 @@ also does not depend on any particular Java UI and can be run headless.
 [Code Setup Using Oomph](Code-Setup-Using-Oomph)\
 [Coding Conventions](Coding-Conventions)\
 [FAQ](FAQ)\
-[FAQ How do I create and examine an AST?](FAQ-How-do-I-create-and-examine-an-AST?)\
-[FAQ How do I extend the JDT?](FAQ-How-do-I-extend-the-JDT?)\
-[FAQ How do I manipulate Java code?](FAQ-How-do-I-manipulate-Java-code?)\
+[FAQ How do I create and examine an AST?](FAQ-How-do-I-create-and-examine-an-AST%3F)\
+[FAQ How do I extend the JDT?](FAQ-How-do-I-extend-the-JDT%3F)\
+[FAQ How do I manipulate Java code?](FAQ-How-do-I-manipulate-Java-code%3F)\
 [FAQ JDT Core Committer](FAQ-JDT-Core-Committer)\
-[FAQ What is an AST?](FAQ-What-is-an-AST?)\
-[FAQ What is the Java model?](FAQ-What-is-the-Java-model?)\
+[FAQ What is an AST?](FAQ-What-is-an-AST%3F)\
+[FAQ What is the Java model?](FAQ-What-is-the-Java-model%3F)\
 [Programmer Guide](Programmer-Guide)\
 [Programmer Guide Index](Programmer-Guide-Index)\
 [ECJ](ECJ)\
@@ -75,5 +75,3 @@ also does not depend on any particular Java UI and can be run headless.
 [Planning Java 8](Planning-Java8)\
 [Planning Java 9](Planning-Java9)\
 [Planning Java Releases](Planning-Java-Releases)
-
-[Category:Eclipse_Project](https://wiki.eclipse.org/Category:Eclipse_Project "wikilink")
