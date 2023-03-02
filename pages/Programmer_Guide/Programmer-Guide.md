@@ -11,7 +11,7 @@ tutorial can be found
 [here](https://github.com/aupsy/org.eclipsecon2012.misc.tutorial/tree/master/Handouts).
 
 Many issues of **working with JDT/Core source code** are covered in the
-[JDT Core Committer FAQ](JDT-Core-Committer-FAQ "wikilink"),
+[JDT Core Committer FAQ](FAQ-JDT-Core-Committer "wikilink"),
 specifically:
 
 If the answer to your question is neither there nor here, [ask the
@@ -55,7 +55,7 @@ Information about the index:
   - References are read from the constant pool
 
 See also [JDT Core Programmer
-Guide/MetaIndex](MetaIndex "wikilink")
+Guide/MetaIndex](ECJ-MetaIndex "wikilink")
 
 ### Precise and non-precise matches
 
@@ -125,7 +125,7 @@ See -\>
 ## Unit tests
 
 To run unit tests follow the instructions under
-[JDT Core Committer FAQ\#Unit Testing](JDT-Core-Committer-FAQ#unit-testing "wikilink").
+[JDT Core Committer FAQ\#Unit Testing](FAQ-JDT-Core-Committer#unit-testing "wikilink").
 
 New Java Search tests should be added to
 [JavaSearchBugsTests2](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core.tests.model/src/org/eclipse/jdt/core/tests/model/JavaSearchBugsTests2.java).
