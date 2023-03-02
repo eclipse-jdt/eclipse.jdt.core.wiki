@@ -79,13 +79,13 @@ See also these presentations:
   - recording of the [ECE 2011](http://eclipsecon.org/europe2011/)
     [session](http://eclipsecon.org/europe2011/sessions/bye-bye-npe):
     **[Bye, bye,
-    NPE](http://www.fosslc.org/drupal/content/bye-bye-npe)**
+    NPE](http://www.fosslc.org/drupal/content/bye-bye-npe)** by Stephan Herrmann
   - [ECNA 2014](https://www.eclipsecon.org/na2014) session **[JDT
     Embraces Type
-    Annotations](https://www.eclipsecon.org/na2014/session/jdt-embraces-type-annotations)**
+    Annotations](https://www.eclipsecon.org/na2014/session/jdt-embraces-type-annotations)** by Stephan Herrmann
   - [ECE 2014](https://www.eclipsecon.org/europe2014/) session [A Deep
     Dive into the Void - Advanced Null Type
-    Annotations](https://www.eclipsecon.org/europe2014/session/deep-dive-void-advanced-null-type-annotations-35-minute-standard-talk)
+    Annotations](https://www.eclipsecon.org/europe2014/session/deep-dive-void-advanced-null-type-annotations-35-minute-standard-talk)  by Stephan Herrmann
   - [ECE 2016](https://www.eclipsecon.org/europe2016/) session [The End
     of the world as we know it - AKA your last NullPointerException $1B
     bugs\!](https://www.eclipsecon.org/europe2016/session/end-world-we-know-it-aka-your-last-nullpointerexception-1b-bugs)
@@ -94,6 +94,7 @@ See also these presentations:
     type annotations in
     practice](https://www.eclipsecon.org/europe2017/session/null-type-annotations-practice)
     by Till Brychcy
+  - [ECE 2022](https://www.eclipsecon.org/2022) [session](https://www.eclipsecon.org/2022/sessions/long-good-bye-npe) [The long good-bye to NPE](https://www.youtube.com/watch?v=KYuRdA59hlY&list=PLy7t4z5SYNaRoQ4o40i6zfD0ZuoenX7ph&index=138) by Stephan Herrmann
 
 </td>
 
