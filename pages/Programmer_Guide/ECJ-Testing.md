@@ -58,7 +58,7 @@ summarized most recently in [bug 404648#c121](https://bugs.eclipse.org/bugs/show
 The general umbrella bug for differences between ecj and javac is [bug 564617](https://bugs.eclipse.org/bugs/show_bug.cgi?id=564617).
 
 Known differences are documented using constants of type
-\<code.org.eclipse.jdt.core.tests.compiler.regression.AbstractRegressionTest.JavacTestOptions.Excuse</code>
+`org.eclipse.jdt.core.tests.compiler.regression.AbstractRegressionTest.JavacTestOptions.Excuse`
 during test invocation. For conveniently passing the correct "Excuse" in
 each affected test, it is recommended to use class "Runner" as shown
 [below](#different-styles-of-test-invocation "wikilink"), and its field
