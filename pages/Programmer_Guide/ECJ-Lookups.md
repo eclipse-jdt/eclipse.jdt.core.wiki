@@ -1,3 +1,5 @@
+< [JDT Core Programmer Guide](Programmer-Guide "up") | [ECJ](ECJ "up")
+
 > **During name resolving, several structures are used to identify the binding referenced by a given name.**
 
 ## Global Conventions
