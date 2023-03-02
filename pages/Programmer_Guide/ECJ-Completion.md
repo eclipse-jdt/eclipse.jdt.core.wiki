@@ -1,3 +1,5 @@
+< [JDT Core Programmer Guide](Programmer-Guide "up") | [ECJ](ECJ "up")
+
 > In this page we collect our understanding of how code completion is implemented, in particular the beast that is CompletionParser
 
 ## General approach
@@ -55,7 +57,7 @@ Going deeper the big monster can be sub-divided into to sub-monsters
 
 When debugging code completion, it is essential to first understand the
 basic working of the Parser, and in particular its [various
-stacks](Parse#stacks-in-detail "wikilink").
+stacks](ECJ-Parse#stacks-in-detail "wikilink").
 Also the story of `RecoveredElement currentElement` is of great
 importance for completion parsing.
 
@@ -176,7 +178,7 @@ Here we face two kinds of incompleteness:
 
 Issue (1) is not particular to code completion and basically follows the
 strategy outlined in
-[JDT Core Programmer Guide/ECJ/Parse\#Recovery](Parse#recovery "wikilink").
+[JDT Core Programmer Guide/ECJ/Parse\#Recovery](ECJ-Parse#recovery "wikilink").
 
 In this case *additional, completion-specific* **recovery** happens
 below method `updateRecoveryState()` overridden in `CompletionParser`
