@@ -169,7 +169,7 @@ actually more complex — please read ["The case of
 fields"](http://help.eclipse.org/topic/org.eclipse.jdt.doc.user/tasks/task-using_null_annotations.htm?cp=1_3_9_0_4#fields).
 
 For interaction with inheritance see [Null Contract
-Inheritance](Null-Contracts#null-contract-inheritance "wikilink").
+Inheritance](Null-Analysis-Null-Contracts#null-contract-inheritance "wikilink").
 
 ### Usage
 
