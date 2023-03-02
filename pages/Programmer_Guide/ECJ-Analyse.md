@@ -103,7 +103,7 @@ Answer: field `extra`, a dynamically growing array-of-array-of-long.
 
 Operations using this field `extra` are specifically **tested** using
 the flag
-[jdt.flow.test.extra](../ECJ-Testing#jdtflowtestextra "wikilink").
+[jdt.flow.test.extra](ECJ-Testing#jdtflowtestextra "wikilink").
 
 ### FlowContext
 
