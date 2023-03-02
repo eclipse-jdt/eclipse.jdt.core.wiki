@@ -1,3 +1,5 @@
+< [JDT Core Programmer Guide](Programmer-Guide "up") | [ECJ](ECJ "up")
+
 Lambda expressions are particularly challenging for compilation.
 
   - **Parsing** lambdas already requires some tricks because the lambda
