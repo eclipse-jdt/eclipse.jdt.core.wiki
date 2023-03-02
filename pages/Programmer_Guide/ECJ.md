@@ -160,7 +160,7 @@ several phases, which are roughly outlined as:
   - **Resolve**: interpret identifiers and link them to the
     [bindings](ECJ-Bindings "wikilink") which
     they represent using various
-    [lookups](Lookups "wikilink").
+    [lookups](ECJ-Lookups "wikilink").
   - **[Analyse](ECJ-Analyse "wikilink")**:
     perform flow analysis in order to detect errors like variables read
     before assigned, final variables re-assigned, and also analysis of
