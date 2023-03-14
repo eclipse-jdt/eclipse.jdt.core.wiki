@@ -203,3 +203,11 @@ here.
   - `ClassFormatException`: when a .class file cannot be interpreted.
   - `InferenceFailureException`: initially used to detect gaps in the
     implementation of type inference, mostly obsolete by now.
+
+**Investigating generated class files**
+
+If a compiler regression test fails in the phase of executing the generated class files, you may want to take a closer look at those class files, but they will be gone after the test finished.
+
+  - In `AbstractRegressionTest` find that `runTest` method with the longest parameter list.
+    - within that method set a breakpoint at or near line `nameEnvironment.cleanup();`, at which point the class files have just been created, so you may want to terminate the test and head to a shell / command prompt for further analysis.
+  - regression tests are executed below your system's TMP directory, in a comptest.<timestamp>/regression subdirectory.
