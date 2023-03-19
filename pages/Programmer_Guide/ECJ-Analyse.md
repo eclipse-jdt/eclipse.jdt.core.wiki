@@ -141,7 +141,12 @@ POTENTIALLY_NULL, POTENTIALLY_NON_NULL (constants in FlowInfo).
 
 ## Performing flow analysis
 
-*TBC*
+Generally, each ASTNode will compute the FlowInfo that represents the state after its execution (if any). To achieve this, all state changing operations of FlowInfo should only be invoked an a flow info that is **owned** by the current ASTNode.
+
+This implies that ASTNode wishing to update the incoming flow info must first **copy** the incoming flow info, before performing any updates.
+
+Any ASTNode that represents some kind of **branching**, should first **delegate to its children** to compute each child's flow info (after execution), and then **combine** those flow infos according to its own logic. That's why `analyseCode()` methods take an incoming flow info (from the parent node) and produce a new flow info to be combined by its parent, to yield the parent's final flow info (recursively).
+
 
 ## Using flow analysis for resource leak detection
 
