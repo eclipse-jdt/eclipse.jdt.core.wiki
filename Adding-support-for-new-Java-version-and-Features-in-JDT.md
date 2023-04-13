@@ -119,7 +119,9 @@ And finally the latest AST level being updated:
 
     -	public static final int JLS_Latest = JLS18;
     +	public static final int JLS_Latest = JLS_INTERNAL_Latest;
- 
+
+Update the default formatter to the latest AST Level in DefaultCodeFormatter.createParser(int).
+
 There's a high possibility that several tests from `org.eclipse.jdt.core.tests.dom.RunAllTests` will start failing with unsupported operation errors. This probably means that some of the supportedOnlyInxx() methods need a AST version update.
 
 **Important:** Ensure that all test suites are run with the JRE version in question before releasing your changes.
