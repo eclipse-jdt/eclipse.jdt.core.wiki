@@ -310,7 +310,7 @@ version of the code.
 5\. Right-click on the jdt.core repo in the "Git repositories"
 perspective and click "Push Branch 'branch_name'...". Ensure that the destination
 git repo is the correct one
-(<https://github.com/your_fork/eclipse.jdt.core>). Set the branch to `refs/for/master` (or `refs/for/R4_x_maintenance` according to where you want to push). Now
+(<https://github.com/your_fork/eclipse.jdt.core>). Set the branch to `refs/for/branch_name` (according to where you want to push). Now
 click 'Finish'.
 
 6\. Create a `github` PR. See the [guide for creating a PR](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request).
