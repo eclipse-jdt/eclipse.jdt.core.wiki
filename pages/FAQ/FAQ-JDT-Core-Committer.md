@@ -56,15 +56,7 @@ following projects from that repository:
   - `eclipse.jdt.core/org.eclipse.jdt.core.tests.compiler`
   - `eclipse.jdt.core/org.eclipse.jdt.core.tests.model`
   - `eclipse.jdt.core/org.eclipse.jdt.core.tests.performance`
-  - `eclipse.jdt.core/org.eclipse.jdt.core.ecj.validation` (Optional)
 
-The project `org.eclipse.jdt.core.ecj.validation` only checks that the
-classes in source folders `org.eclipse.jdt.core\compiler` and
-`org.eclipse.jdt.core\batch` do not reference classes in other source
-folders. This project should be imported into the workspace before
-working on the compiler. It contains only links to the two mentioned
-source folders and will signal errors, if any class outside this scope
-is used. The project itself is not intended for editing.
 
 You also need to clone
 <https://github.com/eclipse-jdt/eclipse.jdt.core.binaries.git> and
