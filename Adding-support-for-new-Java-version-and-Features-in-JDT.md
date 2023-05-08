@@ -62,6 +62,10 @@ Changes to the command line program warrants the documentation to be updated as 
     -\    -target <version>  set classfile target: 1.3 to 1.9, 10 to 18
     +\    -target <version>  set classfile target: 1.3 to 1.9, 10 to 19
 
+### 5. [Apt processing: BaseProcessingEnvImpl.getSourceVersion()](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core.compiler.batch/src/org/eclipse/jdt/internal/compiler/apt/dispatch/BaseProcessingEnvImpl.java)
+
+Update if/else switch block and in case also JDT minimal supported version changes, `MINIMAL_REQUIRED_RUNTIME_VERSION` and `VERSION_FOR_MINIMAL_RUNTIME`.
+
 ## API Changes
 ### 1. [JavaCore.java](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core/model/org/eclipse/jdt/core/JavaCore.java)
 
