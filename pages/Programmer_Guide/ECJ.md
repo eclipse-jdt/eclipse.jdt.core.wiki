@@ -183,6 +183,9 @@ Looking at class `Compiler` the phases are written slightly differently:
       - `buildTypeBindings`
       - `completeTypeBindings`, here bindings are linked / connected
         with each other, which requires all bindings to already exist.
+        - due to intricate dependencies between the individual steps of
+         of this phase, the detailed phase model is being redesigned in
+         [#1447](https://github.com/eclipse-jdt/eclipse.jdt.core/pull/1447)
   - *optionally*: `processAnnotations`
   - `processCompilationUnits` / `process` -- *at this point a separate
     compilation thread may be spawned: `ProcessTaskManager`*
