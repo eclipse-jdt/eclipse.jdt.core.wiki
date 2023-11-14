@@ -17,9 +17,10 @@ JDT/Core workspace / git clone**:
 # Adjust path to the root of a git clone of JDT/Core:
 JDT_GIT=/home/git/eclipse.jdt.core
 # Adjust path to a suitable Java installation:
-JAVA_HOME=${JAVA_HOME:-/home/java/jdk1.8.0}
+JAVA_HOME=${JAVA_HOME:-/home/java/jdk-17}
 
-ECJ_BINS=${JDT_GIT}/org.eclipse.jdt.core/bin:${JDT_GIT}/org.eclipse.jdt.compiler.apt/bin
+# Project list valid since https://github.com/eclipse-jdt/eclipse.jdt.core/issues/181
+ECJ_BINS=${JDT_GIT}/org.eclipse.jdt.core.compiler.batch/bin
 PATH=${JAVA_HOME}/bin:${PATH}
 
 java -classpath $ECJ_BINS org.eclipse.jdt.internal.compiler.batch.Main $*
