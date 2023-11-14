@@ -184,8 +184,9 @@ Looking at class `Compiler` the phases are written slightly differently:
       - `completeTypeBindings`, here bindings are linked / connected
         with each other, which requires all bindings to already exist.
         - due to intricate dependencies between the individual steps of
-         of this phase, the detailed phase model is being redesigned in
-         [#1447](https://github.com/eclipse-jdt/eclipse.jdt.core/pull/1447)
+         of this phase, the detailed phase model has been redesigned in
+         [#1447](https://github.com/eclipse-jdt/eclipse.jdt.core/pull/1447),
+         see the enum `LookupEnvironment.CompleteTypeBindingsSteps` for details.
   - *optionally*: `processAnnotations`
   - `processCompilationUnits` / `process` -- *at this point a separate
     compilation thread may be spawned: `ProcessTaskManager`*
@@ -200,6 +201,8 @@ Looking at class `Compiler` the phases are written slightly differently:
       - `finalizeProblems`: before errors and warnings are actually
         reported to the user, they are filtered by any
         `@SuppressWarnings` annotations found in the source.
+        Since [#1446](https://github.com/eclipse-jdt/eclipse.jdt.core/pull/1446)
+        some problems are materialized only now (`CompilationResult.materializeProblems()`).
 
 ## Processing order
 
