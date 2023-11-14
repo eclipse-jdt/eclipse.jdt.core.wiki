@@ -218,4 +218,4 @@ If a compiler regression test fails in the phase of executing the generated clas
 
   - In `AbstractRegressionTest` find that `runTest` method with the longest parameter list.
     - within that method set a breakpoint at or near line `nameEnvironment.cleanup();`, at which point the class files have just been created, so you may want to terminate the test and head to a shell / command prompt for further analysis.
-  - regression tests are executed below your system's TMP directory, in a comptest/run.<timestamp>/regression subdirectory.
+  - regression tests are executed below your system's TMP directory, in a `comptest/run.<timestamp>/regression` subdirectory.
