@@ -127,6 +127,13 @@ $ diff Hello-4.10.list Hello-4.11.list
 Obviously, a graphical diff tool (like `kompare`) comes in handy for
 this task.
 
+### Console logging
+
+For high level investigation of some complex machinery in the compiler, console logging may be a good starting point. Variables controlling this can be found here:
+* `org.eclipse.jdt.internal.compiler.parser.Parser.DEBUG` and `..DEBUG_AUTOMATON`
+* `org.eclipse.jdt.internal.compiler.parser.diagnose.DiagnoseParser.DEBUG` and `..DEBUG_PARSECHECK`
+* `org.eclipse.jdt.internal.compiler.lookup.InferenceContext18.DEBUG`
+
 ### Typical breakpoints
 
 **Error reporting**
