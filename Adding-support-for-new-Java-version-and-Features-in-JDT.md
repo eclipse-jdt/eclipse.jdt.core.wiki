@@ -109,6 +109,12 @@ As and when we start developing new Language features, there are certain things 
 ### [java.g](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core.compiler.batch/grammar/java.g)
 Any new grammar rules being introduced for new language features in java.g, should be tagged with `/:$compliance 19:/`
 
+### [Parser.java](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core.compiler.batch/src/org/eclipse/jdt/internal/compiler/parser/Parser.java)
+
+[Parser.java](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core.compiler.batch/src/org/eclipse/jdt/internal/compiler/parser/Parser.java) has to be updated manually after running [GenerateParserScript.java](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core.compiler.batch/scripts/GenerateParserScript.java), see more details in https://github.com/eclipse-jdt/eclipse.jdt.core/wiki/ECJ-Parse#generating-the-parser-see-also-bug-562044.
+
+The `Parser.buildFileForCompliance()` must be updated to have new Java version case.
+
 ### 3. DOM Changes
 
 If the compiler changes warrant any changes to the DOM API, then we must introduce a new AST Level in the DOM API - AST.java. However, in order to keep things simple and to avoid maintaining a mapping between the Language version and DOM API version, we add a new AST Level always. 
