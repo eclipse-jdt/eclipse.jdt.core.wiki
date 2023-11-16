@@ -88,6 +88,7 @@ The test framework uses a constant bit to tag tests with one or more versions (l
     +	public static final int F_19  = 0x10000;
 
 
+
 Provide the mapping between this new flag the constant we earlier added in `ClassFileConstants.java`
 
 The new flag (F_19) then will be used by new tests that will be added for this version or any tests that may have to be migrated to the new version. 
@@ -96,6 +97,9 @@ For example, tests that pertain to a preview feature will need to be updated to 
     -		return buildMinimalComplianceTestSuite(testClass(), F_18);
     +		return buildMinimalComplianceTestSuite(testClass(), F_19);
  
+### [compliance.jre](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core.tests.compiler/test.xml)
+
+Update test matrix / add new JLS here https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core.tests.compiler/test.xml#L60
 
 ## Going Forward
 
