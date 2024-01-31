@@ -302,3 +302,9 @@ Some Java concepts pose specific challenges for the compiler
   - [JDT Core Programmer Guide/ECJ/Investigating](ECJ-Investigating "wikilink")
   - [JDT Core Programmer Guide/ECJ/Testing](ECJ-Testing "wikilink")
 
+## Deploying new ECJ version for use in SDK build
+
+See https://github.com/eclipse-platform/eclipse.platform.releng.aggregator/wiki/Releng-Tasks#update-jdt-compiler-note-required-for-m2-milestone-as-well
+- Trigger new parametrized build https://ci.eclipse.org/jdt/job/copyAndDeployJDTCompiler/
+- The new ecj version should appear under https://repo.eclipse.org/content/repositories/eclipse-staging/org/eclipse/jdt/ecj/
+- Update the version in [eclipse-platform-parent/pom.xml](https://github.com/eclipse-platform/eclipse.platform.releng.aggregator/blob/master/eclipse-platform-parent/pom.xml) in [eclipse.platform.releng.aggregator.git](https://github.com/eclipse-platform/eclipse.platform.releng.aggregator) repo. (search for cbi-ecj)
