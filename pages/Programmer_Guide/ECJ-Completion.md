@@ -119,7 +119,7 @@ nodes:
 | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | the regular astStack, expressionStack ... family of stacks                             | *the top result of which is provided as the result of `parse()`*                                      |
 | the individual nodes assistNode, assistNodeParent and enclosingNode                    | *directly accessible to CompletionEngine*                                                             |
-| the currentElement 'cursor tree'                                                       | ''internal to the parser, i.e., it needs to be materialized into astStack before `parse()` terminates |
+| the currentElement 'cursor tree'                                                       | *internal to the parser, i.e., it needs to be materialized into astStack before `parse()` terminates* |
 | nodes on the elementObjectInfoStack (with interpretation hints in the sibling stacks). | *same as above*                                                                                       |
 
 ## Source code range
@@ -171,6 +171,14 @@ following strategy:
   - Otherwise, keep parsing until the expression stack is empty, as to
     ensure that any complex expression involving a lambda will always be
     parsed in entirety.
+
+When a syntax error is detected method `resumeOnSyntaxError()` (and internals like `resumeAfterRecovery()`)
+will decide how to proceed, one of:
+* RESTART: e.g., to restart parsing in diet mode
+* RESUME: continue parsing ignoring the syntax error
+* HALT: terminate this parse
+
+Notably, CompletionParser may signal HALT right when the assistNode has been created, i.e., parsing can HALT long before EOF would be seen.
 
 ## Coping with incomplete AST
 
