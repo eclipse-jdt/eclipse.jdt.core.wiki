@@ -73,6 +73,11 @@ infer additional context information. Typically this will be the
 directly enclosing node, a parameterized type reference when completing
 on a type argument, or an enclosing statement when completing on an
 expression etc.
+   - Some kinds of assistNodeParent are only set when the assistNode
+     is in a specific location, e.g., the condition of an IfStatement,
+     that determines the expected type (here: boolean).
+   - When assistNodeParent is not assigned already during parsing, it may 
+     be set during `CompletionParser.endParse()` using a `CompletionNodeDetector`.
 
 **enclosingNode** is another ancestor node of assistNode, but with
 specific purpose:
