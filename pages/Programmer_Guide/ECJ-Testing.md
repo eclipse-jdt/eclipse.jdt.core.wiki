@@ -30,7 +30,7 @@ files. For those ensure that the test is executed on a **JRE** that is
 the same or newer as the newest compliance level specified.
 
 Not specifying a compliance level causes the tests to be executed for
-*each compliance level* compatible with the current running JRE, which
+*each supported compliance level* compatible with the current running JRE, which
 can be very time consuming.
 
 ### run.javac
@@ -38,24 +38,37 @@ can be very time consuming.
 This special test mode is used to compare the behaviors of ecj and
 javac.
 
-Typical VM arguments for this mode look like this:
+As of https://github.com/eclipse-jdt/eclipse.jdt.core/issues/386 we have two levels of enabling:
 
-`-Drun.javac=enabled -Djdk.root=/home/java/jdk1.8.0_212
--Dcompliance=1.8`
+* `-Drun.javac=enabled` will enable this mode for the entire compiler test suite
+* `-Drun.javac=optin` enables this mode only for "blessed" classes that opt in to the mode.
+(this is done by setting `AbstractCompilerTest.runJavacOptIn` to true in a `setUp()` method).
+
+If nothing else is specified, setting `run.javac` will pick up `javac` from the JDK running the tests.
+
+You may optionally specify a different JDK by saying
+* `-Djdk.root=<path-to-jdk>` -- _to specify exactly one JDK_
+* `-Djdk.roots=<paths-separated-by-pathseparator>` -- _to specify a list of JDKs_
+
+In any case, any version of javac will only be run when the current test compliance matches the version of javac. So, for effective run.javac mode, also `-Dcompliance=...` is relevant.
+
+#### Jenkins jobs
 
 Dedicated Jenkins jobs exist to test in this mode for different
 compliance levels:
 
-  - [eclipse.jdt.core-run.javac-1.8](https://ci.eclipse.org/jdt/job/eclipse.jdt.core-run.javac-1.8)
-  - [eclipse.jdt.core-run.javac-10](https://ci.eclipse.org/jdt/job/eclipse.jdt.core-run.javac-10)
-  - [eclipse.jdt.core-run.javac-12](https://ci.eclipse.org/jdt/job/eclipse.jdt.core-run.javac-12)
+  - [eclipse.jdt.core-run.javac-12](https://ci.eclipse.org/jdt/job/eclipse.jdt.core-run.javac-12) -- _essentially defunct, too many errors reports_
+  - [eclipse.jdt.core-run.javac-23](https://ci.eclipse.org/jdt/job/eclipse.jdt.core-run.javac-23) -- running in opt-in mode, so only selected classes will be tested against javac.
 
-These jobs are triggered once per week (on weekends).
+The active job is triggered once per week (on weekends).
 
-Each of these jobs demonstrates a number of differences (as failures) as
-summarized most recently in [bug 404648#c121](https://bugs.eclipse.org/bugs/show_bug.cgi?id=404648#c121).
+#### Issue tracking
 
-The general umbrella bug for differences between ecj and javac is [bug 564617](https://bugs.eclipse.org/bugs/show_bug.cgi?id=564617).
+* A historic record of differences can be found in [bug 404648#c121](https://bugs.eclipse.org/bugs/show_bug.cgi?id=404648#c121).
+* For a while the umbrella for known differences was [bug 564617](https://bugs.eclipse.org/bugs/show_bug.cgi?id=564617).
+* Currently we have https://github.com/eclipse-jdt/eclipse.jdt.core/issues/2959 for this.
+
+#### Catalog of known differences
 
 Known differences are documented using constants of type
 `org.eclipse.jdt.core.tests.compiler.regression.AbstractRegressionTest.JavacTestOptions.Excuse`
