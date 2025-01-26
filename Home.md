@@ -25,18 +25,18 @@ also does not depend on any particular Java UI and can be run headless.
 
 ## Important Links
 
-  - [Code Setup Using Oomph](../Code-Setup-Using-Oomph)
-  - [JDT Core Committer FAQ](../FAQ-JDT-Core-Committer "wikilink")
-  - [JDT Core Programmer Guide](../Programmer-Guide "wikilink")
+  - [Code Setup Using Oomph](Code-Setup-Using-Oomph)
+  - [JDT Core Committer FAQ](FAQ-JDT-Core-Committer "wikilink")
+  - [JDT Core Programmer Guide](Programmer-Guide "wikilink")
       - [A Hitchhiker's Guide to
-        ECJ](../ECJ "wikilink")
-  - [JDT/FAQ](../FAQ "wikilink")
+        ECJ](ECJ "wikilink")
+  - [JDT/FAQ](FAQ "wikilink")
   - [JDT Core on
     github](https://github.com/eclipse-jdt/eclipse.jdt.core)
-  - [Working towards Java $N 1 ‐ overview](../Working-towards-Java-$N-1-‐-overview)
+  - [Working towards Java $N 1 ‐ overview](Working-towards-Java-$N-1-‐-overview)
   - Specific JDT features (from design discussion up-to help content):
-      - [Null Analysis](../Null-Analysis "wikilink")
-      - [Java9 ModularityOptions](../Java9-ModularityOptions)
+      - [Null Analysis](Null-Analysis "wikilink")
+      - [Java9 ModularityOptions](Java9-ModularityOptions)
 
 
 ## All Pages
