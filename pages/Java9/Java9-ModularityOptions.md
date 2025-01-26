@@ -1,3 +1,10 @@
+> ⚠️ This page captures the discussion leading to the current UI for configuring JPMS options per project ⚠️
+>
+> More specific content was missed during the wiki migration to github, the static view of it is available at [UI proposal](https://wiki.eclipse.org/Java9/ModularityOptions/UIProposal_SH)
+
+
+***
+
 Oxygen.1a brought initial support to configure new options as defined in
 [JEP 261](http://openjdk.java.net/jeps/261) (*beware, we have been told
 that the JEP contains outdated information*).
@@ -10,8 +17,6 @@ consistent way.
 When discussing integration in the Java Build Path configuration, will
 this be picked up by launch configurations automatically, or is more
 needed also in JDT/Debug?
-
-> \[SH\]: I have created a first [UI proposal](https://wiki.eclipse.org/Java9/ModularityOptions/UIProposal_SH) for discussion
 
 
 ## \--add-reads
