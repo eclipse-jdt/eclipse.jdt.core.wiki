@@ -33,7 +33,7 @@ also does not depend on any particular Java UI and can be run headless.
   - [JDT/FAQ](FAQ "wikilink")
   - [JDT Core on
     github](https://github.com/eclipse-jdt/eclipse.jdt.core)
-  - [Working towards Java $N+1 ‐ overview](Working-towards-Java-$N-1-‐-overview)
+  - [Working towards Java $N+1 ‐ overview](Working-towards-Java-$N-plus-1-‐-overview)
   - Specific JDT features (from design discussion up-to help content):
       - [Null Analysis](Null-Analysis "wikilink")
       - [Java9 ModularityOptions](Java9-ModularityOptions)
