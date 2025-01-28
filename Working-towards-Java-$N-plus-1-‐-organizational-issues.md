@@ -24,6 +24,13 @@ _describe what changes are done via `Jenkinsfile` etc._
 * Technical documentation: https://github.com/eclipse-jdt/eclipse.jdt/tree/BETA_JAVA24/org.eclipse.jdt.releng/patchbuild#readme
 * Build job: https://ci.eclipse.org/jdt/job/org.eclipse.jdt-patch-feature/
 
+For those who can't access the job configuration, this is what it does (aside from parameter declarations and a few printouts):
+```
+git clone https://github.com/eclipse-jdt/eclipse.jdt.git -b BETA_JAVA24
+cd eclipse.jdt/org.eclipse.jdt.releng/patchbuild
+./build.sh
+```
+
 ## Publishing
 
 ### Marketplace Entry
