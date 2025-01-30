@@ -80,6 +80,8 @@ The new Java version constant as a string need to be added with an appropriate @
 
 Please note the BETA_JAVAxx as part of the @since version. This will be removed just before promoting the changes from the beta branch to the main (master)
 
+The new version also needs to be added to the list `allVersions`.
+
 ## Test related changes
 
 ### 1. [AbstractCompilerTest.java](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core.tests.compiler/src/org/eclipse/jdt/core/tests/util/AbstractCompilerTest.java)
@@ -129,10 +131,12 @@ The new AST level constant should be added to AST.java and as should the similar
 
     +	public static final int JLS19_INTERNAL = JLS19;
 
-And finally the latest AST level being updated:
+Additionally the latest AST level should be updated:
 
     -	public static final int JLS_Latest = JLS18;
     +	public static final int JLS_Latest = JLS_INTERNAL_Latest;
+
+And finally the new AST level needs to be added to the list `ALL_VERSIONS`.
 
 Update the default formatter to the latest AST Level in DefaultCodeFormatter.createParser(int).
 
