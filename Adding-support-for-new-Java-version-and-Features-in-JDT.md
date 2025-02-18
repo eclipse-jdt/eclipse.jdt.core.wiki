@@ -87,9 +87,8 @@ The new version also needs to be added to the list `allVersions`.
 ### 1. [AbstractCompilerTest.java](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core.tests.compiler/src/org/eclipse/jdt/core/tests/util/AbstractCompilerTest.java)
 
 The test framework uses a constant bit to tag tests with one or more versions (levels). The new version needs to be added as below:
+
     +	public static final int F_19  = 0x10000;
-
-
 
 Provide the mapping between this new flag the constant we earlier added in `ClassFileConstants.java`
 
@@ -98,6 +97,41 @@ For example, tests that pertain to a preview feature will need to be updated to 
 
     -		return buildMinimalComplianceTestSuite(testClass(), F_18);
     +		return buildMinimalComplianceTestSuite(testClass(), F_19);
+
+### 2. [AbstractRegressionTest.java](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core.tests.compiler/src/org/eclipse/jdt/core/tests/compiler/regression/AbstractRegressionTest.java)
+* versionFromRawVersion(): new branch
+* minorFromRawVersion(): new branch
+
+### 3. [AbstractModuleCompilationTest.java](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core.tests.compiler/src/org/eclipse/jdt/core/tests/compiler/regression/AbstractModuleCompilationTest.java)
+* adjustForJavac(): new case
+
+### 4. [AbstractJavaModelTests](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core.tests.model/src/org/eclipse/jdt/core/tests/model/AbstractJavaModelTests.java)
+Additions by the example of Java 24:
+* `protected static boolean isJRE24 = false;` -- initialized in the static initializer
+* `protected static final int AST_INTERNAL_JLS24 = AST.JLS24;`
+* setUpProjectCompliance(): new branch `if (compliance.equals("24")) ...`
+* setUpJCLClasspathVariables(): new branch `} else if ("24".equals(compliance)) {...`
+
+The last two could be refactored to a switch over String :)
+
+### 5. [ASTRewritingTest.java](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core.tests.model/src/org/eclipse/jdt/core/tests/rewrite/describing/ASTRewritingTest.java)
+* new method to be hooked into the delegation chain: `setUpProjectAboveXY()`
+
+### If AST converter tests need a new project under test
+* Create project in /org.eclipse.jdt.core.tests.model/workspace/Converter_XY
+* new code branches in
+   * tearDownSuite()  (2x)
+   * setUpJCLClasspathVariables()
+   * setUpSuite()
+
+### Create jclMin
+* Create new project JCL/jclMinXY by copy from previous version and adjust version
+* Add the new version to /org.eclipse.jdt.core.tests.model/JCL/build.xml
+* When building jclMin*.jar, please only commit those with real changes.
+
+This is where new JCL API should be added.
+* Any API new in that particular version
+* Even if only some tests need a specific class / method from the library, it's good to add it at the latest version to ensure that upgrading a test from N to N+1 is as smooth as possible.
  
 ### [compliance.jre](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core.tests.compiler/test.xml)
 
