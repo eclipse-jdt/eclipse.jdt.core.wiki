@@ -8,9 +8,23 @@ _describe basic process here_
 
 ## Builds
 
+Changes to be done in pom.xml & test.xml:
+* `/pom.xml` add properties
+  * `<eclipse-p2-repo.url>https://download.eclipse.org/eclipse/updates/4.xx-Y-builds</eclipse-p2-repo.url>`
+     * needed mostly in jdt.ui and jdt.debug to be able to see new API from jdt.core
+     * indeed referencing the exact Y-build stream avoids break down during switch of streams
+  * `<skipAPIAnalysis>true</skipAPIAnalysis>`
+* `*.tests.*/pom.xml` 
+  * create test profile `test-on-javase-N`
+* `*/test.xml`
+  * update `vmargs` property like `value="-Dcompliance.jre.17=1.8,11,17 ... -Dcompliance.jre.N=1.8,11,17,21,N"`
+
 ### PR builds
 
-_describe what changes are done via `Jenkinsfile` etc._
+Changes to be done in Jenkinsfile
+* select JDK to run on: `jdk 'openjdk-jdkN-latest'`
+* select test profile for the new java version: `-Ptest-on-javase-N`
+* update set of compliance levels to test: `-Dcompliance=1.8,11,17,21,N`
 
 ### Y-Builds
 
