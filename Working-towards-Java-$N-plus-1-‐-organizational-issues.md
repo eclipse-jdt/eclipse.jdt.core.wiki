@@ -47,4 +47,19 @@ cd eclipse.jdt/org.eclipse.jdt.releng/patchbuild
 
 ## Publishing
 
+### Remove beta disclaimers
+
+In jdt.core this consists of
+* Remove BETA Disclaimers in class headers
+* And update the APIs to remove BETA tags
+* Fix the version in API filter
+
+jdt.ui also needs to update the `isBetaVersion()` method in `ComplianceConfigurationBlock`
+
+Beta disclaimers must be removed also in https://github.com/eclipse-jdt/eclipse.jdt/tree/BETA_JAVA24/org.eclipse.jdt.releng/patchbuild
+
+### Final build
+
+Be prepared to use the fresh openjdk GA download for tests on latest (early access will have expired just then).
+
 ### Marketplace Entry
