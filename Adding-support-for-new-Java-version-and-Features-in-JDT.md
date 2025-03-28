@@ -127,6 +127,7 @@ The last two could be refactored to a switch over String :)
 ### Create jclMin
 * Create new project JCL/jclMinXY by copy from previous version and adjust version
 * Add the new version to /org.eclipse.jdt.core.tests.model/JCL/build.xml
+* Use the associated "Build JCL Mins.launch" file which can be found in org.eclipse.jdt.core.tests.model directory
 * When building jclMin*.jar, please only commit those with real changes.
 
 This is where new JCL API should be added.
