@@ -6,6 +6,12 @@ This page captures organizational aspects of this work (_work in progress_).
 
 _describe basic process here_
 
+## Versions
+* versions of productive bundles o.e.j.core and o.e.j.c.compiler.batch should use the following pattern to ensure that the beta branch is always ahead of master:
+  * master: X.Y.Z -- where Z is incremented by 100 when needed
+  * beta: X.Y.(Z+50)
+* test bundles can keep the same X.Y.Z as in master, as there is no context that will "see" versions from both branches
+
 ## Builds
 
 Changes to be done in pom.xml & test.xml:
