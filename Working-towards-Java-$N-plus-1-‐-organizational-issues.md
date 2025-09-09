@@ -10,6 +10,9 @@ _describe basic process here_
 * versions of productive bundles o.e.j.core and o.e.j.c.compiler.batch should use the following pattern to ensure that the beta branch is always ahead of master:
   * master: X.Y.Z -- where Z is incremented by 100 when needed
   * beta: X.Y.(Z+50)
+    * this version, however is not considered an official release, mainly used for producing a patch build
+  * when merging beta back to master then versions and `@since` tags will be incremented to X.(Y+1).0
+    * this version should be used by clients consuming new API from the previous beta branch
 * test bundles can keep the same X.Y.Z as in master, as there is no context that will "see" versions from both branches
 
 ## Builds
