@@ -111,7 +111,15 @@ a few more steps
     version of Eclipse. In such a case you should still download the
     latest [release build](https://download.eclipse.org/eclipse/downloads/)  and use that as the target platform.
 
-  - Enable **API tooling**, and specify an [appropriate API baseline](https://github.com/eclipse-pde/eclipse.pde/blob/master/docs/API_Tools.md). For example, for 4.38 development the baseline should be 4.37. Idea is to help API Tools identify the differences between the current version and the baseline version and flag inconsistencies, if any.
+  - Enable **API tooling**, and specify an [appropriate API baseline](https://github.com/eclipse-pde/eclipse.pde/blob/master/docs/API_Tools.md). 
+<img width="1254" height="639" alt="image" src="https://github.com/user-attachments/assets/f6c3799d-1361-4726-aa48-123728250aa6" />
+
+<img width="1234" height="938" alt="image" src="https://github.com/user-attachments/assets/cc6ae928-3e95-49a9-b02c-ed56f95010c5" />
+
+
+For example, for 4.38 development the baseline should be 4.37. Idea is to help API Tools identify the differences between the current version and the baseline version and flag inconsistencies, if any.
+<img width="671" height="334" alt="image" src="https://github.com/user-attachments/assets/840730b3-f50a-4d3b-81b4-c3d5a110d359" />
+
 
    <!-- end list -->
 
