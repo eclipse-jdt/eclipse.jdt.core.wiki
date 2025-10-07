@@ -65,7 +65,7 @@ import the following project from that repository:
   - `eclipse.jdt.core.binaries.git/org.eclipse.jdt.core.tests.binaries`
 
 You also need to clone
-<https://github.com/eclipse-platform/eclipse.platform.releng.git> and
+<https://github.com/eclipse-platform/eclipse.platform.releng.aggregator.git> and
 import the following projects from that repository:
 
   - `eclipse.platform.releng/org.eclipse.test.performance`
