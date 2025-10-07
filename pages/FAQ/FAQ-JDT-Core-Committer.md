@@ -107,11 +107,15 @@ a few more steps
 
 
   - For development in the `master` branch, the **target platform** should
-    be the latest [I-Build](https://download.eclipse.org/eclipse/downloads/). By default, the Eclipse SDK will use the
+    be the latest [I-Build](https://download.eclipse.org/eclipse/downloads/). 
+<img width="967" height="377" alt="image" src="https://github.com/user-attachments/assets/d1318a60-04ed-4bca-992c-34d3b69e0f62" />
+
+    By default, the Eclipse SDK will use the
     Running Platform as the target platform. However you may want to use
     a different Eclipse version for development, e.g. an older stable
     version of Eclipse. In such a case you should still download the
     latest [release build](https://download.eclipse.org/eclipse/downloads/)  and use that as the target platform.
+<img width="938" height="375" alt="image" src="https://github.com/user-attachments/assets/473b4ae2-f0b0-4e6e-a75e-aea4f420d81e" />
 
   - Enable **API tooling**, and specify an [appropriate API baseline](https://github.com/eclipse-pde/eclipse.pde/blob/master/docs/API_Tools.md). 
 <img width="1254" height="639" alt="image" src="https://github.com/user-attachments/assets/f6c3799d-1361-4726-aa48-123728250aa6" />
