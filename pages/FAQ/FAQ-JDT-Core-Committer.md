@@ -102,26 +102,18 @@ a few more steps
   - Get a 17 JDK and set it up in the "Installed JREs" section in the
     Eclipse preferences under "Java". You will need this for JDT/Core
     and tests. You cannot use language features or APIs of Java versions
-    greater than 11 while writing your code.
-
-  - Install [execution environment
-    descriptions](https://wiki.eclipse.org/Execution_Environments#Installing_Execution_Environment_Descriptions).
+    greater than 17 while writing your code.
 
   - For development in the `master` branch, the **target platform** should
-    be the latest 4.27 I-build. By default, the Eclipse SDK will use the
+    be the latest [I-Build](https://download.eclipse.org/eclipse/downloads/). By default, the Eclipse SDK will use the
     Running Platform as the target platform. However you may want to use
     a different Eclipse version for development, e.g. an older stable
     version of Eclipse. In such a case you should still download the
-    latest 4.27 I-build and use that as the target platform.
+    latest [release build](https://download.eclipse.org/eclipse/downloads/)  and use that as the target platform.
 
-<!-- end list -->
+  - Enable **API tooling**, and specify an [appropriate API baseline](https://github.com/eclipse-pde/eclipse.pde/blob/master/docs/API_Tools.md). For example, for 4.38 development the baseline should be 4.37. Idea is to help API Tools identify the differences between the current version and the baseline version and flag inconsistencies, if any.
 
-  - Enable **API tooling**, and specify an [appropriate API
-    baseline](https://wiki.eclipse.org/Version_Numbering#API_Baseline_in_API_Tools "wikilink").
-    For example, for 4.28 development the baseline should be 4.27.
-    Read [Ayushman's
-    blogpost](http://eclipseandjazz.blogspot.in/2011/10/of-invalid-references-to-system.html)
-    here for more on this.
+   <!-- end list -->
 
 ### How should I format my code?
 
