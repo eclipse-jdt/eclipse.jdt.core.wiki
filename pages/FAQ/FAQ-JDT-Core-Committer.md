@@ -121,8 +121,7 @@ We currently don't have a formatter profile available. But the rule is
 that you should try to format your code as the surrounding code. If you
 are not sure, use the Eclipse \[built-in\] formatter profile which is
 very close to the JDT/Core team's formatting style. Always follow
-the [Eclipse Platform's Standards, Conventions and
-Guidelines](https://wiki.eclipse.org/Development_Conventions_and_Guidelines),
+the [Eclipse Coding Conventions](https://github.com/eclipse-platform/eclipse.platform/blob/master/docs/Coding_Conventions.md).
 
 ### Comments in code
 
@@ -153,7 +152,7 @@ There are a few things that you should know about our testing process:
   - If you create a new `TestCase` make sure to add it to the correct test
     suite.
   - To launch an existing test, open it in the editor, click on "Run
-    Configurations..." in the coolbar, and create a new "JUnit Plug-in
+    Configurations..." in the toolbar, and create a new "JUnit Plug-in
     Test". Go to the "Main" tab and choose "Run an application" and
     select "\[No Application - Headless Mode\]". Also select the runtime
     JRE as the latest and greatest version of java that JDT supports.
