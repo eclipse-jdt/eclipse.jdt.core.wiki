@@ -156,8 +156,9 @@ There are a few things that you should know about our testing process:
     Test". Go to the "Main" tab and choose "Run an application" and
     select "\[No Application - Headless Mode\]". Also select the runtime
     JRE as the latest and greatest version of java that JDT supports.
-    Currently, it is the JavaSE 20. Make sure you have a 20 JDK with
-    you.
+   
+<img width="1095" height="698" alt="image" src="https://github.com/user-attachments/assets/c52cb10d-bf67-4de7-9179-2470d3397d7e" />
+
   - To launch all the JDT/Core tests at once,
     [org.eclipse.jdt.core.tests.RunJDTCoreTests](https://github.com/eclipse-jdt/eclipse.jdt.core/blob/master/org.eclipse.jdt.core.tests.model/src/org/eclipse/jdt/core/tests/RunJDTCoreTests.java)
     should be run.
