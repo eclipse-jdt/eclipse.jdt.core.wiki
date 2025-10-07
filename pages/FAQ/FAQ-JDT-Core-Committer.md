@@ -72,9 +72,6 @@ import the following projects from that repository:
   - `eclipse.platform.releng/org.eclipse.test.performance.win32` (only If
     you're on Windows)
 
-Please install and enable the POM Version Tool in all your workspaces:
-
-  - [Pom Version Tool](https://wiki.eclipse.org/index.php/Version_Numbering#pom.xml_Versions)
 
 ### Eclipse platform contribution guide
 
