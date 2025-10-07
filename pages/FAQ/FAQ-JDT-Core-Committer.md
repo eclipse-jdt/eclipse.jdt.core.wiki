@@ -41,18 +41,19 @@ clone <https://github.com/eclipse-jdt/eclipse.jdt.core.git> and import the
 following projects from that repository:
 
   - `eclipse.jdt.core/org.eclipse.jdt.annotation`
-  - `eclipse.jdt.core/org.eclipse.jdt.annotation_v1`
   - `eclipse.jdt.core/org.eclipse.jdt.apt.core`
   - `eclipse.jdt.core/org.eclipse.jdt.apt.pluggable.core`
   - `eclipse.jdt.core/org.eclipse.jdt.apt.pluggable.tests`
   - `eclipse.jdt.core/org.eclipse.jdt.apt.tests`
   - `eclipse.jdt.core/org.eclipse.jdt.apt.ui`
-  - `eclipse.jdt.core/org.eclipse.jdt.compiler.apt`
   - `eclipse.jdt.core/org.eclipse.jdt.compiler.apt.tests`
-  - `eclipse.jdt.core/org.eclipse.jdt.compiler.tool`
   - `eclipse.jdt.core/org.eclipse.jdt.compiler.tool.tests`
   - `eclipse.jdt.core/org.eclipse.jdt.core`
+  - `eclipse.jdt.core/org.eclipse.jdt.core.compiler.batch`
+  - `eclipse.jdt.core/org.eclipse.jdt.core.formatterapp`
+  - `eclipse.jdt.core/org.eclipse.jdt.core.internal.tools`
   - `eclipse.jdt.core/org.eclipse.jdt.core.tests.builder`
+  - `eclipse.jdt.core/org.eclipse.jdt.core.tests.builder.mockcompiler`
   - `eclipse.jdt.core/org.eclipse.jdt.core.tests.compiler`
   - `eclipse.jdt.core/org.eclipse.jdt.core.tests.model`
   - `eclipse.jdt.core/org.eclipse.jdt.core.tests.performance`
