@@ -152,8 +152,11 @@ There are a few things that you should know about our testing process:
   - If you create a new `TestCase` make sure to add it to the correct test
     suite.
   - To launch an existing test, open it in the editor, click on "Run
-    Configurations..." in the toolbar, and create a new "JUnit Plug-in
-    Test". Go to the "Main" tab and choose "Run an application" and
+    Configurations..." in the toolbar
+<img width="352" height="407" alt="image" src="https://github.com/user-attachments/assets/4cc94c15-ac07-42fb-bb6f-d23bb0e1247c" />
+  - Create a new "JUnit Plug-in Test". 
+<img width="268" height="264" alt="image" src="https://github.com/user-attachments/assets/c6f310b8-bc4c-4028-b931-10a8d5489da1" />
+  - Go to the "Main" tab and choose "Run an application" and
     select "\[No Application - Headless Mode\]". Also select the runtime
     JRE as the latest and greatest version of java that JDT supports.
    
