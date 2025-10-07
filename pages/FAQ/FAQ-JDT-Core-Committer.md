@@ -110,9 +110,10 @@ a few more steps
     be the latest [I-Build](https://download.eclipse.org/eclipse/downloads/). 
 <img width="967" height="377" alt="image" src="https://github.com/user-attachments/assets/d1318a60-04ed-4bca-992c-34d3b69e0f62" />
 
-    By default, the Eclipse SDK will use the
-    Running Platform as the target platform. However you may want to use
-    a different Eclipse version for development, e.g. an older stable
+    By default, the Eclipse SDK will use the Running Platform as the target platform. 
+<img width="1228" height="390" alt="image" src="https://github.com/user-attachments/assets/20672864-7a11-48d9-81ab-ff30be057cc1" />
+
+    However you may want to use a different Eclipse version for development, e.g. an older stable
     version of Eclipse. In such a case you should still download the
     latest [release build](https://download.eclipse.org/eclipse/downloads/)  and use that as the target platform.
 <img width="938" height="375" alt="image" src="https://github.com/user-attachments/assets/473b4ae2-f0b0-4e6e-a75e-aea4f420d81e" />
