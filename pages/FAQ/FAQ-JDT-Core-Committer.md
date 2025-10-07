@@ -103,6 +103,8 @@ a few more steps
     Eclipse preferences under "Java". You will need this for JDT/Core
     and tests. You cannot use language features or APIs of Java versions
     greater than 17 while writing your code.
+<img width="1220" height="847" alt="image" src="https://github.com/user-attachments/assets/c245c90c-7827-4137-bae4-48d6411557d0" />
+
 
   - For development in the `master` branch, the **target platform** should
     be the latest [I-Build](https://download.eclipse.org/eclipse/downloads/). By default, the Eclipse SDK will use the
@@ -138,8 +140,10 @@ the [Eclipse Coding Conventions](https://github.com/eclipse-platform/eclipse.pla
   - Only add comments that explain non-obvious algorithms or data
     structures. Only add a reference to a bug if it contains a lot of
     discussions that lead to the current solution, or if the code is a
-    workaround for an open bug. Show Annotations (`git blame`) is usually
+    workaround for an open bug. Show Revision Information is usually
     good enough to reveal the history.
+<img width="555" height="228" alt="image" src="https://github.com/user-attachments/assets/7aced479-6b8f-4a82-afa0-b0a8c6d30d3b" />
+
   - References to **JLS** sections are actually very useful when trying
     to understand the relation of our implementation to the
     specification.
