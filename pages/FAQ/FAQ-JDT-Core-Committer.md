@@ -50,7 +50,6 @@ following projects from that repository:
   - `eclipse.jdt.core/org.eclipse.jdt.compiler.tool.tests`
   - `eclipse.jdt.core/org.eclipse.jdt.core`
   - `eclipse.jdt.core/org.eclipse.jdt.core.compiler.batch`
-  - `eclipse.jdt.core/org.eclipse.jdt.core.formatterapp`
   - `eclipse.jdt.core/org.eclipse.jdt.core.internal.tools`
   - `eclipse.jdt.core/org.eclipse.jdt.core.tests.builder`
   - `eclipse.jdt.core/org.eclipse.jdt.core.tests.builder.mockcompiler`
