@@ -275,6 +275,9 @@ Existing tricks to fine-tune order of processing steps:
 [JDT Core Programmer Guide/ECJ/Parse](ECJ-Parse)\
 [JDT Core Programmer Guide/ECJ/Testing](ECJ-Testing)
 
+[JDT Core Programmer Guide/ECJ/Relevant-JDK-Issues](ECJ-Relevant-JDK-Issues)
+
+
 ## Compilation phases
 
   - [JDT Core Programmer Guide/ECJ/Parse](ECJ-Parse "wikilink")
