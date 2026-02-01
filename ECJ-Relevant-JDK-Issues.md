@@ -28,7 +28,7 @@ With examples where ecj and javac are congruent:
 * Lower bound containing wildcard get lost during type inference
   * https://bugs.openjdk.org/browse/JDK-8251891 (since 2020)
 
-## Unchecked conversion / handling of raw types erasure
+## Unchecked conversion / handling of raw types / erasure
 * https://bugs.openjdk.java.net/browse/JDK-8026527 (since 2013)
   * See `InferenceContext18.SIMULATE_BUG_JDK_8026527`
 * https://bugs.openjdk.org/browse/JDK-6791481 (since 2009)
