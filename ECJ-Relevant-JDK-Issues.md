@@ -28,9 +28,10 @@ With examples where ecj and javac are congruent:
 * Lower bound containing wildcard get lost during type inference
   * https://bugs.openjdk.org/browse/JDK-8251891 (since 2020)
 
-## Unchecked conversion / handling of raw types
+## Unchecked conversion / handling of raw types erasure
 * https://bugs.openjdk.java.net/browse/JDK-8026527 (since 2013)
-* See `InferenceContext18.SIMULATE_BUG_JDK_8026527`
+  * See `InferenceContext18.SIMULATE_BUG_JDK_8026527`
+* https://bugs.openjdk.org/browse/JDK-6791481 (since 2009)
 
 ## Intersection types
 
@@ -40,6 +41,7 @@ In this category we might be dealing with some issues that don't have a ready, c
   * https://bugs.openjdk.org/browse/JDK-7034922 (since 2011)
 * GLB ignores different parameterizations of the same type
   * https://bugs.openjdk.org/browse/JDK-8043374 (since 2014) both compilers questionable - in different ways
+* see https://bugs.eclipse.org/bugs/show_bug.cgi?id=521212#c4
 
 ## Sub-optimal inference of standalone expressions
 
