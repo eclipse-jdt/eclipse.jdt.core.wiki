@@ -43,7 +43,7 @@ In this category we might be dealing with some issues that don't have a ready, c
 
 ## Sub-optimal inference of standalone expressions
 
-In this category type inference may produce a result sufficient for a standalone expression, but when the resolved type is used downstream, a "smarter" result may be desired. Think if `a.m(b).c(d)`: a sub-optimal (but correct!) result of inferring `a.m(b)` may case inference for `c(d)` to fail.
+In this category type inference may produce a result sufficient for a standalone expression, but when the resolved type is used downstream, a "smarter" result may be desired. Think if `a.m(b).c(d)`: a sub-optimal (but correct!) result of inferring `a.m(b)` may cause inference for `c(d)` to fail.
 
 * See https://mail.openjdk.org/pipermail/compiler-dev/2026-January/032540.html
 * https://github.com/eclipse-jdt/eclipse.jdt.core/issues/4731
