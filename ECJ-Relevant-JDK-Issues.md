@@ -5,7 +5,7 @@ Collection of bugs in the OpenJDK bug tracker that are affecting compatibility b
 Here my understanding is: JLS is "more correct" (in terms of type theory) than javac, but Oracle prefers not to change javac in "breaking" ways. I seem to recall several examples where even JDK libraries would need to be changed to be accepted by a corrected compiler.
 
 * **Widening of capture vars occurs at unspecified times**
-  * https://bugs.openjdk.org/browse/JDK-8016207 (since 2013)
+  * https://bugs.openjdk.org/browse/JDK-8016207 (since 2013) ([javac-hard](https://bugs.openjdk.org/browse/JDK-8026527?jql=labels%20%3D%20javac-hard))
 * Inference: define supertype parameterization for wildcard-parameterized types
   * https://bugs.openjdk.org/browse/JDK-8016196 (since 2013)
   * used as an excuse for a test from [#4315](https://github.com/eclipse-jdt/eclipse.jdt.core/pull/4315)
@@ -29,7 +29,7 @@ With examples where ecj and javac are congruent:
   * https://bugs.openjdk.org/browse/JDK-8251891 (since 2020)
 
 ## Unchecked conversion / handling of raw types / erasure
-* https://bugs.openjdk.java.net/browse/JDK-8026527 (since 2013)
+* https://bugs.openjdk.java.net/browse/JDK-8026527 (since 2013) ([javac-hard](https://bugs.openjdk.org/browse/JDK-8026527?jql=labels%20%3D%20javac-hard))
   * See `InferenceContext18.SIMULATE_BUG_JDK_8026527`
 * https://bugs.openjdk.org/browse/JDK-6791481 (since 2009)
 
