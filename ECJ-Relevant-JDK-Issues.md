@@ -13,8 +13,6 @@ Here my understanding is: JLS is "more correct" (in terms of type theory) than j
   * https://bugs.openjdk.org/browse/JDK-8054721 (since 2014)
   * Improved in ecj via https://github.com/eclipse-jdt/eclipse.jdt.core/pull/4735
   * See `InferenceContext18.SHOULD_WORKAROUND_BUG_JDK_8054721`
-* skip capture conversion before subtyping if types are parameterizations of the same class or interface
-  * https://bugs.openjdk.org/browse/JDK-8160244 (since 2016)
 * Incorrect treatment of wildcards in subtyping
   * https://bugs.openjdk.org/browse/JDK-8164401 (since 2016) :x: javac accepts, throws at runtime :heavy_check_mark: ecj rejects
 * type inference: javac is incorrectly applying capture conversion during incorporation
