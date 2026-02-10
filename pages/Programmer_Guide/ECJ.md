@@ -263,6 +263,10 @@ Existing tricks to fine-tune order of processing steps:
     ![Image:Warning.gif](images/Warning.gif
     "Image:Warning.gif").
 
+In the past we faced several problems resulting from intricate interactions between `connectTypeHierarchy()` and resolution of type annotations, both explicit and implicit via `@NonNullByDefault`. Meanwhile this has been largely disentangled in two steps:
+  - In [#1077](https://github.com/eclipse-jdt/eclipse.jdt.core/pull/1077) we created a separate new phase `CompleteTypeBindingsSteps.INTEGRATE_ANNOTATIONS_IN_HIERARCHY`, which allows `connectTypeHierarchy()` to completely ignore any type annotations, where resolving could otherwise create dangerous re-entrance.
+  - In [#4740](https://github.com/eclipse-jdt/eclipse.jdt.core/pull/4740) we added a new strategy for identity management of `TypeVariableBinding` in the presence of annotations at the declaring `TypeParameter`. This fix allows to update annotations on `TypeVariableBinding` in place, so that all references to that binding will automatically see the annotations without the need to "refresh" such bindings at various points in time.
+
 # Subpages
 
 [JDT Core Programmer Guide/ECJ/AST](ECJ-AST)\
