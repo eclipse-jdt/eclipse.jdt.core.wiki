@@ -18,4 +18,4 @@ In the context of https://github.com/eclipse-jdt/eclipse.jdt.core/issues/4838 we
 * ecj: shown like in JLS, internally: `Map<ParameterizedTypeBinding,ParameterizedTypeBinding>`
 * javac: each `α1` is represented by an UndetVar with flag CAPTURED
    * these vars may have bounds
-   * they don't seem to participate in incorporation
+   * they don't seem to participate in incorporation (cf. `!((UndetVar)undet).isCaptured()` checks inside `Infer.PropagateBounds`).
