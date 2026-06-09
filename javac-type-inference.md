@@ -19,3 +19,9 @@ In the context of https://github.com/eclipse-jdt/eclipse.jdt.core/issues/4838 we
 * javac: each `α1` is represented by an UndetVar with flag CAPTURED
    * these vars may have bounds
    * they don't seem to participate in incorporation (cf. `!((UndetVar)undet).isCaptured()` checks inside `Infer.PropagateBounds`).
+
+## Capturing
+
+JLS 18 and 15 are quite specific about where to apply capture conversion. Yet compilers seem to significantly in this aspect.
+
+* In [#4332](https://github.com/eclipse-jdt/eclipse.jdt.core/issues/4332) I suspect javac to omit capturing a type while navigating to its super types. Supertypes are explicitly mentioned in a part of 18.2.3 that should apply here.
