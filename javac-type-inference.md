@@ -25,8 +25,9 @@ In the context of https://github.com/eclipse-jdt/eclipse.jdt.core/issues/4838 we
 JLS 18 and 15 are quite specific about where to apply capture conversion. Yet compilers seem to significantly differ in this aspect.
 
 * In [#4332](https://github.com/eclipse-jdt/eclipse.jdt.core/issues/4332) I suspect javac to omit capturing a type while navigating to its super types. Supertypes are explicitly mentioned in a part of 18.2.3 that should apply here.
-* In [#5053](https://github.com/eclipse-jdt/eclipse.jdt.core/issues/5053) javac seems to be confused about a thing which pretends to be a regular capture. In fact it seems to double as two incompatible things at the same time:
-      * It is a real capture of `? extends U`
-      * It also is an ivar marked as CAPTURED (thus representing a capture bound which is intended as *not* applying real capture).
-   * In its capacity as an ivar it is unified between inner and outer inference
-   * Finally 18.4. 2nd attempt replaces all occurrences of the ivar with a fresh type variable (corresponding ecj's CaptureBinding18).
+* In [#5053](https://github.com/eclipse-jdt/eclipse.jdt.core/issues/5053) javac seems to be confused about a thing which pretends to be a regular capture. 
+  * In fact it seems to double as two incompatible things at the same time:
+    * It is a real capture of `? extends U`
+    * It also is an ivar marked as CAPTURED (thus representing a capture bound which is intended as *not* applying real capture).
+  * In its capacity as an ivar it is unified between inner and outer inference
+  * Finally 18.4. 2nd attempt replaces all occurrences of the ivar with a fresh type variable (corresponding ecj's CaptureBinding18).
