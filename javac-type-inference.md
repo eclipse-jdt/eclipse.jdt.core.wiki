@@ -25,6 +25,7 @@ In the context of https://github.com/eclipse-jdt/eclipse.jdt.core/issues/4838 we
 JLS 18 and 15 are quite specific about where to apply capture conversion. Yet compilers seem to significantly differ in this aspect.
 
 * In [#4332](https://github.com/eclipse-jdt/eclipse.jdt.core/issues/4332) I suspect javac to omit capturing a type while navigating to its super types. Supertypes are explicitly mentioned in a part of 18.2.3 that should apply here.
+  * OTOH, there is https://bugs.openjdk.org/browse/JDK-8016196 claiming that capturing is wrong in this situation (see also [[ECJ Relevant JDK Issues]]).
 * In [#5053](https://github.com/eclipse-jdt/eclipse.jdt.core/issues/5053) javac seems to be confused about a thing which pretends to be a regular capture. 
   * In fact it seems to double as two incompatible things at the same time:
     * It is a real capture of `? extends U`
