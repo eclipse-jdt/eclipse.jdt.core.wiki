@@ -32,3 +32,7 @@ JLS 18 and 15 are quite specific about where to apply capture conversion. Yet co
     * It also is an ivar marked as CAPTURED (thus representing a capture bound which is intended as *not* applying real capture).
   * In its capacity as an ivar it is unified between inner and outer inference
   * Finally 18.4. 2nd attempt replaces all occurrences of the ivar with a fresh type variable (corresponding ecj's CaptureBinding18).
+
+## Applicability Inference
+
+* In [#3367 (comment)](https://github.com/eclipse-jdt/eclipse.jdt.core/issues/3367#issuecomment-4716641109) I raised the suspicion that javac might conclude applicability inference without attempting to instantiate all ivars.
