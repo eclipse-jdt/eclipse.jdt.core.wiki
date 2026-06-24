@@ -60,3 +60,14 @@ In this category we have issues, that at a first glance might appear as implemen
   * See `InferenceContext18.SHOULD_WORKAROUND_BUG_JDK_8153748`
 * See our speculative distinction in `BoundSet` regarding `captures` vs `allCaptures`
 * See the protocol in `InferenceContext18` of `enterPolyInvocation()` + `resumeSuspendedInference()` - largely our (necessary) invention
+
+## Requests for clarification
+
+The following posts to compiler-dev@openjdk requested clarification regarding javac and are still in a somewhat unresolved state:
+* [JLS 18.4 "second attempt" vs. Infer.instantiateAsUninferredVars()](https://mail.openjdk.org/archives/list/compiler-dev@openjdk.org/thread/TLIVNI7SPUVX646O7RTGG7IOYJVWSV47/)
+   * touched in https://github.com/eclipse-jdt/eclipse.jdt.core/pull/5129
+   * underlying problem in javac acknowledged, but no activity to fix it, yet.
+   * proposed strategy (implemented in ecj) not confirmed
+* [Unexpected capture from constraint with method reference](https://mail.openjdk.org/archives/list/compiler-dev@openjdk.org/thread/4RZRRZH6FGQZ6VVQUNGQ7FS7INPKQS7X/)
+   * relates to https://github.com/eclipse-jdt/eclipse.jdt.core/issues/3948
+   * no response yet
