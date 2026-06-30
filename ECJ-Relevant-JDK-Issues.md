@@ -78,6 +78,4 @@ The following posts to compiler-dev@openjdk requested clarification regarding ja
    * touched in https://github.com/eclipse-jdt/eclipse.jdt.core/pull/5129
    * underlying problem in javac acknowledged, but no activity to fix it, yet.
    * proposed strategy (implemented in ecj) not confirmed
-* [Unexpected capture from constraint with method reference](https://mail.openjdk.org/archives/list/compiler-dev@openjdk.org/thread/4RZRRZH6FGQZ6VVQUNGQ7FS7INPKQS7X/)
-   * relates to https://github.com/eclipse-jdt/eclipse.jdt.core/issues/3948
-   * no response yet
+
