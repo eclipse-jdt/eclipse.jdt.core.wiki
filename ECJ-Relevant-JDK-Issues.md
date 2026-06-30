@@ -17,8 +17,10 @@ Here my understanding is: JLS is "more correct" (in terms of type theory) than j
   * https://bugs.openjdk.org/browse/JDK-8164401 (since 2016) :x: javac accepts, throws at runtime :heavy_check_mark: ecj rejects
 * type inference: javac is incorrectly applying capture conversion during incorporation
   * https://bugs.openjdk.org/browse/JDK-8206142 (since 2018) :x: javac rejects :heavy_check_mark: ecj accepts
-* skip capture conversion before subtyping if types are parameterizations of the same class or interface
+* skip capture conversion before **subtyping** if types are parameterizations of the same class or interface
   * https://bugs.openjdk.org/browse/JDK-8160244 (since 2016) :x: javac rejects :heavy_check_mark: ecj accepts
+* should not capture when scanning **supertypes** succeeds at the original type
+  * https://bugs.openjdk.org/browse/JDK-8387487 (since 2026) :x: javac rejects :heavy_check_mark: ecj accepts
 
 With examples where ecj and javac are congruent:
 * 18.2.1: Capture variables should not escape lambda bodies
