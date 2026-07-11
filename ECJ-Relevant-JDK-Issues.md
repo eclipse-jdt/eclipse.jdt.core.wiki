@@ -65,7 +65,7 @@ In this category we have issues, that at a first glance might appear as implemen
 
 ## Subtyping vs assignability
 
-* [[JDK-8385070 Compiler should use subtype checks for language rules specified in terms of subtyping](https://bugs.openjdk.org/browse/JDK-8385070)
+* [JDK-8385070 Compiler should use subtype checks for language rules specified in terms of subtyping](https://bugs.openjdk.org/browse/JDK-8385070)
   * I'm not sure if any semantic change is implied
   * a list of JLS paragraphs is provided, which usefully points locations requesting the stricter subtype checks.
 
@@ -79,3 +79,8 @@ The following posts to compiler-dev@openjdk requested clarification regarding ja
    * underlying problem in javac acknowledged, but no activity to fix it, yet.
    * proposed strategy (implemented in ecj) not confirmed
 
+
+## Other inference issues:
+
+* [JDK-8375572 stuck method references should consider free vars in the target type](https://bugs.openjdk.org/browse/JDK-8375572)
+  * Being fixed for Java 28, ecj never had a problem with that example
