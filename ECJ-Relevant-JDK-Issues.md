@@ -85,7 +85,3 @@ The following posts to compiler-dev@openjdk requested clarification regarding ja
 * [JDK-8375572 stuck method references should consider free vars in the target type](https://bugs.openjdk.org/browse/JDK-8375572)
   * Being fixed for Java 28, ecj never had a problem with that example
 
-## Type Annotations:
-
-* [JDK-8381925 Separating type annotations on qualified type names](https://bugs.openjdk.org/browse/JDK-8381925)
-  * also refers to https://bugs.openjdk.org/browse/JDK-8223936
