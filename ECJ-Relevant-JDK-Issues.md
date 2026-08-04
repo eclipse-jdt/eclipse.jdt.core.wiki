@@ -88,4 +88,4 @@ The following posts to compiler-dev@openjdk requested clarification regarding ja
 ## Type Annotations:
 
 * [JDK-8381925 Separating type annotations on qualified type names](https://bugs.openjdk.org/browse/JDK-8381925)
-
+  * also refers to https://bugs.openjdk.org/browse/JDK-8223936
