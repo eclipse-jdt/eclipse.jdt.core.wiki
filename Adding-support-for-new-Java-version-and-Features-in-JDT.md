@@ -6,6 +6,27 @@ First and foremost, any file that is modified for language features that is not 
  Community Process (JCP) and is made available for testing and evaluation purposes <br>
  only. The code is not compatible with any specification of the JCP.`
 
+## Preface: what is a version?
+
+Where commonly we refer to "the Java version", JDT traditionally has three different settings:
+* org.eclipse.jdt.core.JavaCore.COMPILER_SOURCE - org.eclipse.jdt.core.compiler.source
+* org.eclipse.jdt.core.JavaCore.COMPILER_COMPLIANCE - org.eclipse.jdt.core.compiler.compliance
+* org.eclipse.jdt.core.JavaCore.COMPILER_CODEGEN_TARGET_PLATFORM - org.eclipse.jdt.core.compiler.codegen.targetPlatform
+
+Nowadays, we recommend to set all three options to the same value, with some validation in the preferences/properties UI, but no(?) validation when setting values programmatically or by direct editing of `.settings/org.eclipse.jdt.core.preferences`.
+
+We may pursue two directions for avoiding confusion:
+* add validation in JDT/Core that prohibits any bogus combination of values, perhaps prohibits any differences between them three.
+* try to evolve our code to carefully select which option to consult.
+  * **Source**
+     * Any new Java features relying on new syntax could be enabled via the source setting. Unfortunately already in `java.g` the term `compliance` is used.
+  * **Compliance**
+     * If we go by the letter this option would only be checked if different versions (of JLS) differ in semantic analysis, i.e., legality not directly based on syntax.
+  * **Target**
+     * In the past attempts have been made to "down-compile" source code from a higher version to be runnable on an older JVM. To the best of my knowledge this "feature" is no longer viable and relevant.
+     * In the context of multi-release jars, however, the target setting seems to be closest to what we want to express: select on which version JDK the given class (in a release specific folder) should be used.
+
+
 ## Compiler:
 
 First and foremost, the compiler needs the following changes to recognize the new Java version and to be able to produce .class files for the new version.
