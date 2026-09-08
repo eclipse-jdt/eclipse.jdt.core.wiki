@@ -78,7 +78,14 @@ The following posts to compiler-dev@openjdk requested clarification regarding ja
    * touched in https://github.com/eclipse-jdt/eclipse.jdt.core/pull/5129
    * underlying problem in javac acknowledged, but no activity to fix it, yet.
    * proposed strategy (implemented in ecj) not confirmed
-
+* [Capture missing in constraint reduction](https://mail.openjdk.org/archives/list/compiler-dev@openjdk.org/thread/UEI2DVV6YRL7TOON7BTDLJVIFJEARMJD/)
+   * See https://github.com/eclipse-jdt/eclipse.jdt.core/issues/4332
+* [Resolving a diamond as standalone expression](https://mail.openjdk.org/archives/list/compiler-dev@openjdk.org/thread/GUUK6OCUCWG6P6GDFMM4ZSA6UYTYOPCQ/)
+   * See https://github.com/eclipse-jdt/eclipse.jdt.core/pull/3796
+* [Interaction between overload resolution and inner inference](https://mail.openjdk.org/archives/list/compiler-dev@openjdk.org/thread/VB7ZGSU745SYTTPKLZUXYNTWW7YNQX2X/)
+   * See https://github.com/eclipse-jdt/eclipse.jdt.core/issues/3994
+* [Re: RFR: 8386318: The Java compiler allows a Pair<Object,?> to be assigned to a Pair<Object,Object>](https://mail.openjdk.org/archives/list/compiler-dev@openjdk.org/thread/H7MU6UMR2WMEN4BTBKH6YQ344XJ7BUZK/)
+   * See https://github.com/eclipse-jdt/eclipse.jdt.core/issues/5368
 
 ## Other inference issues:
 
