@@ -38,18 +38,20 @@ Changes to be done in Jenkinsfile
 ### Y-Builds
 
 * Build job:
-  * https://ci.eclipse.org/releng/job/YPBuilds/job/Y-build-4.37
+  * https://ci.eclipse.org/releng/job/y-builds/job/Y-build-4.42/
 * Test job against current Java EA: 
-  * https://ci.eclipse.org/releng/job/YPBuilds/job/ep437Y-unit-linux-x86_64-java25
+  * https://ci.eclipse.org/releng/job/y-builds/job/ep442Y-unit-linux-x86_64-java28/ et al
+* Downloads & test results are collected here:
+  * https://download.eclipse.org/eclipse/downloads/#beta-java-builds
 
 ### P-Builds
 
-* Technical documentation: https://github.com/eclipse-jdt/eclipse.jdt/tree/BETA_JAVA25/org.eclipse.jdt.releng/patchbuild#readme
+* Technical documentation: https://github.com/eclipse-jdt/eclipse.jdt/tree/BETA_JAVA/org.eclipse.jdt.releng/patchbuild#readme
 * Build job: https://ci.eclipse.org/jdt/job/org.eclipse.jdt-patch-feature/
 
 For those who can't access the job configuration, this is what it does (aside from parameter declarations and a few printouts):
 ```
-git clone https://github.com/eclipse-jdt/eclipse.jdt.git -b BETA_JAVA25
+git clone https://github.com/eclipse-jdt/eclipse.jdt.git -b BETA_JAVA28
 cd eclipse.jdt/org.eclipse.jdt.releng/patchbuild
 ./build.sh
 ```
@@ -65,7 +67,7 @@ In jdt.core this consists of
 
 jdt.ui also needs to update the `isBetaVersion()` method in `ComplianceConfigurationBlock`
 
-Beta disclaimers must be removed also in https://github.com/eclipse-jdt/eclipse.jdt/tree/BETA_JAVA25/org.eclipse.jdt.releng/patchbuild - see the [README](https://github.com/eclipse-jdt/eclipse.jdt/tree/BETA_JAVA25/org.eclipse.jdt.releng/patchbuild/README.md#user-facing-text) for details.
+Beta disclaimers must be removed also in https://github.com/eclipse-jdt/eclipse.jdt/tree/BETA_JAVA28/org.eclipse.jdt.releng/patchbuild - see the [README](https://github.com/eclipse-jdt/eclipse.jdt/tree/BETA_JAVA28/org.eclipse.jdt.releng/patchbuild/README.md#user-facing-text) for details.
 
 ### Final build
 
