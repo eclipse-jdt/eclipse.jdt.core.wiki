@@ -67,7 +67,7 @@ In jdt.core this consists of
 
 jdt.ui also needs to update the `isBetaVersion()` method in `ComplianceConfigurationBlock`
 
-Beta disclaimers must be removed also in https://github.com/eclipse-jdt/eclipse.jdt/tree/BETA_JAVA28/org.eclipse.jdt.releng/patchbuild - see the [README](https://github.com/eclipse-jdt/eclipse.jdt/tree/BETA_JAVA28/org.eclipse.jdt.releng/patchbuild/README.md#user-facing-text) for details.
+Beta disclaimers must be removed also in https://github.com/eclipse-jdt/eclipse.jdt/tree/BETA_JAVA/org.eclipse.jdt.releng/patchbuild - see the [README](https://github.com/eclipse-jdt/eclipse.jdt/tree/BETA_JAVA/org.eclipse.jdt.releng/patchbuild/README.md#user-facing-text) for details.
 
 ### Final build
 
