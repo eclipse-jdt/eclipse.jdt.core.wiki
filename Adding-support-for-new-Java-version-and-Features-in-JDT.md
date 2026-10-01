@@ -1,3 +1,6 @@
+> [!Tip]
+> For organizational issues see also [Working towards Java $N plus 1 ‐ organizational issues](https://github.com/eclipse-jdt/eclipse.jdt.core/wiki/Working-towards-Java-$N-plus-1-%E2%80%90-organizational-issues)
+
 Every time there's a new Java Language version, JDT needs to be updated in several places in order for the compiler and other JDT components to support.
 
 First and foremost, any file that is modified for language features that is not final (GA) yet, must contain the following disclaimber as part of the copyright at the top:
