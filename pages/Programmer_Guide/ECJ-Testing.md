@@ -35,8 +35,14 @@ can be very time consuming.
 
 ### run.javac
 
-This special test mode is used to compare the behaviors of ecj and
-javac.
+> [!TIP]
+> During compiler work, engineers should observe compatibility with javac by one of these strategies:
+> * Locally run TestAllRunJavac after significant changes
+> * Monitor test resuls of specific run.javac test jobs on jenkins
+> 
+> Details for both strategies can be found below.
+
+This special test mode is used to compare the behaviors of ecj and javac.
 
 As of https://github.com/eclipse-jdt/eclipse.jdt.core/issues/386 we have two levels of enabling:
 
@@ -52,15 +58,25 @@ You may optionally specify a different JDK by saying
 
 In any case, any version of javac will only be run when the current test compliance matches the version of javac. So, for effective run.javac mode, also `-Dcompliance=...` is relevant.
 
+#### Locally running all relevant tests against javac
+
+A specific test suite exists for local tests for javac compatibility. To run this suite set up a launch config for compliance XY (usually: latest) with these details:
+* Test class: org.eclipse.jdt.core.tests.compiler.regression.TestAllRunJavac
+* Execution environment or Runtime JRE to match the selected version XY
+* VM Arguments: -Dcompliance=XY -Drun.javac=optIn
+
+This suite runs for several minutes, so best to launch it at the beginning of a break :)
+
 #### Jenkins jobs
 
 Dedicated Jenkins jobs exist to test in this mode for different
-compliance levels:
+compliance levels (running only relevant test classes, viz. those annotated `@RunJavac`):
 
-  - [eclipse.jdt.core-run.javac-12](https://ci.eclipse.org/jdt/job/eclipse.jdt.core-run.javac-12) -- _essentially defunct, too many errors reports_
-  - [eclipse.jdt.core-run.javac-23](https://ci.eclipse.org/jdt/job/eclipse.jdt.core-run.javac-23) -- running in opt-in mode, so only selected classes will be tested against javac.
+  - [eclipse.jdt.core-run.javac-25](https://ci.eclipse.org/jdt/job/eclipse.jdt.core-run.javac-25)
+  - ...
+  - [eclipse.jdt.core-run.javac-27](https://ci.eclipse.org/jdt/job/eclipse.jdt.core-run.javac-27)
 
-The active job is triggered once per week (on weekends).
+The active jobs are triggered once per week (on weekends).
 
 #### Issue tracking
 
