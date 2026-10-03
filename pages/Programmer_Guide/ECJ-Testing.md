@@ -48,7 +48,7 @@ As of https://github.com/eclipse-jdt/eclipse.jdt.core/issues/386 we have two lev
 
 * `-Drun.javac=enabled` will enable this mode for the entire compiler test suite
 * `-Drun.javac=optin` enables this mode only for "blessed" classes that opt in to the mode.
-(this is done by setting `AbstractCompilerTest.runJavacOptIn` to true in a `setUp()` method).
+(this is done by annotating the test class with `@RunJavac`).
 
 If nothing else is specified, setting `run.javac` will pick up `javac` from the JDK running the tests.
 
