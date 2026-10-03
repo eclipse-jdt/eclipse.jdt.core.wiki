@@ -70,11 +70,12 @@ This suite runs for several minutes, so best to launch it at the beginning of a 
 #### Jenkins jobs
 
 Dedicated Jenkins jobs exist to test in this mode for different
-compliance levels (running only relevant test classes, viz. those annotated `@RunJavac`):
+compliance levels (performing javac comparison only for relevant test classes, viz. those annotated `@RunJavac`):
 
   - [eclipse.jdt.core-run.javac-25](https://ci.eclipse.org/jdt/job/eclipse.jdt.core-run.javac-25)
-  - ...
+  - [eclipse.jdt.core-run.javac-26](https://ci.eclipse.org/jdt/job/eclipse.jdt.core-run.javac-26)
   - [eclipse.jdt.core-run.javac-27](https://ci.eclipse.org/jdt/job/eclipse.jdt.core-run.javac-27)
+  - [eclipse.jdt.core-run.javac-28 - BETA](https://ci.eclipse.org/jdt/job/eclipse.jdt.core-run.javac-28)
 
 The active jobs are triggered once per week (on weekends).
 
