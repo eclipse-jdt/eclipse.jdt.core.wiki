@@ -78,6 +78,7 @@ The following posts to compiler-dev@openjdk requested clarification regarding ja
    * touched in https://github.com/eclipse-jdt/eclipse.jdt.core/pull/5129
    * underlying problem in javac acknowledged, but no activity to fix it, yet.
    * proposed strategy (implemented in ecj) not confirmed
+   * my follow-up with new problems: https://mail.openjdk.org/archives/list/compiler-dev@openjdk.org/thread/6AJPUPWOL5HBD3GXEPRQYSK2ZZ57RGI2/
 * [Capture missing in constraint reduction](https://mail.openjdk.org/archives/list/compiler-dev@openjdk.org/thread/UEI2DVV6YRL7TOON7BTDLJVIFJEARMJD/)
    * See https://github.com/eclipse-jdt/eclipse.jdt.core/issues/4332
 * [Resolving a diamond as standalone expression](https://mail.openjdk.org/archives/list/compiler-dev@openjdk.org/thread/GUUK6OCUCWG6P6GDFMM4ZSA6UYTYOPCQ/)
