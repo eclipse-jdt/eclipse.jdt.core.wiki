@@ -88,6 +88,7 @@ https://mail.openjdk.org/archives/list/compiler-dev@openjdk.org/thread/6AJPUPWOL
    * See https://github.com/eclipse-jdt/eclipse.jdt.core/issues/3994
 * [Re: RFR: 8386318: The Java compiler allows a Pair<Object,?> to be assigned to a Pair<Object,Object>](https://mail.openjdk.org/archives/list/compiler-dev@openjdk.org/thread/H7MU6UMR2WMEN4BTBKH6YQ344XJ7BUZK/)
    * See https://github.com/eclipse-jdt/eclipse.jdt.core/issues/5368
+* [detection of illegal modifier depends on order](https://mail.openjdk.org/archives/list/compiler-dev@openjdk.org/thread/5KCTJMBW5VQMQ4BTAEK5YJ5ACHARUPDE/)
 
 ## Other inference issues:
 
