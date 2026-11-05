@@ -60,6 +60,17 @@ For use in the IDE (or other OSGi-applications), clients may still refer
 to the compiler via `org.eclipse.jdt.core` which re-exports all relevant
 packages from `org.eclipse.jdt.core.compiler.batch`.
 
+The ant script `org.eclipse.jdt.core.compiler.batch/scripts/export-ecj.xml`
+can be used to manually create ecj.jar (plus source jars) from within
+Eclipse, after the project has been compiled into its `bin` folder.
+The script and the files it packages (binary and source manifests, `ecj.1`
+man page, `about.html`, standalone `build.xml`) were located in
+`org.eclipse.jdt.core/scripts` until they were moved to
+`org.eclipse.jdt.core.compiler.batch/scripts` (see
+[#5674](https://github.com/eclipse-jdt/eclipse.jdt.core/issues/5674)).
+The script is also invoked from `org.eclipse.jdt.core/customBuildCallbacks.xml`
+when building `org.eclipse.jdt.core` using PDE/Build.
+
 ### The ant adapter
 
 For using ecj with ant, **jdtCompilerAdapter.jar** is created from
