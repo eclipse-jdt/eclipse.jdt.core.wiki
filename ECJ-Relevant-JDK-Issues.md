@@ -68,8 +68,7 @@ In this category we have issues, that at a first glance might appear as implemen
 * [JDK-8385070 Compiler should use subtype checks for language rules specified in terms of subtyping](https://bugs.openjdk.org/browse/JDK-8385070)
   * I'm not sure if any semantic change is implied
   * a list of JLS paragraphs is provided, which usefully points locations requesting the stricter subtype checks.
-
-Compiler should use subtype checks for language rules specified in terms of subtyping](https://bugs.openjdk.org/browse/JDK-8385070)
+* [Compiler should use subtype checks for language rules specified in terms of subtyping](https://bugs.openjdk.org/browse/JDK-8385070)
 
 ## Requests for clarification
 
