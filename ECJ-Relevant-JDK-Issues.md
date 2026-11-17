@@ -88,7 +88,7 @@ https://mail.openjdk.org/archives/list/compiler-dev@openjdk.org/thread/6AJPUPWOL
    * See https://github.com/eclipse-jdt/eclipse.jdt.core/issues/5368
    * Their PR https://github.com/openjdk/jdk/pull/32719 has been closed due to inactivity :x:
 * [detection of illegal modifier depends on order](https://mail.openjdk.org/archives/list/compiler-dev@openjdk.org/thread/5KCTJMBW5VQMQ4BTAEK5YJ5ACHARUPDE/)
-   * Bug filed against javac as https://bugs.openjdk.org/browse/JDK-8397283
+   * Bug filed against javac as https://bugs.openjdk.org/browse/JDK-8397283 - targeting Java 29
 * [More wildcard puzzlers](https://mail.openjdk.org/archives/list/compiler-dev@openjdk.org/thread/PMBZTWYUIR64LKIQIJEDUJAUIMJ7CS55/)
    * see https://github.com/eclipse-jdt/eclipse.jdt.core/issues/5597
    * see https://github.com/eclipse-jdt/eclipse.jdt.core/issues/5722#issuecomment-6947036059
