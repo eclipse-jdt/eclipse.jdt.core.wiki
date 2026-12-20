@@ -92,6 +92,8 @@ https://mail.openjdk.org/archives/list/compiler-dev@openjdk.org/thread/6AJPUPWOL
 * [More wildcard puzzlers](https://mail.openjdk.org/archives/list/compiler-dev@openjdk.org/thread/PMBZTWYUIR64LKIQIJEDUJAUIMJ7CS55/)
    * see https://github.com/eclipse-jdt/eclipse.jdt.core/issues/5597
    * see https://github.com/eclipse-jdt/eclipse.jdt.core/issues/5722#issuecomment-6947036059
+* [does well-formedness of intersection type consider final classes?](https://mail.openjdk.org/archives/list/compiler-dev@openjdk.org/thread/LPJ4FS5JQOEA2J6QJ22467BNRUSIKYDY/)
+   * see https://github.com/eclipse-jdt/eclipse.jdt.core/issues/5944
 
 ## Other inference issues:
 
